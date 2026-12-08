@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nervy Noise — Independent Nigerian Digital Publication</title>
+    <meta
+      name="description"
+      content="Nervy Noise is an independent Nigerian digital publication and curated magazine covering culture, society, technology, sports, and ideas."
+    />
+    <meta name="theme-color" content="#E4ECE9" />
+    <script>
+      (function () {
+        try {
+          var saved = window.localStorage.getItem('nn-theme');
+          var useDark =
+            saved === 'dark' ||
+            (saved === 'system' &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (useDark) {
+            document.documentElement.classList.add('dark');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#071716');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nervy Noise" />
+    <meta property="og:title" content="Nervy Noise — Independent Nigerian Digital Publication" />
+    <meta
+      property="og:description"
+      content="Curious, conversational, opinionated journalism and curated digital issues rooted in Nigeria and relevant everywhere."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nervy Noise — Independent Nigerian Digital Publication" />
+    <meta
+      name="twitter:description"
+      content="Curious, conversational, opinionated journalism and curated digital issues rooted in Nigeria and relevant everywhere."
+    />
+    <link rel="alternate" type="application/rss+xml" title="Nervy Noise RSS Feed" href="/rss.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "NewsMediaOrganization",
+        "name": "Nervy Noise",
+        "description": "Independent Nigerian digital publication and curated digital magazine covering culture, society, technology, entertainment, sports, relationships, and ideas.",
+        "foundingLocation": {
+          "@type": "Place",
+          "name": "Lagos, Nigeria"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-[#E4ECE9] text-[#0C1F1E] dark:bg-[#071716] dark:text-[#E6EFEC] antialiased selection:bg-[#FFC45B] selection:text-[#0C1F1E]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

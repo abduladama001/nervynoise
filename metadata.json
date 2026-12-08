@@ -1,0 +1,6 @@
+{
+  "name": "Nervy Noise",
+  "description": "Independent Nigerian digital publication and curated digital magazine covering culture, society, technology, entertainment, sports, relationships, and ideas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

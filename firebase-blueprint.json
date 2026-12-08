@@ -1,0 +1,414 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account and role record isolated from public contributor profiles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["super_admin", "editor", "contributor", "reader"] },
+        "contributorSlug": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Permanent editorial department of Nervy Noise.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "tagline": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "franchise": { "type": "string", "maxLength": 80 },
+        "accentColor": { "type": "string", "maxLength": 20 },
+        "order": { "type": "number" },
+        "coverImage": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "tagline", "description", "accentColor", "order", "updatedAt"]
+    },
+    "Contributor": {
+      "title": "Contributor",
+      "description": "Public contributor profile without private PII.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "roleTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "bio": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "location": { "type": "string", "maxLength": 100 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "socialHandle": { "type": "string", "maxLength": 100 },
+        "isSpotlight": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "uid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "roleTitle", "bio", "isSpotlight", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Editorial story belonging to a department and optionally an issue.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 220 },
+        "deck": { "type": "string", "minLength": 5, "maxLength": 450 },
+        "departmentSlug": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "franchise": { "type": "string", "maxLength": 80 },
+        "authorSlug": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "issueNumber": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "in_editing", "ready_for_review", "approved", "scheduled", "published", "archived"] },
+        "featured": { "type": "boolean" },
+        "heroImage": { "type": "string", "maxLength": 600 },
+        "imageCredit": { "type": "string", "maxLength": 200 },
+        "imageAlt": { "type": "string", "maxLength": 300 },
+        "body": { "type": "string", "minLength": 20, "maxLength": 60000 },
+        "pullQuotes": { "type": "array" },
+        "references": { "type": "array" },
+        "correctionNote": { "type": "string", "maxLength": 800 },
+        "tags": { "type": "array" },
+        "moods": { "type": "array" },
+        "city": { "type": "string", "maxLength": 80 },
+        "voiceNote": { "type": "object" },
+        "fieldNotes": { "type": "array" },
+        "listeningPairing": { "type": "object" },
+        "editorChecklist": { "type": "object" },
+        "readingTimeMinutes": { "type": "number" },
+        "accessTier": { "type": "string", "enum": ["free", "members"] },
+        "isFiction": { "type": "boolean" },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 240 },
+        "isDemo": { "type": "boolean" },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "scheduledFor": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "deck", "departmentSlug", "authorSlug", "authorName", "authorUid", "status", "featured", "body", "readingTimeMinutes", "isDemo", "createdAt", "updatedAt"]
+    },
+    "ArticleBody": {
+      "title": "ArticleBody",
+      "description": "Protected full-length prose for member-gated fiction and subscriber-only stories.",
+      "type": "object",
+      "properties": {
+        "articleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "fullBody": { "type": "string", "minLength": 20, "maxLength": 60000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["articleId", "slug", "fullBody", "createdAt", "updatedAt"]
+    },
+    "ReaderMembership": {
+      "title": "ReaderMembership",
+      "description": "Protected reader subscription tier and entitlement status (never client-writable by readers).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "tier": { "type": "string", "enum": ["free", "fiction_member", "patron"] },
+        "status": { "type": "string", "enum": ["active", "grace", "cancelled", "expired"] },
+        "source": { "type": "string", "enum": ["editorial_pass", "paystack", "stripe"] },
+        "planLabel": { "type": "string", "maxLength": 120 },
+        "providerCustomerId": { "type": "string", "maxLength": 160 },
+        "providerReference": { "type": "string", "maxLength": 160 },
+        "expiresAt": { "type": "string", "maxLength": 64 },
+        "grantedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "tier", "status", "source", "createdAt", "updatedAt"]
+    },
+    "ReaderLibrary": {
+      "title": "ReaderLibrary",
+      "description": "Private synced reader bookmarks, reading progress, and newsletter dispatch preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "savedSlugs": { "type": "array" },
+        "readingProgress": { "type": "object", "description": "Bounded map of article slug to reading progress percentage and timestamp." },
+        "newsletterCadence": { "type": "string", "enum": ["sunday_dispatch", "issue_alerts", "fiction_drops"] },
+        "newsletterOptIn": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "savedSlugs", "newsletterCadence", "newsletterOptIn", "createdAt", "updatedAt"]
+    },
+    "Issue": {
+      "title": "Issue",
+      "description": "Curated numbered digital magazine issue.",
+      "type": "object",
+      "properties": {
+        "number": { "type": "number" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "theme": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "subtitle": { "type": "string", "maxLength": 280 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "editorsNote": { "type": "string", "maxLength": 6000 },
+        "coverImage": { "type": "string", "maxLength": 600 },
+        "pdfUrl": { "type": "string", "maxLength": 600 },
+        "pdfFileName": { "type": "string", "maxLength": 200 },
+        "tableOfContents": { "type": "array" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isInaugural": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["number", "title", "theme", "description", "coverImage", "status", "isInaugural", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "The Verdict cultural review with score and verdict.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "subjectType": { "type": "string", "enum": ["Album", "Film", "Book", "Exhibition", "Restaurant", "Tech", "Series"] },
+        "creator": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "verdictSummary": { "type": "string", "minLength": 10, "maxLength": 450 },
+        "standoutLine": { "type": "string", "maxLength": 240 },
+        "score": { "type": "number" },
+        "body": { "type": "string", "minLength": 20, "maxLength": 20000 },
+        "heroImage": { "type": "string", "maxLength": 600 },
+        "authorSlug": { "type": "string", "maxLength": 100 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isDemo": { "type": "boolean" },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "subjectType", "creator", "verdictSummary", "score", "body", "authorSlug", "authorName", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Ranking": {
+      "title": "Ranking",
+      "description": "The Rankings curated editorial list.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "deck": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "departmentSlug": { "type": "string", "maxLength": 80 },
+        "entries": { "type": "array" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isDemo": { "type": "boolean" },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "deck", "entries", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Dilemma": {
+      "title": "Dilemma",
+      "description": "Reader dilemma prompt and editorial response.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "question": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "submittedByLabel": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "editorialReply": { "type": "string", "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["pending", "published", "archived"] },
+        "allowReplies": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "question", "submittedByLabel", "status", "allowReplies", "isDemo", "createdAt", "updatedAt"]
+    },
+    "DilemmaReply": {
+      "title": "DilemmaReply",
+      "description": "Moderated reader reply to a published dilemma.",
+      "type": "object",
+      "properties": {
+        "dilemmaId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorLabel": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "body": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dilemmaId", "authorLabel", "body", "status", "createdAt"]
+    },
+    "Poll": {
+      "title": "Poll",
+      "description": "Editorial reader poll.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "departmentSlug": { "type": "string", "maxLength": 80 },
+        "options": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "closed"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["question", "options", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "PollVote": {
+      "title": "PollVote",
+      "description": "Individual poll vote receipt.",
+      "type": "object",
+      "properties": {
+        "pollId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "optionId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pollId", "optionId", "createdAt"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Private moderation queue for reader dilemmas, Mailroom letters, pitches, and contributor applications.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["dilemma", "mailroom", "pitch", "contributor_application", "ranking_nomination"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "anonymous": { "type": "boolean" },
+        "location": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 220 },
+        "body": { "type": "string", "minLength": 15, "maxLength": 8000 },
+        "portfolioUrl": { "type": "string", "maxLength": 400 },
+        "consentAccepted": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "in_review", "accepted", "declined"] },
+        "editorialNotes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "name", "anonymous", "subject", "body", "consentAccepted", "status", "createdAt", "updatedAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Private newsletter subscription record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 200 },
+        "name": { "type": "string", "maxLength": 120 },
+        "uid": { "type": "string", "maxLength": 128 },
+        "cadence": { "type": "string", "enum": ["sunday_dispatch", "issue_alerts", "fiction_drops"] },
+        "consentAccepted": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "unsubscribed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "consentAccepted", "status", "createdAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Uploaded editorial image or PDF record.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "url": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "kind": { "type": "string", "enum": ["image", "pdf"] },
+        "credit": { "type": "string", "maxLength": 200 },
+        "altText": { "type": "string", "maxLength": 300 },
+        "sizeBytes": { "type": "number" },
+        "uploadedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "url", "mimeType", "kind", "uploadedByUid", "createdAt"]
+    },
+    "PublicationSettings": {
+      "title": "PublicationSettings",
+      "description": "Public editorial distribution settings and announcement banner.",
+      "type": "object",
+      "properties": {
+        "announcementText": { "type": "string", "maxLength": 260 },
+        "announcementLink": { "type": "string", "maxLength": 300 },
+        "announcementActive": { "type": "boolean" },
+        "whatsappChannelUrl": { "type": "string", "maxLength": 300 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "tiktokUrl": { "type": "string", "maxLength": 300 },
+        "xUrl": { "type": "string", "maxLength": 300 },
+        "contactEmail": { "type": "string", "maxLength": 200 },
+        "newsletterProvider": { "type": "string", "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["announcementActive", "updatedAt"]
+    },
+    "ArticleReactionCounts": {
+      "title": "ArticleReactionCounts",
+      "description": "Public anonymous reader reaction tallies ('Convinced me', 'Want the other side', 'Hit too close') per article slug.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "convinced": { "type": "number" },
+        "other_side": { "type": "number" },
+        "hit_close": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "convinced", "other_side", "hit_close", "updatedAt"]
+    },
+    "EditorialActivityEvent": {
+      "title": "EditorialActivityEvent",
+      "description": "Immutable newsroom audit log tracking publishing, moderation, and role changes.",
+      "type": "object",
+      "properties": {
+        "actorEmail": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "targetType": { "type": "string", "enum": ["article", "issue", "submission", "task", "settings", "role", "dilemma", "review", "membership"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "targetTitle": { "type": "string", "minLength": 1, "maxLength": 220 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorEmail", "actorUid", "action", "targetType", "targetId", "targetTitle", "createdAt"]
+    },
+    "EditorialTask": {
+      "title": "EditorialTask",
+      "description": "Newsroom assignment and production pipeline tracking item.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 220 },
+        "departmentSlug": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "assigneeName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "stage": { "type": "string", "enum": ["pitched", "assigned", "drafting", "editing", "fact_check", "ready", "published"] },
+        "priority": { "type": "string", "enum": ["standard", "urgent"] },
+        "targetDate": { "type": "string", "maxLength": 64 },
+        "issueNumber": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1200 },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "departmentSlug", "assigneeName", "stage", "priority", "updatedByUid", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserAccount" }, "description": "Private user account and role metadata." },
+    "/admins/{userId}": { "schema": { "$ref": "#/entities/UserAccount" }, "description": "Authorized staff role registry." },
+    "/memberships/{userId}": { "schema": { "$ref": "#/entities/ReaderMembership" }, "description": "Protected reader membership entitlements." },
+    "/reader_library/{userId}": { "schema": { "$ref": "#/entities/ReaderLibrary" }, "description": "Private synced reader bookmarks and newsletter preferences." },
+    "/departments/{deptSlug}": { "schema": { "$ref": "#/entities/Department" }, "description": "Six permanent editorial departments." },
+    "/contributors/{contributorSlug}": { "schema": { "$ref": "#/entities/Contributor" }, "description": "Public contributor profiles." },
+    "/articles/{articleId}": { "schema": { "$ref": "#/entities/Article" }, "description": "Editorial articles and paywalled fiction excerpts." },
+    "/article_bodies/{articleId}": { "schema": { "$ref": "#/entities/ArticleBody" }, "description": "Member-gated full text for paywalled fiction." },
+    "/article_reactions/{slug}": { "schema": { "$ref": "#/entities/ArticleReactionCounts" }, "description": "Public reader essay reaction counters." },
+    "/issues/{issueId}": { "schema": { "$ref": "#/entities/Issue" }, "description": "Curated numbered digital magazine issues." },
+    "/reviews/{reviewId}": { "schema": { "$ref": "#/entities/Review" }, "description": "The Verdict cultural reviews." },
+    "/rankings/{rankingId}": { "schema": { "$ref": "#/entities/Ranking" }, "description": "The Rankings curated lists." },
+    "/dilemmas/{dilemmaId}": { "schema": { "$ref": "#/entities/Dilemma" }, "description": "Reader dilemmas and editorial advice." },
+    "/dilemmas/{dilemmaId}/replies/{replyId}": { "schema": { "$ref": "#/entities/DilemmaReply" }, "description": "Moderated reader replies to dilemmas." },
+    "/polls/{pollId}": { "schema": { "$ref": "#/entities/Poll" }, "description": "Reader polls." },
+    "/poll_votes/{voteId}": { "schema": { "$ref": "#/entities/PollVote" }, "description": "Poll vote records." },
+    "/submissions/{submissionId}": { "schema": { "$ref": "#/entities/Submission" }, "description": "Private editorial moderation queue." },
+    "/newsletter_subscribers/{subscriberId}": { "schema": { "$ref": "#/entities/NewsletterSubscriber" }, "description": "Private newsletter subscriber list." },
+    "/media/{mediaId}": { "schema": { "$ref": "#/entities/MediaAsset" }, "description": "Editorial media library assets." },
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/PublicationSettings" }, "description": "Public publication settings." },
+    "/editorial_activity/{eventId}": { "schema": { "$ref": "#/entities/EditorialActivityEvent" }, "description": "Newsroom editorial audit log." },
+    "/editorial_tasks/{taskId}": { "schema": { "$ref": "#/entities/EditorialTask" }, "description": "Newsroom production and commissioning tracker." }
+  }
+}
