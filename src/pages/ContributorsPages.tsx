@@ -58,7 +58,7 @@ function ContributorAvatar({
       aria-hidden="true"
       className={`${dim} shrink-0 flex items-center justify-center border border-[#0C1F1E]/25 dark:border-[#E6EFEC]/25 bg-[#F6F2EA]/85 dark:bg-[#102826]/85 backdrop-blur-sm font-display font-extrabold tracking-tight text-[#0C1F1E] dark:text-[#E6EFEC] relative shadow-xs`}
     >
-      <span className="absolute translate-x-[2px] translate-y-[2px] text-[#07524C]/30 dark:text-[#FFC45B]/30 select-none">
+      <span className="absolute translate-x-[2px] translate-y-[2px] text-[#07524C]/30 dark:text-[#C9A24B]/30 select-none">
         {initials}
       </span>
       <span className="relative">{initials}</span>
@@ -106,11 +106,6 @@ export function ContributorsIndexPage() {
         label: 'Spotlight',
         count: contributors.filter((c) => c.isSpotlight).length,
       },
-      {
-        value: 'demo' as const,
-        label: 'Demo Only',
-        count: contributors.filter((c) => c.isDemo).length,
-      },
     ],
     [contributors, articles]
   );
@@ -157,7 +152,7 @@ export function ContributorsIndexPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
       <EchoReveal immediate>
         <header className="p-5 sm:p-10 nn-glass-petrol rounded-xl text-[#F6F2EA] border-t-4 border-[#DC3322]">
-          <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#FFC45B]">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#C9A24B]">
             Masthead &amp; Writers
           </p>
           <h1 className="mt-1.5 sm:mt-2 font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-[#F6F2EA]">
@@ -182,11 +177,11 @@ export function ContributorsIndexPage() {
                 <ContributorAvatar contributor={spotlight} size="md" />
                 <div className="space-y-1 sm:space-y-1.5 max-w-2xl min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 text-[10px] sm:text-[11px] font-display font-bold uppercase tracking-[0.14em]">
-                    <span className="px-2 py-0.5 rounded-md bg-[#FFC45B] text-[#0C1F1E]">
+                    <span className="px-2 py-0.5 rounded-md bg-[#C9A24B] text-[#0C1F1E]">
                       Spotlight
                     </span>
                     {spotlight.location && (
-                      <span className="text-[#465653] dark:text-[#9CB2AC]">
+                      <span className="text-[#4E605D] dark:text-[#8FA6A2]">
                         · {spotlight.location}
                       </span>
                     )}
@@ -197,12 +192,12 @@ export function ContributorsIndexPage() {
                   >
                     <Link
                       to={`/contributors/${spotlight.slug}`}
-                      className="hover:text-[#07524C] dark:hover:text-[#FFC45B] transition-colors"
+                      className="hover:text-[#07524C] dark:hover:text-[#C9A24B] transition-colors"
                     >
                       {spotlight.name}
                     </Link>
                   </h2>
-                  <p className="font-display text-xs font-semibold text-[#465653] dark:text-[#9CB2AC] break-words">
+                  <p className="font-display text-xs font-semibold text-[#4E605D] dark:text-[#8FA6A2] break-words">
                     {spotlight.roleTitle}
                   </p>
                   <p className="pt-1 font-serif-body text-xs sm:text-base text-[#0C1F1E]/90 dark:text-[#E6EFEC]/90 leading-relaxed line-clamp-2 sm:line-clamp-none break-words">
@@ -214,13 +209,13 @@ export function ContributorsIndexPage() {
               <div className="flex flex-wrap gap-2.5 sm:gap-3 shrink-0">
                 <Link
                   to={`/contributors/${spotlight.slug}`}
-                  className="flex-1 sm:flex-none justify-center inline-flex items-center px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] transition-all active:scale-[0.98] shadow-sm min-h-[42px] whitespace-nowrap"
+                  className="flex-1 sm:flex-none justify-center inline-flex items-center px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] transition-all active:scale-[0.98] shadow-sm min-h-[42px] whitespace-nowrap"
                 >
                   View Archive
                 </Link>
                 <Link
                   to="/submit?tab=contributor"
-                  className="flex-1 sm:flex-none justify-center inline-flex items-center px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/35 bg-[#F6F2EA]/70 dark:bg-[#102826]/70 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B] transition-colors min-h-[42px] whitespace-nowrap"
+                  className="flex-1 sm:flex-none justify-center inline-flex items-center px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/35 bg-[#F6F2EA]/70 dark:bg-[#102826]/70 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B] transition-colors min-h-[42px] whitespace-nowrap"
                 >
                   Apply to Write
                 </Link>
@@ -240,7 +235,7 @@ export function ContributorsIndexPage() {
           <div className="sm:col-span-4">
             <label
               htmlFor="contributors-beat-filter"
-              className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+              className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
             >
               Beat / City
             </label>
@@ -263,7 +258,7 @@ export function ContributorsIndexPage() {
           </div>
 
           <div className="sm:col-span-5">
-            <span className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5">
+            <span className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5">
               Search
             </span>
             <ClearableSearchInput
@@ -283,7 +278,7 @@ export function ContributorsIndexPage() {
           <div className="sm:col-span-3">
             <label
               htmlFor="contributors-sort"
-              className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+              className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
             >
               Sort
             </label>
@@ -304,7 +299,7 @@ export function ContributorsIndexPage() {
           </div>
         </div>
 
-        <div className="pt-1 flex flex-wrap items-center justify-between gap-3 text-xs font-mono-tabular text-[#465653] dark:text-[#9CB2AC]">
+        <div className="pt-1 flex flex-wrap items-center justify-between gap-3 text-xs font-mono-tabular text-[#4E605D] dark:text-[#8FA6A2]">
           <span>
             Showing {filtered.length} of {contributors.length}{' '}
             {contributors.length === 1 ? 'contributor' : 'contributors'}
@@ -323,7 +318,18 @@ export function ContributorsIndexPage() {
       </ScrollCard>
 
       {/* Contributor Grid */}
-      {filtered.length === 0 ? (
+      {contributors.length === 0 ? (
+        <div className="mt-10">
+          <EditorialEmptyState
+            mark="n"
+            eyebrow="Contributor Roster"
+            title="No contributor profiles published yet."
+            description="Writer, reporter, and critic profiles appear here once added to the masthead. Interested in writing for Nervy Noise?"
+            actionTo="/submit?tab=contributor"
+            actionLabel="Apply as a Contributor"
+          />
+        </div>
+      ) : filtered.length === 0 ? (
         <div className="mt-10">
           <EditorialEmptyState
             mark="n"
@@ -352,24 +358,23 @@ export function ContributorsIndexPage() {
                     <div className="flex items-start gap-3.5 sm:gap-4 min-w-0 flex-1">
                       <ContributorAvatar contributor={c} />
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2 text-[10px] sm:text-[11px] font-display font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+                        <div className="flex flex-wrap items-center gap-2 text-[10px] sm:text-[11px] font-display font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
                           <span>{c.location || 'Nigeria'}</span>
                           {c.socialHandle && (
-                            <span className="text-[#465653] dark:text-[#9CB2AC] hidden sm:inline">
+                            <span className="text-[#4E605D] dark:text-[#8FA6A2] hidden sm:inline">
                               · {c.socialHandle}
                             </span>
                           )}
-                          {c.isDemo && <span>· Demo</span>}
                         </div>
                         <h2 className="mt-0.5 sm:mt-1 font-display text-lg sm:text-2xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC] line-clamp-2 break-words">
                           <Link
                             to={`/contributors/${c.slug}`}
-                            className="hover:text-[#07524C] dark:hover:text-[#FFC45B] transition-colors"
+                            className="hover:text-[#07524C] dark:hover:text-[#C9A24B] transition-colors"
                           >
                             {c.name}
                           </Link>
                         </h2>
-                        <p className="font-display text-xs font-semibold text-[#465653] dark:text-[#9CB2AC] mt-0.5 break-words">
+                        <p className="font-display text-xs font-semibold text-[#4E605D] dark:text-[#8FA6A2] mt-0.5 break-words">
                           {c.roleTitle}
                         </p>
                       </div>
@@ -382,7 +387,7 @@ export function ContributorsIndexPage() {
 
                   {deptSlugs.length > 0 && (
                     <div className="mt-2.5 sm:mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-display">
-                      <span className="uppercase tracking-wider font-bold text-[#465653] dark:text-[#9CB2AC]">
+                      <span className="uppercase tracking-wider font-bold text-[#4E605D] dark:text-[#8FA6A2]">
                         Desks:
                       </span>
                       {deptSlugs.map((dSlug) => (
@@ -399,7 +404,7 @@ export function ContributorsIndexPage() {
                 </div>
 
                 <div className="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 flex flex-wrap items-center justify-between gap-2 text-xs font-display">
-                  <span className="font-mono-tabular text-[#465653] dark:text-[#9CB2AC]">
+                  <span className="font-mono-tabular text-[#4E605D] dark:text-[#8FA6A2]">
                     {totalPieces} {totalPieces === 1 ? 'published entry' : 'published entries'}
                   </span>
                   <Link
@@ -420,13 +425,13 @@ export function ContributorsIndexPage() {
       <ScrollCard>
         <section className="mt-10 sm:mt-14 nn-glass rounded-xl p-4 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-6 overflow-hidden min-w-0">
           <div className="max-w-2xl">
-            <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+            <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
               Join the Roster
             </p>
             <h2 className="mt-1 font-display font-extrabold text-xl sm:text-2xl text-[#0C1F1E] dark:text-[#E6EFEC]">
               Write, report, or illustrate for Nervy Noise
             </h2>
-            <p className="mt-1.5 sm:mt-2 font-serif-body text-sm sm:text-base text-[#465653] dark:text-[#9CB2AC]">
+            <p className="mt-1.5 sm:mt-2 font-serif-body text-sm sm:text-base text-[#4E605D] dark:text-[#8FA6A2]">
               We commission essays, Local Files reporting, sports notebooks, reviews, and photography
               from contributors across Nigeria and the diaspora.
             </p>
@@ -434,13 +439,13 @@ export function ContributorsIndexPage() {
           <div className="flex flex-wrap gap-2.5 sm:gap-3 shrink-0">
             <Link
               to="/submit"
-              className="flex-1 sm:flex-none justify-center inline-flex items-center px-5 py-3 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] transition-all active:scale-[0.98] shadow-sm min-h-[44px] whitespace-nowrap"
+              className="flex-1 sm:flex-none justify-center inline-flex items-center px-5 py-3 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] transition-all active:scale-[0.98] shadow-sm min-h-[44px] whitespace-nowrap"
             >
               Pitch a Story
             </Link>
             <Link
               to="/submit?tab=contributor"
-              className="flex-1 sm:flex-none justify-center inline-flex items-center px-5 py-3 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/35 bg-[#F6F2EA]/70 dark:bg-[#102826]/70 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B] transition-colors min-h-[44px] whitespace-nowrap"
+              className="flex-1 sm:flex-none justify-center inline-flex items-center px-5 py-3 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/35 bg-[#F6F2EA]/70 dark:bg-[#102826]/70 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B] transition-colors min-h-[44px] whitespace-nowrap"
             >
               Contributor Form
             </Link>
@@ -534,7 +539,7 @@ export function ContributorDetailPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
       <Link
         to="/contributors"
-        className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] hover:text-[#07524C] dark:hover:text-[#FFC45B]"
+        className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#07524C] dark:hover:text-[#C9A24B]"
       >
         <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> Contributors
       </Link>
@@ -545,34 +550,33 @@ export function ContributorDetailPage() {
             <div className="flex items-center gap-3.5 sm:block">
               <ContributorAvatar contributor={contributor} size="lg" />
               <div className="sm:hidden min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-display font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+                <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-display font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
                   <span>{contributor.location || 'Lagos'}</span>
                   {contributor.isSpotlight && (
-                    <span className="px-1.5 py-0.5 rounded-md bg-[#FFC45B] text-[#0C1F1E]">Spotlight</span>
+                    <span className="px-1.5 py-0.5 rounded-md bg-[#C9A24B] text-[#0C1F1E]">Spotlight</span>
                   )}
                 </div>
                 <h1 className="font-display font-extrabold text-2xl text-[#0C1F1E] dark:text-[#E6EFEC] leading-tight break-words">
                   {contributor.name}
                 </h1>
-                <p className="font-display text-xs font-semibold text-[#07524C] dark:text-[#FFC45B] break-words">
+                <p className="font-display text-xs font-semibold text-[#07524C] dark:text-[#C9A24B] break-words">
                   {contributor.roleTitle}
                 </p>
               </div>
             </div>
 
             <div className="space-y-2 min-w-0">
-              <div className="hidden sm:flex flex-wrap items-center gap-3 text-xs font-display font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+              <div className="hidden sm:flex flex-wrap items-center gap-3 text-xs font-display font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
                 <span>{contributor.location || 'Lagos'}</span>
                 {contributor.socialHandle && <span>· {contributor.socialHandle}</span>}
                 {contributor.isSpotlight && (
-                  <span className="px-2 py-0.5 rounded-md bg-[#FFC45B] text-[#0C1F1E]">Spotlight</span>
+                  <span className="px-2 py-0.5 rounded-md bg-[#C9A24B] text-[#0C1F1E]">Spotlight</span>
                 )}
-                {contributor.isDemo && <span>· Demo Only Profile</span>}
               </div>
               <h1 className="hidden sm:block font-display font-extrabold text-4xl sm:text-5xl text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                 {contributor.name}
               </h1>
-              <p className="hidden sm:block font-display text-base font-semibold text-[#07524C] dark:text-[#FFC45B] break-words">
+              <p className="hidden sm:block font-display text-base font-semibold text-[#07524C] dark:text-[#C9A24B] break-words">
                 {contributor.roleTitle}
               </p>
               <p className="sm:pt-2 font-serif-body text-sm sm:text-lg text-[#0C1F1E]/90 dark:text-[#E6EFEC]/90 leading-relaxed max-w-2xl break-words">
@@ -587,15 +591,15 @@ export function ContributorDetailPage() {
               <span className="block font-display font-extrabold text-lg sm:text-2xl font-mono-tabular text-[#0C1F1E] dark:text-[#E6EFEC]">
                 {byArticles.length}
               </span>
-              <span className="block font-display text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC] break-words">
+              <span className="block font-display text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2] break-words">
                 Stories
               </span>
             </div>
             <div className="min-w-0">
-              <span className="block font-display font-extrabold text-lg sm:text-2xl font-mono-tabular text-[#07524C] dark:text-[#FFC45B]">
+              <span className="block font-display font-extrabold text-lg sm:text-2xl font-mono-tabular text-[#07524C] dark:text-[#C9A24B]">
                 {byReviews.length}
               </span>
-              <span className="block font-display text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC] break-words">
+              <span className="block font-display text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2] break-words">
                 Verdicts
               </span>
             </div>
@@ -603,7 +607,7 @@ export function ContributorDetailPage() {
               <span className="block font-display font-extrabold text-lg sm:text-2xl font-mono-tabular text-[#0C1F1E] dark:text-[#E6EFEC]">
                 {totalMinutes}m
               </span>
-              <span className="block font-display text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC] break-words">
+              <span className="block font-display text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2] break-words">
                 Archive Read
               </span>
             </div>
@@ -623,7 +627,7 @@ export function ContributorDetailPage() {
                 <div className="flex-1 sm:flex-none min-w-[150px]">
                   <label
                     htmlFor="contributor-dept-filter"
-                    className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+                    className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
                   >
                     Desk
                   </label>
@@ -646,7 +650,7 @@ export function ContributorDetailPage() {
                 <div className="flex-1 sm:flex-none min-w-[140px]">
                   <label
                     htmlFor="contributor-articles-sort"
-                    className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+                    className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
                   >
                     Sort
                   </label>

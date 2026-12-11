@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { BOOTSTRAP_ADMIN_EMAIL, db, getAuthLazy } from '../lib/firebase';
@@ -25,6 +25,8 @@ interface AuthContextValue {
   isContributor: boolean;
   isStaff: boolean;
   authError: string | null;
+  isSigningIn: boolean;
+  clearAuthError: () => void;
   signInWithGoogle: () => Promise<void>;
   logout: () => Promise<void>;
   refreshMembership: () => Promise<ReaderMembership | null>;
@@ -39,6 +41,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [membership, setMembership] = useState<ReaderMembership | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [isSigningIn, setIsSigningIn] = useState(false);
+  const signInInFlightRef = useRef(false);
 
   const syncShelfWithAccount = useCallback(async (uid: string) => {
     try {
@@ -199,7 +203,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, [syncShelfWithAccount]);
 
+  const clearAuthError = useCallback(() => {
+    setAuthError(null);
+  }, []);
+
   const signInWithGoogle = async () => {
+    if (signInInFlightRef.current) return;
+    signInInFlightRef.current = true;
+    setIsSigningIn(true);
     setAuthError(null);
     try {
       const [{ GoogleAuthProvider, signInWithPopup }, auth] = await Promise.all([
@@ -210,9 +221,30 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       provider.setCustomParameters({ prompt: 'select_account' });
       await signInWithPopup(auth, provider);
     } catch (err) {
-      const message =
-        err instanceof Error ? err.message : 'Unable to complete Google sign-in.';
-      setAuthError(message);
+      const code =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? String((err as { code?: unknown }).code || '')
+          : '';
+      if (code === 'auth/cancelled-popup-request') {
+        setAuthError(
+          'A previous Google sign-in popup was superseded or left open. Close any stray sign-in window and click Sign In with Google once.'
+        );
+      } else if (code === 'auth/popup-closed-by-user') {
+        setAuthError(
+          'The Google sign-in window was closed before finishing. Click Sign In with Google to try again.'
+        );
+      } else if (code === 'auth/popup-blocked') {
+        setAuthError(
+          'Your browser blocked the Google sign-in popup. Allow popups for this site and click Sign In with Google again.'
+        );
+      } else {
+        const message =
+          err instanceof Error ? err.message : 'Unable to complete Google sign-in.';
+        setAuthError(message);
+      }
+    } finally {
+      signInInFlightRef.current = false;
+      setIsSigningIn(false);
     }
   };
 
@@ -261,6 +293,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isContributor,
         isStaff,
         authError,
+        isSigningIn,
+        clearAuthError,
         signInWithGoogle,
         logout,
         refreshMembership,

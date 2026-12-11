@@ -76,7 +76,7 @@ export function AboutPage() {
           <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-[#0C1F1E] dark:text-[#E6EFEC]">
             About Nervy Noise
           </h1>
-          <p className="font-serif-body text-base sm:text-xl text-[#465653] dark:text-[#9CB2AC] max-w-3xl leading-relaxed">
+          <p className="font-serif-body text-base sm:text-xl text-[#4E605D] dark:text-[#8FA6A2] max-w-3xl leading-relaxed">
             An independent Nigerian digital publication and curated digital magazine covering culture,
             society, technology, entertainment, sports, relationships, and ideas.
           </p>
@@ -110,7 +110,7 @@ export function AboutPage() {
                     layoutId="about-mobile-tab"
                     transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-xl bg-[#07524C] dark:bg-[#FFC45B] shadow-sm z-0"
+                    className="absolute inset-0 rounded-xl bg-[#07524C] dark:bg-[#C9A24B] shadow-sm z-0"
                   />
                 )}
                 <span className="relative z-10">{t.label}</span>
@@ -155,7 +155,7 @@ export function AboutPage() {
       >
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+            <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
               Editorial Manifesto
             </p>
             <h2
@@ -183,7 +183,7 @@ export function AboutPage() {
                 <h3 className="font-display text-lg sm:text-xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
                   {p.title}
                 </h3>
-                <p className="font-serif-body text-sm sm:text-base leading-relaxed text-[#465653] dark:text-[#9CB2AC]">
+                <p className="font-serif-body text-sm sm:text-base leading-relaxed text-[#4E605D] dark:text-[#8FA6A2]">
                   {p.body}
                 </p>
               </div>
@@ -202,7 +202,7 @@ export function AboutPage() {
       >
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+            <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
               The Masthead
             </p>
             <h2
@@ -222,20 +222,20 @@ export function AboutPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
           <div className="lg:col-span-5 space-y-3 sm:space-y-4 nn-glass rounded-xl p-5 sm:p-6 overflow-hidden min-w-0">
-            <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+            <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
               Six Permanent Desks
             </h3>
             <ul className="divide-y divide-[#0C1F1E]/18 dark:divide-[#E6EFEC]/18">
               {departments.map((dept, i) => (
                 <li key={dept.slug} className="py-2.5 sm:py-3">
                   <Link to={`/${dept.slug}`} className="group block">
-                    <span className="font-mono-tabular text-[11px] text-[#465653] dark:text-[#9CB2AC] mr-2">
+                    <span className="font-mono-tabular text-[11px] text-[#4E605D] dark:text-[#8FA6A2] mr-2">
                       0{i + 1}
                     </span>
-                    <span className="font-display font-bold text-base text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#FFC45B] transition-colors">
+                    <span className="font-display font-bold text-base text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#C9A24B] transition-colors">
                       {dept.name}
                     </span>
-                    <p className="mt-0.5 font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC]">
+                    <p className="mt-0.5 font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2]">
                       {dept.tagline}
                     </p>
                   </Link>
@@ -246,34 +246,48 @@ export function AboutPage() {
 
           <div className="lg:col-span-7 space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC]">
+              <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2]">
                 Contributing Writers &amp; Editors ({contributors.length})
               </h3>
-              <span className="hidden sm:inline font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
-                Inaugural Roster · Demo Copy
+              <span className="hidden sm:inline font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
+                Editorial Masthead
               </span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-              {contributors.map((c) => (
+            {contributors.length === 0 ? (
+              <div className="nn-glass rounded-xl p-5 space-y-2">
+                <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2]">
+                  No contributor profiles have been published to the masthead yet. Apply below if you would like to pitch or write for Nervy Noise.
+                </p>
                 <Link
-                  key={c.slug}
-                  to={`/contributors/${c.slug}`}
-                  className="nn-glass nn-card-interactive rounded-xl p-4 block overflow-hidden min-w-0"
+                  to="/submit?tab=contributor"
+                  className="inline-block font-display text-xs font-bold uppercase tracking-wider editorial-link"
                 >
-                  <p className="font-display font-bold text-base text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
-                    {c.name}
-                  </p>
-                  <p className="font-display text-xs font-semibold text-[#07524C] dark:text-[#FFC45B] mt-0.5 break-words">
-                    {c.roleTitle}
-                  </p>
-                  {c.location && (
-                    <p className="font-mono-tabular text-[11px] text-[#465653] dark:text-[#9CB2AC] mt-1 break-words">
-                      {c.location}
-                    </p>
-                  )}
+                  Apply to Write →
                 </Link>
-              ))}
-            </div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                {contributors.map((c) => (
+                  <Link
+                    key={c.slug}
+                    to={`/contributors/${c.slug}`}
+                    className="nn-glass nn-card-interactive rounded-xl p-4 block overflow-hidden min-w-0"
+                  >
+                    <p className="font-display font-bold text-base text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
+                      {c.name}
+                    </p>
+                    <p className="font-display text-xs font-semibold text-[#07524C] dark:text-[#C9A24B] mt-0.5 break-words">
+                      {c.roleTitle}
+                    </p>
+                    {c.location && (
+                      <p className="font-mono-tabular text-[11px] text-[#4E605D] dark:text-[#8FA6A2] mt-1 break-words">
+                        {c.location}
+                      </p>
+                    )}
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -288,7 +302,7 @@ export function AboutPage() {
       >
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+            <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
               Standards & Accountability
             </p>
             <h2
@@ -311,7 +325,7 @@ export function AboutPage() {
             <h3 className="font-display font-bold text-base text-[#0C1F1E] dark:text-[#E6EFEC]">
               Corrections &amp; Record
             </h3>
-            <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] leading-relaxed break-words">
+            <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed break-words">
               Factual errors are corrected promptly with an explicit visible note inside the
               article body explaining what changed and when.
             </p>
@@ -320,7 +334,7 @@ export function AboutPage() {
             <h3 className="font-display font-bold text-base text-[#0C1F1E] dark:text-[#E6EFEC]">
               Pre-Publication Review
             </h3>
-            <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] leading-relaxed break-words">
+            <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed break-words">
               Reader submissions—Mailroom letters, pitches, and Reader Dilemmas—enter moderation
               and never publish unedited or without human review.
             </p>
@@ -329,9 +343,9 @@ export function AboutPage() {
             <h3 className="font-display font-bold text-base text-[#0C1F1E] dark:text-[#E6EFEC]">
               Independence &amp; Dispatches
             </h3>
-            <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] leading-relaxed break-words">
+            <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed break-words">
               Reviews in The Verdict are unassigned from commercial hype. Reach the desk directly
-              at {settings.contactEmail || 'editorial@nervynoise.example'}.
+              at {settings.contactEmail || 'editorial@nervynoise.com'}.
             </p>
           </div>
         </div>
@@ -342,7 +356,7 @@ export function AboutPage() {
         <div className="flex flex-wrap gap-3 w-full sm:w-auto">
           <Link
             to="/dispatch"
-            className="flex-1 sm:flex-none text-center px-5 py-3 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] transition-all active:scale-[0.98] shadow-sm min-h-[44px] inline-flex items-center justify-center"
+            className="flex-1 sm:flex-none text-center px-5 py-3 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] transition-all active:scale-[0.98] shadow-sm min-h-[44px] inline-flex items-center justify-center"
           >
             Sunday Dispatch
           </Link>
@@ -371,7 +385,7 @@ export function ManifestoPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-12 space-y-6 sm:space-y-10">
       <EchoReveal immediate>
         <header className="pb-5 sm:pb-8 border-b border-[#0C1F1E]/25 dark:border-[#E6EFEC]/25">
-          <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
             Editorial Ethos
           </p>
           <h1 className="mt-1.5 sm:mt-2 font-display font-extrabold text-3xl sm:text-5xl text-[#0C1F1E] dark:text-[#E6EFEC]">
@@ -401,7 +415,7 @@ export function ManifestoPage() {
                   </h2>
                 </div>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#07524C] dark:text-[#FFC45B] shrink-0 transition-transform duration-200 ${
+                  className={`w-4 h-4 text-[#07524C] dark:text-[#C9A24B] shrink-0 transition-transform duration-200 ${
                     isOpen ? 'rotate-180' : ''
                   }`}
                   aria-hidden="true"
@@ -409,7 +423,7 @@ export function ManifestoPage() {
               </button>
               {isOpen && (
                 <div className="px-4 pb-4 pt-1">
-                  <p className="font-serif-body text-sm leading-relaxed text-[#465653] dark:text-[#9CB2AC] break-words">
+                  <p className="font-serif-body text-sm leading-relaxed text-[#4E605D] dark:text-[#8FA6A2] break-words">
                     {p.body}
                   </p>
                 </div>
@@ -431,7 +445,7 @@ export function ManifestoPage() {
                 <h2 className="font-display text-2xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
                   {p.title}
                 </h2>
-                <p className="font-serif-body text-base leading-relaxed text-[#465653] dark:text-[#9CB2AC]">
+                <p className="font-serif-body text-base leading-relaxed text-[#4E605D] dark:text-[#8FA6A2]">
                   {p.body}
                 </p>
               </div>
@@ -457,7 +471,7 @@ export function ContactPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-12 space-y-6 sm:space-y-8">
       <EchoReveal immediate>
         <header className="pb-5 sm:pb-8 border-b border-[#0C1F1E]/25 dark:border-[#E6EFEC]/25">
-          <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
             Correspondence
           </p>
           <h1 className="mt-1.5 sm:mt-2 font-display font-extrabold text-3xl sm:text-5xl text-[#0C1F1E] dark:text-[#E6EFEC]">
@@ -469,22 +483,22 @@ export function ContactPage() {
       <EchoReveal delay={0.05} immediate>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
           <div className="nn-glass rounded-xl p-5 sm:p-7 space-y-2 overflow-hidden min-w-0">
-            <h2 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+            <h2 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
               Editorial Inquiries
             </h2>
             <p className="font-display text-base sm:text-lg font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-all">
-              {settings.contactEmail || 'editorial@nervynoise.example'}
+              {settings.contactEmail || 'editorial@nervynoise.com'}
             </p>
-            <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC]">
+            <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2]">
               For corrections, press review materials, and general editorial questions.
             </p>
           </div>
 
           <div className="nn-glass rounded-xl p-5 sm:p-7 space-y-3 overflow-hidden min-w-0">
-            <h2 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+            <h2 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
               Pitches &amp; Reader Mail
             </h2>
-            <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC]">
+            <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2]">
               Use our moderated submission desk to pitch articles, send Mailroom letters, or share an
               anonymous dilemma.
             </p>
@@ -515,7 +529,7 @@ export function PoliciesPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-12 space-y-6 sm:space-y-8">
       <EchoReveal immediate>
         <header className="pb-5 sm:pb-8 border-b border-[#0C1F1E]/25 dark:border-[#E6EFEC]/25">
-          <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
             Standards &amp; Trust
           </p>
           <h1 className="mt-1.5 sm:mt-2 font-display font-extrabold text-3xl sm:text-5xl text-[#0C1F1E] dark:text-[#E6EFEC]">
@@ -540,7 +554,7 @@ export function PoliciesPage() {
                   {sec.title}
                 </h2>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#07524C] dark:text-[#FFC45B] shrink-0 transition-transform duration-200 ${
+                  className={`w-4 h-4 text-[#07524C] dark:text-[#C9A24B] shrink-0 transition-transform duration-200 ${
                     isOpen ? 'rotate-180' : ''
                   }`}
                   aria-hidden="true"
@@ -548,7 +562,7 @@ export function PoliciesPage() {
               </button>
               {isOpen && (
                 <div className="px-4 pb-4 pt-1">
-                  <p className="font-serif-body text-sm leading-relaxed text-[#465653] dark:text-[#9CB2AC] break-words">
+                  <p className="font-serif-body text-sm leading-relaxed text-[#4E605D] dark:text-[#8FA6A2] break-words">
                     {sec.body}
                   </p>
                 </div>

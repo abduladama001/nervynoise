@@ -106,13 +106,13 @@ export function SeriesIndexPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
       <EchoReveal immediate>
         <header className="pb-6 sm:pb-8 border-b border-[#0C1F1E]/25 dark:border-[#E6EFEC]/25">
-          <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
             Recurring Formats
           </p>
           <h1 className="mt-1.5 sm:mt-2 font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-[#0C1F1E] dark:text-[#E6EFEC]">
             Editorial Series
           </h1>
-          <p className="mt-2 sm:mt-3 font-serif-body text-base sm:text-lg text-[#465653] dark:text-[#9CB2AC] max-w-2xl">
+          <p className="mt-2 sm:mt-3 font-serif-body text-base sm:text-lg text-[#4E605D] dark:text-[#8FA6A2] max-w-2xl">
             Across our six departments, Nervy Noise runs recurring columns and reporting formats—each
             with its own rhythm, argument style, and archive.
           </p>
@@ -129,7 +129,7 @@ export function SeriesIndexPage() {
           <div className="sm:col-span-5">
             <label
               htmlFor="series-format-filter"
-              className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+              className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
             >
               Format
             </label>
@@ -152,7 +152,7 @@ export function SeriesIndexPage() {
           </div>
 
           <div className="sm:col-span-7">
-            <span className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5">
+            <span className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5">
               Search
             </span>
             <ClearableSearchInput
@@ -170,7 +170,7 @@ export function SeriesIndexPage() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono-tabular text-[#465653] dark:text-[#9CB2AC]">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono-tabular text-[#4E605D] dark:text-[#8FA6A2]">
           <span>
             Showing {filteredSeries.length} of {catalog.length} recurring series
           </span>
@@ -202,8 +202,8 @@ export function SeriesIndexPage() {
         </div>
       ) : (
         <>
-          {/* Mobile: Clean Single-Open Borderless Accordion */}
-          <EchoStagger className="md:hidden mt-6 space-y-2.5">
+          {/* Mobile: Compact Single-Open Accordion */}
+          <EchoStagger className="md:hidden mt-5 space-y-2.5">
             {filteredSeries.map((series) => {
               const seriesArticles = filterArticlesBySeries(articles, series.slug);
               const totalEntries = getSeriesEntryCount(series.slug, seriesArticles.length);
@@ -217,21 +217,21 @@ export function SeriesIndexPage() {
                     onClick={() =>
                       setOpenSeriesSlug((prev) => (prev === series.slug ? null : series.slug))
                     }
-                    className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left min-h-[56px] min-w-0"
+                    className="w-full px-3.5 py-3 flex items-center justify-between gap-3 text-left min-h-[52px] min-w-0"
                   >
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] font-display font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] font-display font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
                         <span>{series.cadence}</span>
-                        <span className="text-[#465653] dark:text-[#9CB2AC]">
+                        <span className="text-[#4E605D] dark:text-[#8FA6A2]">
                           · {totalEntries} {totalEntries === 1 ? 'Entry' : 'Entries'}
                         </span>
                       </div>
-                      <p className="font-display font-bold text-lg text-[#0C1F1E] dark:text-[#E6EFEC] line-clamp-2 break-words">
+                      <p className="font-display font-bold text-base text-[#0C1F1E] dark:text-[#E6EFEC] line-clamp-1 break-words">
                         {series.name}
                       </p>
                     </div>
                     <ChevronDown
-                      className={`w-4 h-4 shrink-0 text-[#07524C] dark:text-[#FFC45B] transition-transform duration-200 ${
+                      className={`w-4 h-4 shrink-0 text-[#07524C] dark:text-[#C9A24B] transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                       aria-hidden="true"
@@ -247,29 +247,13 @@ export function SeriesIndexPage() {
                         transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
                         className="overflow-hidden"
                       >
-                        <div className="px-4 pb-4 space-y-3">
-                          <p className="font-display font-medium text-sm text-[#0C1F1E] dark:text-[#E6EFEC]">
-                            {series.tagline}
-                          </p>
-                          <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] leading-relaxed">
+                        <div className="px-3.5 pb-3.5 pt-2.5 border-t border-[#0C1F1E]/12 dark:border-[#E6EFEC]/12 space-y-2.5">
+                          <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed line-clamp-3">
                             {series.description}
                           </p>
-                          {seriesArticles.length > 0 && (
-                            <div className="space-y-2.5 pt-1">
-                              {seriesArticles.slice(0, 2).map((art) => (
-                                <StoryCard
-                                  key={art.id}
-                                  article={art}
-                                  department={deptBySlug[art.departmentSlug]}
-                                  variant="compact"
-                                  horizontalMobile
-                                />
-                              ))}
-                            </div>
-                          )}
                           <Link
                             to={`/series/${series.slug}`}
-                            className="inline-flex items-center justify-center w-full rounded-xl px-4 py-2.5 bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.14em] min-h-[44px]"
+                            className="inline-flex items-center justify-center w-full rounded-xl px-4 py-2 bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.14em] min-h-[40px]"
                           >
                             Open {series.name} →
                           </Link>
@@ -282,124 +266,64 @@ export function SeriesIndexPage() {
             })}
           </EchoStagger>
 
-          {/* Desktop: Full Series Cards */}
-          <div className="hidden md:block mt-8 space-y-8">
-          {filteredSeries.map((series) => {
-            const seriesArticles = filterArticlesBySeries(articles, series.slug);
-            const totalEntries = getSeriesEntryCount(series.slug, seriesArticles.length);
+          {/* Tablet & Desktop: Compact 2–3 Column Series Cards */}
+          <EchoStagger className="hidden md:grid mt-7 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+            {filteredSeries.map((series) => {
+              const seriesArticles = filterArticlesBySeries(articles, series.slug);
+              const totalEntries = getSeriesEntryCount(series.slug, seriesArticles.length);
 
-            return (
-              <EchoReveal key={series.slug}>
-                <section className="nn-glass rounded-xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start overflow-hidden min-w-0">
-                  <div className="lg:col-span-5 space-y-3 min-w-0">
-                  <div className="flex flex-wrap items-center gap-3 text-[11px] font-display font-bold uppercase tracking-[0.14em]">
-                    <span className="text-[#07524C] dark:text-[#FFC45B]">{series.cadence}</span>
-                    <span className="text-[#465653] dark:text-[#9CB2AC]" aria-hidden="true">
-                      ·
-                    </span>
-                    <span className="font-mono-tabular text-[#465653] dark:text-[#9CB2AC]">
-                      {totalEntries} {totalEntries === 1 ? 'Entry' : 'Entries'}
-                    </span>
-                  </div>
+              return (
+                <EchoItem key={series.slug} className="h-full">
+                  <article className="group nn-glass nn-card-interactive rounded-xl p-5 flex flex-col justify-between gap-4 h-full overflow-hidden min-w-0">
+                    <div className="space-y-2 min-w-0">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-display font-bold uppercase tracking-[0.14em]">
+                        <span className="text-[#07524C] dark:text-[#C9A24B]">
+                          {series.cadence}
+                        </span>
+                        <span className="font-mono-tabular text-[#4E605D] dark:text-[#8FA6A2]">
+                          {totalEntries} {totalEntries === 1 ? 'Entry' : 'Entries'}
+                        </span>
+                      </div>
 
-                  <h2 className="font-display font-extrabold text-3xl text-[#0C1F1E] dark:text-[#E6EFEC]">
-                    <Link
-                      to={`/series/${series.slug}`}
-                      className="hover:text-[#07524C] dark:hover:text-[#FFC45B] transition-colors"
-                    >
-                      {series.name}
-                    </Link>
-                  </h2>
-
-                  <p className="font-display font-medium text-base text-[#0C1F1E] dark:text-[#E6EFEC]">
-                    {series.tagline}
-                  </p>
-                  <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] leading-relaxed">
-                    {series.description}
-                  </p>
-
-                  {series.departmentSlugs.length > 0 && (
-                    <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-display">
-                      <span className="text-[#465653] dark:text-[#9CB2AC] uppercase tracking-wider text-[10px] font-bold">
-                        Desks:
-                      </span>
-                      {series.departmentSlugs.map((dSlug) => (
+                      <h2 className="font-display font-extrabold text-xl leading-snug text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                         <Link
-                          key={dSlug}
-                          to={`/${dSlug}`}
-                          className="editorial-link font-semibold"
+                          to={`/series/${series.slug}`}
+                          className="hover:text-[#07524C] dark:hover:text-[#C9A24B] transition-colors"
                         >
-                          {deptBySlug[dSlug]?.name || dSlug}
+                          {series.name}
                         </Link>
-                      ))}
-                    </div>
-                  )}
+                      </h2>
 
-                  <Link
-                    to={`/series/${series.slug}`}
-                    className="editorial-link inline-flex items-center gap-1.5 pt-2 font-display text-xs font-bold uppercase tracking-[0.14em]"
-                  >
-                    Open {series.name} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </Link>
-                </div>
+                      <p className="font-display font-medium text-xs text-[#0C1F1E]/85 dark:text-[#E6EFEC]/85 line-clamp-2 break-words">
+                        {series.tagline}
+                      </p>
 
-                <div className="lg:col-span-7">
-                  {seriesArticles.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                      {seriesArticles.slice(0, 2).map((art) => (
-                        <StoryCard
-                          key={art.id}
-                          article={art}
-                          department={deptBySlug[art.departmentSlug]}
-                          variant="compact"
-                        />
-                      ))}
+                      <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed line-clamp-2 break-words">
+                        {series.description}
+                      </p>
                     </div>
-                  ) : series.slug === 'media-reviews' && reviews.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                      {reviews.slice(0, 2).map((rev) => (
-                        <VerdictScoreCard key={rev.id} review={rev} />
-                      ))}
+
+                    <div className="pt-3 border-t border-[#0C1F1E]/14 dark:border-[#E6EFEC]/14 flex items-center justify-between gap-3 min-w-0">
+                      <div className="min-w-0 truncate text-[11px] font-display text-[#4E605D] dark:text-[#8FA6A2]">
+                        {series.departmentSlugs.length > 0
+                          ? series.departmentSlugs
+                              .slice(0, 2)
+                              .map((dSlug) => deptBySlug[dSlug]?.name || dSlug)
+                              .join(' · ')
+                          : 'Reader Desk'}
+                      </div>
+                      <Link
+                        to={`/series/${series.slug}`}
+                        className="editorial-link inline-flex items-center gap-1 font-display text-[11px] font-bold uppercase tracking-[0.14em] whitespace-nowrap shrink-0"
+                      >
+                        Explore <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </Link>
                     </div>
-                  ) : series.slug === 'the-rankings' && rankings.length > 0 ? (
-                    <RankingListCard ranking={rankings[0]} />
-                  ) : (
-                    <EditorialEmptyState
-                      compact
-                      mark="n"
-                      eyebrow={series.name}
-                      title={
-                        series.slug === 'the-mailroom'
-                          ? 'Open for reader letters and responses'
-                          : 'Next installment in editorial prep'
-                      }
-                      description={
-                        series.slug === 'the-mailroom'
-                          ? 'Send a thoughtful response or counter-argument to an essay and join the conversation.'
-                          : 'Read upcoming dispatches or contribute an idea directly to our editorial desk.'
-                      }
-                      actionTo={
-                        series.slug === 'reader-dilemmas'
-                          ? '/submit?tab=dilemma'
-                          : series.slug === 'the-mailroom'
-                            ? '/submit?tab=mailroom'
-                            : '/submit?tab=pitch'
-                      }
-                      actionLabel={
-                        series.slug === 'reader-dilemmas'
-                          ? 'Send a Dilemma'
-                          : series.slug === 'the-mailroom'
-                            ? 'Write to The Mailroom'
-                            : 'Pitch This Series'
-                      }
-                    />
-                  )}
-                </div>
-                </section>
-              </EchoReveal>
-            );
-          })}
-          </div>
+                  </article>
+                </EchoItem>
+              );
+            })}
+          </EchoStagger>
         </>
       )}
     </div>
@@ -569,20 +493,26 @@ export function SeriesDetailPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
       <Link
         to="/series"
-        className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] hover:text-[#07524C] dark:hover:text-[#FFC45B]"
+        className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#07524C] dark:hover:text-[#C9A24B]"
       >
         <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> All Series
       </Link>
 
       <EchoReveal immediate>
-        <header className="mt-4 pb-6 sm:pb-10 border-b border-[#0C1F1E]/25 dark:border-[#E6EFEC]/25 space-y-3 sm:space-y-4">
+        <header
+          className={`mt-4 border-b border-[#0C1F1E]/25 dark:border-[#E6EFEC]/25 ${
+            series.slug === 'the-rankings'
+              ? 'pb-4 sm:pb-6 space-y-2'
+              : 'pb-6 sm:pb-10 space-y-3 sm:space-y-4'
+          }`}
+        >
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs font-display font-bold uppercase tracking-[0.14em]">
-            <span className="px-2.5 py-0.5 rounded-lg bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E]">
+            <span className="px-2.5 py-0.5 rounded-lg bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E]">
               {series.cadence}
             </span>
             {series.departmentSlugs.map((dSlug) => (
               <React.Fragment key={dSlug}>
-                <span className="text-[#465653] dark:text-[#9CB2AC]" aria-hidden="true">
+                <span className="text-[#4E605D] dark:text-[#8FA6A2]" aria-hidden="true">
                   ·
                 </span>
                 <Link to={`/${dSlug}`} className="editorial-link">
@@ -592,27 +522,39 @@ export function SeriesDetailPage() {
             ))}
           </div>
 
-          <h1 className="font-display font-extrabold text-3xl sm:text-6xl tracking-tight text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
+          <h1
+            className={`font-display font-extrabold tracking-tight text-[#0C1F1E] dark:text-[#E6EFEC] break-words ${
+              series.slug === 'the-rankings' ? 'text-3xl sm:text-4xl' : 'text-3xl sm:text-6xl'
+            }`}
+          >
             {series.name}
           </h1>
-          <p className="font-display text-base sm:text-xl font-medium text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
+          <p className="font-display text-base sm:text-lg font-medium text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
             {series.tagline}
           </p>
-          <p className="font-serif-body text-sm sm:text-lg text-[#465653] dark:text-[#9CB2AC] max-w-2xl leading-relaxed break-words">
+          <p
+            className={`font-serif-body text-sm sm:text-base text-[#4E605D] dark:text-[#8FA6A2] max-w-2xl leading-relaxed break-words ${
+              series.slug === 'the-rankings' ? 'line-clamp-2' : ''
+            }`}
+          >
             {series.description}
           </p>
         </header>
       </EchoReveal>
 
-      {/* Series Stories + Keyboard-Accessible Filters */}
+      {/* Series Stories + Keyboard-Accessible Filters (only show empty box for story-first series) */}
+      {(seriesArticles.length > 0 ||
+        (series.slug !== 'media-reviews' &&
+          series.slug !== 'the-rankings' &&
+          series.slug !== 'reader-dilemmas')) && (
       <section className="mt-6 sm:mt-10">
         <ScrollCard>
         <div className="p-3.5 sm:p-5 nn-glass rounded-xl space-y-3 overflow-hidden min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC]">
+            <h2 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2]">
               Dispatches in {series.name}
             </h2>
-            <div className="flex items-center gap-3 font-mono-tabular text-xs text-[#465653] dark:text-[#9CB2AC]">
+            <div className="flex items-center gap-3 font-mono-tabular text-xs text-[#4E605D] dark:text-[#8FA6A2]">
               <span>
                 {filteredSeriesArticles.length} of {seriesArticles.length}{' '}
                 {seriesArticles.length === 1 ? 'story' : 'stories'}
@@ -635,7 +577,7 @@ export function SeriesDetailPage() {
                 <div className="col-span-1 sm:col-span-3">
                   <label
                     htmlFor={`series-dept-${series.slug}`}
-                    className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+                    className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
                   >
                     Desk
                   </label>
@@ -662,7 +604,7 @@ export function SeriesDetailPage() {
                 <div className="col-span-1 sm:col-span-3">
                   <label
                     htmlFor={`series-tag-${series.slug}`}
-                    className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+                    className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
                   >
                     Topic
                   </label>
@@ -689,7 +631,7 @@ export function SeriesDetailPage() {
               <div className="col-span-2 sm:col-span-3">
                 <label
                   htmlFor={`series-sort-${series.slug}`}
-                  className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+                  className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
                 >
                   Sort
                 </label>
@@ -720,7 +662,7 @@ export function SeriesDetailPage() {
                       : 'sm:col-span-9'
                 }`}
               >
-                <span className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5">
+                <span className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5">
                   Search
                 </span>
                 <ClearableSearchInput
@@ -794,6 +736,7 @@ export function SeriesDetailPage() {
           )}
         </div>
       </section>
+      )}
 
       {/* Series-Specific Formats */}
       {series.slug === 'media-reviews' && (
@@ -803,7 +746,7 @@ export function SeriesDetailPage() {
               <h2 className="font-display font-extrabold text-3xl text-[#0C1F1E] dark:text-[#E6EFEC]">
                 Scored Reviews Archive
               </h2>
-              <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC]">
+              <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2]">
                 Every critique filed under The Verdict’s 0–10 rubric.
               </p>
             </div>
@@ -811,7 +754,7 @@ export function SeriesDetailPage() {
               <div>
                 <label
                   htmlFor="series-review-medium"
-                  className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+                  className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
                 >
                   Medium
                 </label>
@@ -835,7 +778,7 @@ export function SeriesDetailPage() {
               <div>
                 <label
                   htmlFor="series-review-sort"
-                  className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+                  className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
                 >
                   Sort
                 </label>
@@ -883,19 +826,19 @@ export function SeriesDetailPage() {
       )}
 
       {series.slug === 'the-rankings' && (
-        <section className="mt-14 pt-10 border-t border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20 space-y-6">
+        <section className="mt-5 sm:mt-6 pt-5 border-t border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20 space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="font-display font-extrabold text-3xl text-[#0C1F1E] dark:text-[#E6EFEC]">
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0C1F1E] dark:text-[#E6EFEC]">
                 Curated Lists & Indices
               </h2>
-              <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC]">
+              <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2]">
                 Seasonal rankings compiled by our editors—or nominate a scene to watch.
               </p>
             </div>
             <Link
               to="/submit?tab=ranking"
-              className="px-5 py-3 rounded-xl bg-[#DC3322] text-[#FFFFFF] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#07524C] hover:text-[#F6F2EA] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] transition-all active:scale-[0.98] shadow-sm min-h-[44px] inline-flex items-center"
+              className="px-4 py-2.5 rounded-xl bg-[#DC3322] text-[#FFFFFF] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#07524C] hover:text-[#F6F2EA] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] transition-all active:scale-[0.98] shadow-sm min-h-[42px] inline-flex items-center"
             >
               Nominate for The Rankings
             </Link>
@@ -911,15 +854,16 @@ export function SeriesDetailPage() {
             />
           ) : (
             <>
-              <div className="lg:hidden">
+              <div className="md:hidden">
                 <RankingListCard
                   ranking={rankings[0]}
                   previousRankings={rankings.slice(1)}
+                  compactRows
                 />
               </div>
-              <div className="hidden lg:grid grid-cols-2 gap-8">
+              <div className="hidden md:grid grid-cols-2 gap-5 lg:gap-6 items-start">
                 {rankings.map((rnk) => (
-                  <RankingListCard key={rnk.id} ranking={rnk} />
+                  <RankingListCard key={rnk.id} ranking={rnk} compactRows />
                 ))}
               </div>
             </>
@@ -934,13 +878,13 @@ export function SeriesDetailPage() {
               <h2 className="font-display font-extrabold text-3xl text-[#0C1F1E] dark:text-[#E6EFEC]">
                 Open Dilemmas
               </h2>
-              <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC]">
+              <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2]">
                 Read editorial advice and moderated reader responses inside The Reflection.
               </p>
             </div>
             <Link
               to="/submit?tab=dilemma"
-              className="px-5 py-3 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] transition-all active:scale-[0.98] shadow-sm min-h-[44px] inline-flex items-center"
+              className="px-5 py-3 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] transition-all active:scale-[0.98] shadow-sm min-h-[44px] inline-flex items-center"
             >
               Submit a Dilemma
             </Link>
@@ -959,13 +903,13 @@ export function SeriesDetailPage() {
               {dilemmas.map((dil) => (
                 <EchoItem key={dil.id} className="h-full">
                   <div className="nn-glass nn-card-interactive rounded-xl p-4 sm:p-6 space-y-3 overflow-hidden min-w-0 h-full">
-                    <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B] break-words">
+                    <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B] break-words">
                       {dil.submittedByLabel}
                     </span>
                     <h3 className="font-display text-xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                       {dil.title}
                     </h3>
-                    <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] leading-relaxed line-clamp-4 break-words">
+                    <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed line-clamp-4 break-words">
                       {dil.question}
                     </p>
                     <Link

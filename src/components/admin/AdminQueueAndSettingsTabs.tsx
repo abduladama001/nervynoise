@@ -122,19 +122,19 @@ export function AdminSubmissionsTab({
         <h2 className="font-display text-2xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
           Private Moderation Queue
         </h2>
-        <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] break-words">
+        <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] break-words">
           Reader dilemmas, Mailroom letters, article pitches, contributor applications, and ranking
           nominations across Firestore and local preview storage.
         </p>
       </div>
       {msg && (
-        <p role="status" className="p-3 rounded-xl nn-glass font-display text-xs font-bold text-[#07524C] dark:text-[#FFC45B] break-words overflow-hidden">
+        <p role="status" className="p-3 rounded-xl nn-glass font-display text-xs font-bold text-[#07524C] dark:text-[#C9A24B] break-words overflow-hidden">
           {msg}
         </p>
       )}
 
       {submissions.length === 0 ? (
-        <div className="p-8 rounded-xl nn-glass text-center font-serif-body text-[#465653] dark:text-[#9CB2AC] overflow-hidden">
+        <div className="p-8 rounded-xl nn-glass text-center font-serif-body text-[#4E605D] dark:text-[#8FA6A2] overflow-hidden">
           No reader submissions in Firestore queue yet.
         </div>
       ) : (
@@ -145,10 +145,10 @@ export function AdminSubmissionsTab({
               className="p-5 rounded-xl nn-glass space-y-3 overflow-hidden min-w-0"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
-                <div className="font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B]">
+                <div className="font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B]">
                   {sub.type.replace(/_/g, ' ')} · {sub.status}
                 </div>
-                <div className="font-display text-xs text-[#465653] dark:text-[#9CB2AC] break-words min-w-0">
+                <div className="font-display text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words min-w-0">
                   {sub.anonymous ? 'Anonymous' : sub.name}
                   {sub.location ? ` · ${sub.location}` : ''}
                   {sub.email ? ` · ${sub.email}` : ''}
@@ -189,14 +189,14 @@ export function AdminSubmissionsTab({
                 <button
                   type="button"
                   onClick={() => handleDecision(sub, 'in_review')}
-                  className="px-3 py-1.5 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/35 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#FFC45B] font-display text-xs font-bold active:scale-[0.98] transition-all min-h-[38px] whitespace-nowrap shrink-0"
+                  className="px-3 py-1.5 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/35 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#C9A24B] font-display text-xs font-bold active:scale-[0.98] transition-all min-h-[38px] whitespace-nowrap shrink-0"
                 >
                   In Review
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDecision(sub, 'accepted')}
-                  className="px-3 py-1.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold active:scale-[0.98] transition-all min-h-[38px] whitespace-nowrap shrink-0"
+                  className="px-3 py-1.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold active:scale-[0.98] transition-all min-h-[38px] whitespace-nowrap shrink-0"
                 >
                   Accept
                 </button>
@@ -211,7 +211,7 @@ export function AdminSubmissionsTab({
                   <button
                     type="button"
                     onClick={() => handlePromoteDilemma(sub)}
-                    className="px-3 py-1.5 rounded-xl bg-[#FFC45B] text-[#0C1F1E] font-display text-xs font-bold active:scale-[0.98] transition-all min-h-[38px] whitespace-nowrap shrink-0"
+                    className="px-3 py-1.5 rounded-xl bg-[#C9A24B] text-[#0C1F1E] font-display text-xs font-bold active:scale-[0.98] transition-all min-h-[38px] whitespace-nowrap shrink-0"
                   >
                     Send to Dilemmas Desk
                   </button>
@@ -229,14 +229,14 @@ export function AdminSubmissionsTab({
             <h3 className="font-display text-lg font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
               Local Browser Preview Queue ({localSubs.length + localLetters.length})
             </h3>
-            <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] break-words">
-              Items saved in browser demo storage from public Submit and Mailroom forms.
+            <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">
+              Items cached locally in this browser from public Submit and Mailroom forms.
             </p>
           </div>
         </div>
 
         {localSubs.length + localLetters.length === 0 ? (
-          <p className="p-5 rounded-xl nn-glass font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] overflow-hidden">
+          <p className="p-5 rounded-xl nn-glass font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] overflow-hidden">
             No local preview pitches or Mailroom letters stored in this browser.
           </p>
         ) : (
@@ -247,10 +247,10 @@ export function AdminSubmissionsTab({
                 className="p-4 rounded-xl nn-glass space-y-2.5 overflow-hidden min-w-0"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
-                  <span className="font-display text-[11px] font-bold uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B]">
+                  <span className="font-display text-[11px] font-bold uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B]">
                     Local Pitch · {item.type} · {(item.reviewStatus || 'new').replace(/_/g, ' ')}
                   </span>
-                  <span className="font-display text-xs text-[#465653] dark:text-[#9CB2AC] break-words">
+                  <span className="font-display text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">
                     {item.anonymous ? 'Anonymous' : item.name}
                     {item.location ? ` · ${item.location}` : ''}
                   </span>
@@ -258,7 +258,7 @@ export function AdminSubmissionsTab({
                 <div className="font-display font-bold text-sm text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                   {item.subject}
                 </div>
-                <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] leading-relaxed break-words">
+                <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed break-words">
                   {item.body}
                 </p>
                 <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18">
@@ -279,8 +279,8 @@ export function AdminSubmissionsTab({
                         (item.reviewStatus || 'new') === st
                           ? st === 'declined'
                             ? 'bg-[#DC3322] text-[#FFFFFF] border-[#DC3322] shadow-sm'
-                            : 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] border-[#07524C] dark:border-[#FFC45B] shadow-sm'
-                          : 'border-[#0C1F1E]/30 dark:border-[#E6EFEC]/30 text-[#465653] dark:text-[#9CB2AC] hover:border-[#07524C] dark:hover:border-[#FFC45B]'
+                            : 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] border-[#07524C] dark:border-[#C9A24B] shadow-sm'
+                          : 'border-[#0C1F1E]/30 dark:border-[#E6EFEC]/30 text-[#4E605D] dark:text-[#8FA6A2] hover:border-[#07524C] dark:hover:border-[#C9A24B]'
                       }`}
                     >
                       {st.replace(/_/g, ' ')}
@@ -296,11 +296,11 @@ export function AdminSubmissionsTab({
                 className="p-4 rounded-xl nn-glass space-y-2.5 overflow-hidden min-w-0"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
-                  <span className="font-display text-[11px] font-bold uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B]">
+                  <span className="font-display text-[11px] font-bold uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B]">
                     Local Mailroom · {letter.category} ·{' '}
                     {(letter.reviewStatus || 'new').replace(/_/g, ' ')}
                   </span>
-                  <span className="font-display text-xs text-[#465653] dark:text-[#9CB2AC] break-words">
+                  <span className="font-display text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">
                     {letter.authorLabel}
                     {letter.location ? ` · ${letter.location}` : ''}
                   </span>
@@ -308,7 +308,7 @@ export function AdminSubmissionsTab({
                 <div className="font-display font-bold text-sm text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                   {letter.subject}
                 </div>
-                <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] leading-relaxed break-words">
+                <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed break-words">
                   {letter.body}
                 </p>
                 <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18">
@@ -329,8 +329,8 @@ export function AdminSubmissionsTab({
                         (letter.reviewStatus || 'new') === st
                           ? st === 'declined'
                             ? 'bg-[#DC3322] text-[#FFFFFF] border-[#DC3322] shadow-sm'
-                            : 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] border-[#07524C] dark:border-[#FFC45B] shadow-sm'
-                          : 'border-[#0C1F1E]/30 dark:border-[#E6EFEC]/30 text-[#465653] dark:text-[#9CB2AC] hover:border-[#07524C] dark:hover:border-[#FFC45B]'
+                            : 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] border-[#07524C] dark:border-[#C9A24B] shadow-sm'
+                          : 'border-[#0C1F1E]/30 dark:border-[#E6EFEC]/30 text-[#4E605D] dark:text-[#8FA6A2] hover:border-[#07524C] dark:hover:border-[#C9A24B]'
                       }`}
                     >
                       {st.replace(/_/g, ' ')}
@@ -434,7 +434,7 @@ export function AdminNewsletterTab({
             <h2 className="font-display text-2xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
               Newsletter &amp; Dispatch ({subscribers.length})
             </h2>
-            <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] break-words">
+            <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] break-words">
               Subscribers stored securely in Firestore with cadence tracking and optional external ESP webhook sync.
             </p>
           </div>
@@ -442,14 +442,14 @@ export function AdminNewsletterTab({
             type="button"
             onClick={exportCsv}
             disabled={subscribers.length === 0}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all font-display text-xs font-bold uppercase disabled:opacity-40 min-h-[40px]"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all font-display text-xs font-bold uppercase disabled:opacity-40 min-h-[40px]"
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" /> Export CSV
           </button>
         </div>
 
         <div className="p-5 rounded-xl nn-glass space-y-2 overflow-hidden min-w-0">
-          <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B]">
+          <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B]">
             External Provider &amp; Payment Gateway Status
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-display text-[#0C1F1E] dark:text-[#E6EFEC] pt-1">
@@ -474,7 +474,7 @@ export function AdminNewsletterTab({
               </strong>
             </div>
           </div>
-          <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] break-words">
+          <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">
             Add <code>NEWSLETTER_WEBHOOK_URL</code>, <code>PAYSTACK_SECRET_KEY</code>, or{' '}
             <code>STRIPE_SECRET_KEY</code> + <code>STRIPE_WEBHOOK_SECRET</code> to server
             environment secrets for automated live mail &amp; card settlement. Secrets never touch client bundles.
@@ -495,7 +495,7 @@ export function AdminNewsletterTab({
               <tbody className="divide-y divide-[#0C1F1E]/14 dark:divide-[#E6EFEC]/14">
                 {subscribers.length === 0 ? (
                   <tr>
-                    <td colSpan={4} className="p-6 text-center font-serif-body text-[#465653] dark:text-[#9CB2AC]">
+                    <td colSpan={4} className="p-6 text-center font-serif-body text-[#4E605D] dark:text-[#8FA6A2]">
                       No subscribers recorded yet.
                     </td>
                   </tr>
@@ -503,11 +503,11 @@ export function AdminNewsletterTab({
                   subscribers.map((s) => (
                     <tr key={s.id} className="hover:bg-[#E7EEEB]/45 dark:hover:bg-[#102826]/60 transition-colors">
                       <td className="p-3.5 font-display font-medium text-[#0C1F1E] dark:text-[#E6EFEC]">{s.email}</td>
-                      <td className="p-3.5 font-display text-[#465653] dark:text-[#9CB2AC]">{s.name || '—'}</td>
-                      <td className="p-3.5 font-display text-xs text-[#465653] dark:text-[#9CB2AC]">
+                      <td className="p-3.5 font-display text-[#4E605D] dark:text-[#8FA6A2]">{s.name || '—'}</td>
+                      <td className="p-3.5 font-display text-xs text-[#4E605D] dark:text-[#8FA6A2]">
                         {(s.cadence || 'sunday_dispatch').replace(/_/g, ' ')}
                       </td>
-                      <td className="p-3.5 font-display text-xs font-bold uppercase text-[#07524C] dark:text-[#FFC45B]">
+                      <td className="p-3.5 font-display text-xs font-bold uppercase text-[#07524C] dark:text-[#C9A24B]">
                         {s.status}
                       </td>
                     </tr>
@@ -525,7 +525,7 @@ export function AdminNewsletterTab({
           <h2 className="font-display text-2xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
             Fiction Desk Memberships &amp; Passes ({memberships.length})
           </h2>
-          <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] break-words">
+          <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] break-words">
             Readers cannot self-upgrade memberships. Editors and Super Admins manage passes and
             member states here or via verified gateway settlement.
           </p>
@@ -536,7 +536,7 @@ export function AdminNewsletterTab({
           className="p-5 rounded-xl nn-glass space-y-4 overflow-hidden min-w-0"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B]">
+            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B]">
               Grant or Update Reader Membership
             </h3>
             {users.length > 0 && (
@@ -640,7 +640,7 @@ export function AdminNewsletterTab({
               {memberBusy ? 'Saving...' : 'Save Membership Pass'}
             </button>
             {memberMsg && (
-              <span role="status" className="font-display text-xs font-bold text-[#07524C] dark:text-[#FFC45B]">
+              <span role="status" className="font-display text-xs font-bold text-[#07524C] dark:text-[#C9A24B]">
                 {memberMsg}
               </span>
             )}
@@ -662,7 +662,7 @@ export function AdminNewsletterTab({
               <tbody className="divide-y divide-[#0C1F1E]/14 dark:divide-[#E6EFEC]/14">
                 {memberships.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="p-6 text-center font-serif-body text-[#465653] dark:text-[#9CB2AC]">
+                    <td colSpan={5} className="p-6 text-center font-serif-body text-[#4E605D] dark:text-[#8FA6A2]">
                       No reader memberships granted yet.
                     </td>
                   </tr>
@@ -673,17 +673,17 @@ export function AdminNewsletterTab({
                         <div className="font-display font-medium text-[#0C1F1E] dark:text-[#E6EFEC]">
                           {m.email}
                         </div>
-                        <div className="font-mono-tabular text-[11px] text-[#465653] dark:text-[#9CB2AC]">
+                        <div className="font-mono-tabular text-[11px] text-[#4E605D] dark:text-[#8FA6A2]">
                           {m.uid}
                         </div>
                       </td>
-                      <td className="p-3.5 font-display text-xs font-bold uppercase text-[#07524C] dark:text-[#FFC45B]">
+                      <td className="p-3.5 font-display text-xs font-bold uppercase text-[#07524C] dark:text-[#C9A24B]">
                         {m.tier.replace(/_/g, ' ')}
                       </td>
                       <td className="p-3.5 font-display text-xs font-bold uppercase text-[#0C1F1E] dark:text-[#E6EFEC]">
                         {m.status}
                       </td>
-                      <td className="p-3.5 font-display text-xs text-[#465653] dark:text-[#9CB2AC]">
+                      <td className="p-3.5 font-display text-xs text-[#4E605D] dark:text-[#8FA6A2]">
                         {m.source.replace(/_/g, ' ')}
                       </td>
                       <td className="p-3.5 text-right whitespace-nowrap space-x-2">
@@ -704,7 +704,7 @@ export function AdminNewsletterTab({
                               });
                               await onReload?.();
                             }}
-                            className="px-2.5 py-1 rounded-lg bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-semibold active:scale-[0.98] transition-all"
+                            className="px-2.5 py-1 rounded-lg bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-semibold active:scale-[0.98] transition-all"
                           >
                             Activate
                           </button>
@@ -794,7 +794,7 @@ export function AdminSettingsAndRolesTab({
   return (
     <div className="space-y-10 min-w-0">
       {msg && (
-        <p role="status" className="p-3 rounded-xl nn-glass font-display text-xs font-bold text-[#07524C] dark:text-[#FFC45B] break-words overflow-hidden">
+        <p role="status" className="p-3 rounded-xl nn-glass font-display text-xs font-bold text-[#07524C] dark:text-[#C9A24B] break-words overflow-hidden">
           {msg}
         </p>
       )}
@@ -811,7 +811,7 @@ export function AdminSettingsAndRolesTab({
             type="checkbox"
             checked={form.announcementActive}
             onChange={(e) => setForm({ ...form, announcementActive: e.target.checked })}
-            className="w-4 h-4 accent-[#07524C] dark:accent-[#FFC45B]"
+            className="w-4 h-4 accent-[#07524C] dark:accent-[#C9A24B]"
           />
           Show Announcement Strip
         </label>
@@ -878,7 +878,7 @@ export function AdminSettingsAndRolesTab({
         <div>
           <button
             type="submit"
-            className="px-5 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all font-display text-xs font-bold uppercase min-h-[44px]"
+            className="px-5 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all font-display text-xs font-bold uppercase min-h-[44px]"
           >
             Save Settings
           </button>
@@ -890,7 +890,7 @@ export function AdminSettingsAndRolesTab({
           <h2 className="font-display text-2xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
             Staff Role Access (Super Admin)
           </h2>
-          <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] break-words">
+          <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] break-words">
             Grant Editor or Contributor access by entering a signed-in user’s Firebase UID and
             verified Google email.
           </p>
@@ -941,7 +941,7 @@ export function AdminSettingsAndRolesTab({
               >
                 <span className="min-w-0 break-all">
                   <strong>{sr.email}</strong> · {sr.role} ·{' '}
-                  <span className="font-mono-tabular text-[#465653] dark:text-[#9CB2AC]">{sr.uid}</span>
+                  <span className="font-mono-tabular text-[#4E605D] dark:text-[#8FA6A2]">{sr.uid}</span>
                 </span>
                 <button
                   type="button"

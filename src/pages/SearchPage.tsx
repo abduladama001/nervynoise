@@ -112,7 +112,7 @@ export function SearchPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
       <EchoReveal immediate>
         <header className="p-4 sm:p-8 nn-glass rounded-xl overflow-hidden min-w-0">
-          <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
             Archive Index
           </p>
           <h1 className="mt-1.5 sm:mt-2 font-display font-extrabold text-3xl sm:text-5xl text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
@@ -127,7 +127,7 @@ export function SearchPage() {
             className="mt-4 sm:mt-6 grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3 items-end max-w-4xl"
           >
             <div className="sm:col-span-6">
-              <span className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5">
+              <span className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5">
                 Keywords
               </span>
               <ClearableSearchInput
@@ -146,7 +146,7 @@ export function SearchPage() {
             <div className="sm:col-span-4">
               <label
                 htmlFor="search-scope-filter"
-                className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+                className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
               >
                 Section
               </label>
@@ -171,7 +171,7 @@ export function SearchPage() {
             <div className="sm:col-span-2">
               <button
                 type="submit"
-                className="w-full px-5 py-3 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] transition-all active:scale-[0.98] shadow-sm min-h-[44px]"
+                className="w-full px-5 py-3 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] transition-all active:scale-[0.98] shadow-sm min-h-[44px]"
               >
                 Search
               </button>
@@ -180,7 +180,7 @@ export function SearchPage() {
         </header>
       </EchoReveal>
 
-      <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-between gap-3 font-mono-tabular text-xs text-[#465653] dark:text-[#9CB2AC]">
+      <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-between gap-3 font-mono-tabular text-xs text-[#4E605D] dark:text-[#8FA6A2]">
         <span>
           {visibleCount} matching {visibleCount === 1 ? 'entry' : 'entries'}
           {queryText.trim() ? ` for “${queryText.trim()}”` : ''}
@@ -263,7 +263,7 @@ export function SearchPage() {
                       <h3 className="font-display font-bold text-base sm:text-lg break-words">
                         {d.name}
                       </h3>
-                      <p className="mt-1 font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] break-words">
+                      <p className="mt-1 font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] break-words">
                         {d.tagline}
                       </p>
                     </Link>
@@ -285,13 +285,13 @@ export function SearchPage() {
                       to={`/series/${s.slug}`}
                       className="block h-full p-4 sm:p-5 nn-glass nn-card-interactive rounded-xl focus-visible:outline-2 focus-visible:outline-[#07524C] overflow-hidden min-w-0"
                     >
-                      <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+                      <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
                         {s.cadence}
                       </span>
                       <h3 className="mt-1 font-display font-bold text-base sm:text-lg break-words">
                         {s.name}
                       </h3>
-                      <p className="mt-1 font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] break-words">
+                      <p className="mt-1 font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] break-words">
                         {s.tagline}
                       </p>
                     </Link>
@@ -316,7 +316,7 @@ export function SearchPage() {
                       <h3 className="font-display font-bold text-base sm:text-lg break-words">
                         {c.name}
                       </h3>
-                      <p className="font-display text-xs text-[#465653] dark:text-[#9CB2AC] break-words">
+                      <p className="font-display text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">
                         {c.roleTitle}
                       </p>
                     </Link>

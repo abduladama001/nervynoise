@@ -1,10 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldAlert, SlidersHorizontal, Sparkles } from 'lucide-react';
+import { ShieldAlert, SlidersHorizontal } from 'lucide-react';
 import {
   getLocalDemoSubmissions,
   getLocalMailroomLetters,
-  seedDemoReviewQueueSamples,
   updateLocalMailroomLetterStatus,
   updateLocalSubmissionStatus,
 } from '../services/editorialService';
@@ -54,9 +53,9 @@ export function EditorPage() {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   useHead({
-    title: 'Demo Review Queue — Nervy Noise',
+    title: 'Local Submission Triage Desk — Nervy Noise',
     description:
-      'Demonstration-only local triage queue for contributor submissions and Mailroom letters.',
+      'Browser-local editorial triage queue for reader pitches, dilemmas, and Mailroom correspondence.',
     path: '/editor',
     noIndex: true,
   });
@@ -70,20 +69,14 @@ export function EditorPage() {
   const handleSubmissionStatus = (id: string, nextStatus: EditorReviewStatus) => {
     const updated = updateLocalSubmissionStatus(id, nextStatus, notesDraft[id]);
     setSubmissions(updated);
-    setFeedback(`Submission status changed to "${STATUS_LABELS[nextStatus]}" (Demo Only · local browser storage).`);
+    setFeedback(`Submission status changed to "${STATUS_LABELS[nextStatus]}" in local browser queue.`);
   };
 
   // SWAP: Replace localStorage Mailroom letter triage with authenticated Firestore/CMS workflow updates.
   const handleLetterStatus = (id: string, nextStatus: EditorReviewStatus) => {
     const updated = updateLocalMailroomLetterStatus(id, nextStatus, notesDraft[id]);
     setLetters(updated);
-    setFeedback(`Mailroom letter marked "${STATUS_LABELS[nextStatus]}" (Demo Only · local browser storage).`);
-  };
-
-  const handleSeedSamples = () => {
-    seedDemoReviewQueueSamples();
-    reloadLocal();
-    setFeedback('Loaded sample submissions and Mailroom correspondence into your local queue.');
+    setFeedback(`Mailroom letter marked "${STATUS_LABELS[nextStatus]}" in local browser queue.`);
   };
 
   type UnifiedItem =
@@ -185,11 +178,11 @@ export function EditorPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-5 sm:space-y-8">
-      {/* Prominent Demo Only · No Security Notice */}
+      {/* Local Browser Queue Notice */}
       <EchoReveal immediate>
         <div
           role="note"
-          aria-label="Demo mode notice"
+          aria-label="Local browser storage notice"
           className="nn-glass rounded-xl border-2 border-[#DC3322]/70 dark:border-[#FF5A45]/70 p-4 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 overflow-hidden min-w-0"
         >
           <div className="flex items-start gap-2.5 sm:gap-3 min-w-0">
@@ -199,20 +192,20 @@ export function EditorPage() {
             />
             <div className="space-y-1 sm:space-y-1.5 min-w-0">
               <p className="inline-block px-2.5 py-0.5 rounded-md bg-[#DC3322] text-[#FFFFFF] font-display text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em]">
-                Demo Only · Local Browser Storage Only
+                Local Browser Triage Workspace
               </p>
               <p className="hidden sm:block font-serif-body text-sm text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
-                This triage workspace reads and updates locally stored contributor submissions and
-                Mailroom letters in your browser. It has no login gate and does not modify Firestore.
+                This triage route reads and updates contributor pitches and Mailroom letters saved
+                on your browser device without modifying the live Firestore newsroom database.
               </p>
-              <p className="sm:hidden font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] break-words">
+              <p className="sm:hidden font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">
                 Updates stay local in this browser without affecting Firestore.
               </p>
             </div>
           </div>
           <Link
             to="/admin"
-            className="w-full md:w-auto text-center px-4 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider whitespace-nowrap shrink-0 hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all min-h-[44px] inline-flex items-center justify-center"
+            className="w-full md:w-auto text-center px-4 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider whitespace-nowrap shrink-0 hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all min-h-[44px] inline-flex items-center justify-center"
           >
             Open Protected CMS (/admin) →
           </Link>
@@ -222,13 +215,13 @@ export function EditorPage() {
       <EchoReveal immediate delay={0.05}>
         <header className="pb-5 sm:pb-6 border-b border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="min-w-0">
-            <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
-              Editorial Triage Prototype (Demo Only)
+            <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
+              Editorial Desk Triage · Browser Tray
             </p>
             <h1 className="mt-1.5 sm:mt-2 font-display font-extrabold text-3xl sm:text-5xl text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
-              Demo Review Queue
+              Submission Triage Queue
             </h1>
-            <p className="mt-1.5 sm:mt-2 font-serif-body text-sm sm:text-base text-[#465653] dark:text-[#9CB2AC] max-w-2xl">
+            <p className="mt-1.5 sm:mt-2 font-serif-body text-sm sm:text-base text-[#4E605D] dark:text-[#8FA6A2] max-w-2xl">
               Review pitches, dilemmas, contributor applications, and Mailroom letters saved via
               <Link to="/submit" className="editorial-link mx-1">
                 /submit
@@ -240,20 +233,11 @@ export function EditorPage() {
               .
             </p>
           </div>
-
-          <button
-            type="button"
-            onClick={handleSeedSamples}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl nn-glass font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B] active:scale-[0.98] transition-all min-h-[44px] shrink-0"
-          >
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-            Load Sample Queue Items
-          </button>
         </header>
       </EchoReveal>
 
       {/* Filters */}
-      <section aria-label="Filter demo review queue" className="nn-glass rounded-xl p-4 sm:p-5 space-y-3 sm:space-y-4 overflow-hidden min-w-0">
+      <section aria-label="Filter submission triage queue" className="nn-glass rounded-xl p-4 sm:p-5 space-y-3 sm:space-y-4 overflow-hidden min-w-0">
         <div className="flex items-center gap-2.5 md:hidden">
           <ClearableSearchInput
             id="editor-queue-search-mobile"
@@ -270,7 +254,7 @@ export function EditorPage() {
             onClick={() => setMobileFiltersOpen((v) => !v)}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl font-display text-xs font-bold uppercase tracking-wider min-h-[44px] whitespace-nowrap shrink-0 transition-colors ${
               mobileFiltersOpen || kindFilter !== 'all' || statusFilter !== 'all'
-                ? 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E]'
+                ? 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E]'
                 : 'bg-[#F6F2EA]/80 dark:bg-[#102826]/80 text-[#0C1F1E] dark:text-[#E6EFEC]'
             }`}
           >
@@ -314,7 +298,7 @@ export function EditorPage() {
         <p
           role="status"
           aria-live="polite"
-          className="p-3.5 rounded-xl nn-glass font-display text-xs font-bold text-[#07524C] dark:text-[#FFC45B] break-words"
+          className="p-3.5 rounded-xl nn-glass font-display text-xs font-bold text-[#07524C] dark:text-[#C9A24B] break-words"
         >
           {feedback}
         </p>
@@ -324,11 +308,9 @@ export function EditorPage() {
       {unifiedItems.length === 0 ? (
         <EditorialEmptyState
           mark="nn"
-          eyebrow="Demo Queue Empty"
-          title="No local submissions or Mailroom letters saved yet."
-          description="Submit an entry on /submit or /mailroom, or load sample queue items to test status transitions."
-          onReset={handleSeedSamples}
-          resetLabel="Load Sample Queue Items"
+          eyebrow="Triage Queue Empty"
+          title="No browser submissions or Mailroom letters saved yet."
+          description="Any reader pitch, dilemma, or Mailroom letter sent from this browser will appear here for local review."
           actionTo="/submit"
           actionLabel="Open /submit"
         />
@@ -352,23 +334,23 @@ export function EditorPage() {
               <article className="nn-glass rounded-xl p-4 sm:p-6 space-y-3 sm:space-y-4 overflow-hidden min-w-0">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-display font-bold uppercase tracking-[0.14em]">
                   <div className="flex flex-wrap items-center gap-2 min-w-0">
-                    <span className="text-[#07524C] dark:text-[#FFC45B] break-words">{item.badge}</span>
-                    <span className="text-[#465653] dark:text-[#9CB2AC]" aria-hidden="true">
+                    <span className="text-[#07524C] dark:text-[#C9A24B] break-words">{item.badge}</span>
+                    <span className="text-[#4E605D] dark:text-[#8FA6A2]" aria-hidden="true">
                       ·
                     </span>
                     <span
                       className={
                         item.status === 'accepted'
-                          ? 'text-[#07524C] dark:text-[#FFC45B]'
+                          ? 'text-[#07524C] dark:text-[#C9A24B]'
                           : item.status === 'declined'
                             ? 'px-2 py-0.5 rounded-md bg-[#DC3322] text-[#FFFFFF]'
-                            : 'text-[#465653] dark:text-[#9CB2AC]'
+                            : 'text-[#4E605D] dark:text-[#8FA6A2]'
                       }
                     >
                       Status: {STATUS_LABELS[item.status]}
                     </span>
                   </div>
-                  <span className="font-mono-tabular text-[#465653] dark:text-[#9CB2AC] break-words">
+                  <span className="font-mono-tabular text-[#4E605D] dark:text-[#8FA6A2] break-words">
                     {item.author}
                     {item.location ? ` · ${item.location}` : ''} · {item.date}
                   </span>
@@ -421,9 +403,9 @@ export function EditorPage() {
                               ? st === 'declined'
                                 ? 'bg-[#DC3322] text-[#FFFFFF] border-[#DC3322] shadow-sm'
                                 : st === 'accepted'
-                                  ? 'bg-[#07524C] text-[#F6F2EA] border-[#07524C] dark:bg-[#FFC45B] dark:text-[#0C1F1E] dark:border-[#FFC45B] shadow-sm'
-                                  : 'bg-[#FFC45B] text-[#0C1F1E] border-[#FFC45B] shadow-sm'
-                              : 'border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B]'
+                                  ? 'bg-[#07524C] text-[#F6F2EA] border-[#07524C] dark:bg-[#C9A24B] dark:text-[#0C1F1E] dark:border-[#C9A24B] shadow-sm'
+                                  : 'bg-[#C9A24B] text-[#0C1F1E] border-[#C9A24B] shadow-sm'
+                              : 'border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B]'
                           }`}
                         >
                           {STATUS_LABELS[st]}

@@ -79,8 +79,8 @@ export function AdminOverviewTracking({
   loading,
   onNavigateTab,
   onJumpToArticlesFilter,
-  onSeedDemo,
   onClearDemo,
+  onPurgeSite,
 }: {
   articles: Article[];
   issues: Issue[];
@@ -92,15 +92,13 @@ export function AdminOverviewTracking({
   loading: boolean;
   onNavigateTab: (tab: string) => void;
   onJumpToArticlesFilter: (status: 'all' | ArticleStatus) => void;
-  onSeedDemo: () => Promise<void>;
   onClearDemo: () => Promise<void>;
+  onPurgeSite: () => Promise<void>;
 }) {
-  const { isEditor } = useAuth();
-  const { articles: publicArticles } = usePublicationData();
+  const { isEditor, isSuperAdmin } = useAuth();
+  const [confirmPurge, setConfirmPurge] = useState(false);
 
-  // If Firestore hasn't been seeded yet, evaluate readiness against public fallback cleanly
-  const trackingArticles = articles.length > 0 ? articles : publicArticles;
-  const usingDemoFallback = articles.length === 0 && publicArticles.length > 0;
+  const trackingArticles = articles;
 
   const localQueuePending = useMemo(() => {
     const subs = getLocalDemoSubmissions().filter(
@@ -175,62 +173,62 @@ export function AdminOverviewTracking({
       {/* KPI Summary Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         <div className="p-4 nn-glass rounded-xl overflow-hidden min-w-0">
-          <div className="font-display text-[11px] font-bold uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC]">
+          <div className="font-display text-[11px] font-bold uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2]">
             Published Live
           </div>
           <div className="mt-1.5 font-mono-tabular text-3xl font-bold text-[#DC3322] dark:text-[#FF5A45]">
             {publishedCount}
           </div>
-          <div className="mt-1 font-display text-[11px] text-[#465653] dark:text-[#9CB2AC] break-words">
-            {usingDemoFallback ? 'Demo baseline' : `${articles.length} total in DB`}
+          <div className="mt-1 font-display text-[11px] text-[#4E605D] dark:text-[#8FA6A2] break-words">
+            {articles.length} total in DB
           </div>
         </div>
 
         <div className="p-4 nn-glass rounded-xl overflow-hidden min-w-0">
-          <div className="font-display text-[11px] font-bold uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC]">
+          <div className="font-display text-[11px] font-bold uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2]">
             In Pipeline
           </div>
           <div className="mt-1.5 font-mono-tabular text-3xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
             {activeDraftCount + tasks.filter((t) => t.stage !== 'published').length}
           </div>
-          <div className="mt-1 font-display text-[11px] text-[#465653] dark:text-[#9CB2AC] break-words">
+          <div className="mt-1 font-display text-[11px] text-[#4E605D] dark:text-[#8FA6A2] break-words">
             {tasks.filter((t) => t.stage !== 'published').length} active assignments
           </div>
         </div>
 
         <div className="p-4 nn-glass rounded-xl overflow-hidden min-w-0">
-          <div className="font-display text-[11px] font-bold uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC]">
+          <div className="font-display text-[11px] font-bold uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2]">
             Moderation Queue
           </div>
-          <div className="mt-1.5 font-mono-tabular text-3xl font-bold text-[#07524C] dark:text-[#FFC45B]">
+          <div className="mt-1.5 font-mono-tabular text-3xl font-bold text-[#07524C] dark:text-[#C9A24B]">
             {totalPendingQueue}
           </div>
-          <div className="mt-1 font-display text-[11px] text-[#465653] dark:text-[#9CB2AC] break-words">
+          <div className="mt-1 font-display text-[11px] text-[#4E605D] dark:text-[#8FA6A2] break-words">
             {firestorePending} cloud · {localQueuePending} local
           </div>
         </div>
 
         <div className="p-4 nn-glass rounded-xl overflow-hidden min-w-0">
-          <div className="font-display text-[11px] font-bold uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC]">
+          <div className="font-display text-[11px] font-bold uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2]">
             Reader Signals
           </div>
           <div className="mt-1.5 font-mono-tabular text-3xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
             {totalReactions}
           </div>
-          <div className="mt-1 font-display text-[11px] text-[#465653] dark:text-[#9CB2AC] break-words">
+          <div className="mt-1 font-display text-[11px] text-[#4E605D] dark:text-[#8FA6A2] break-words">
             {subscribers.length} subscribers
           </div>
         </div>
 
         <div className="p-4 nn-glass rounded-xl overflow-hidden min-w-0">
-          <div className="font-display text-[11px] font-bold uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC]">
+          <div className="font-display text-[11px] font-bold uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2]">
             QA Readiness
           </div>
           <div className="mt-1.5 font-mono-tabular text-3xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
             {overallReadinessPct}%
           </div>
-          <div className="mt-1 font-display text-[11px] text-[#465653] dark:text-[#9CB2AC] break-words">
-            {issues.length || 1} edition active
+          <div className="mt-1 font-display text-[11px] text-[#4E605D] dark:text-[#8FA6A2] break-words">
+            {issues.length} {issues.length === 1 ? 'edition' : 'editions'} in DB
           </div>
         </div>
       </div>
@@ -242,14 +240,14 @@ export function AdminOverviewTracking({
             <h2 className="font-display text-lg font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
               Story Workflow Pipeline
             </h2>
-            <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC]">
+            <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2]">
               Click any stage to filter and work through pieces in that status.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onNavigateTab('tracker')}
-            className="font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B] underline decoration-[#07524C] dark:decoration-[#FFC45B] hover:decoration-[#DC3322] dark:hover:decoration-[#FF5A45] hover:decoration-2 transition-colors"
+            className="font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B] underline decoration-[#07524C] dark:decoration-[#C9A24B] hover:decoration-[#DC3322] dark:hover:decoration-[#FF5A45] hover:decoration-2 transition-colors"
           >
             Open Production Tracker →
           </button>
@@ -265,7 +263,7 @@ export function AdminOverviewTracking({
                 onClick={() => onJumpToArticlesFilter(st.key)}
                 className="text-left p-3 rounded-xl border border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20 bg-[#F6F2EA]/75 dark:bg-[#102826]/70 hover:border-[#DC3322] dark:hover:border-[#FF5A45] hover:-translate-y-0.5 active:scale-[0.98] transition-all min-w-0"
               >
-                <div className="font-display text-[10px] font-bold uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC] truncate">
+                <div className="font-display text-[10px] font-bold uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2] truncate">
                   {st.label}
                 </div>
                 <div className="mt-1 font-mono-tabular text-2xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
@@ -285,7 +283,7 @@ export function AdminOverviewTracking({
               <AlertCircle className="w-4 h-4 text-[#DC3322] dark:text-[#FF5A45] shrink-0" aria-hidden="true" />
               <span>Needs Attention Right Now</span>
             </h2>
-            <span className="font-mono-tabular text-xs text-[#465653] dark:text-[#9CB2AC] shrink-0">
+            <span className="font-mono-tabular text-xs text-[#4E605D] dark:text-[#8FA6A2] shrink-0">
               {urgentTasks.length + readyForReview.length + totalPendingQueue} items
             </span>
           </div>
@@ -297,7 +295,7 @@ export function AdminOverviewTracking({
                   <div className="font-display font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                     {totalPendingQueue} pending reader submissions & letters
                   </div>
-                  <div className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] break-words">
+                  <div className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">
                     Pitches, reader dilemmas, and Mailroom correspondence waiting for review.
                   </div>
                 </div>
@@ -320,7 +318,7 @@ export function AdminOverviewTracking({
                     </span>
                     {t.title}
                   </div>
-                  <div className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] break-words">
+                  <div className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">
                     Assigned to {t.assigneeName} · Stage: {t.stage.replace(/_/g, ' ')}
                     {t.targetDate ? ` · Due ${t.targetDate}` : ''}
                   </div>
@@ -341,14 +339,14 @@ export function AdminOverviewTracking({
                   <div className="font-display font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                     Ready for Editor Sign-Off: {art.title}
                   </div>
-                  <div className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] break-words">
+                  <div className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">
                     By {art.authorName} · {art.departmentSlug}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => onJumpToArticlesFilter('ready_for_review')}
-                  className="px-3 py-1.5 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/35 text-[#0C1F1E] dark:text-[#E6EFEC] font-display text-xs font-bold uppercase shrink-0 hover:border-[#07524C] dark:hover:border-[#FFC45B] active:scale-[0.98] transition-all"
+                  className="px-3 py-1.5 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/35 text-[#0C1F1E] dark:text-[#E6EFEC] font-display text-xs font-bold uppercase shrink-0 hover:border-[#07524C] dark:hover:border-[#C9A24B] active:scale-[0.98] transition-all"
                 >
                   Review
                 </button>
@@ -356,7 +354,7 @@ export function AdminOverviewTracking({
             ))}
 
             {totalPendingQueue === 0 && urgentTasks.length === 0 && readyForReview.length === 0 && (
-              <li className="py-6 text-center font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC]">
+              <li className="py-6 text-center font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2]">
                 All urgent desk tasks, reviews, and moderation queues are clear.
               </li>
             )}
@@ -367,20 +365,20 @@ export function AdminOverviewTracking({
         <section className="lg:col-span-6 nn-glass rounded-xl p-6 space-y-4 overflow-hidden min-w-0">
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#0C1F1E]/15 dark:border-[#E6EFEC]/15">
             <h2 className="font-display text-base font-bold text-[#0C1F1E] dark:text-[#E6EFEC] flex items-center gap-2">
-              <Activity className="w-4 h-4 text-[#07524C] dark:text-[#FFC45B] shrink-0" aria-hidden="true" />
+              <Activity className="w-4 h-4 text-[#07524C] dark:text-[#C9A24B] shrink-0" aria-hidden="true" />
               <span>Recent Newsroom Activity</span>
             </h2>
             <button
               type="button"
               onClick={() => onNavigateTab('activity')}
-              className="font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B] underline decoration-[#07524C] dark:decoration-[#FFC45B] hover:decoration-[#DC3322] dark:hover:decoration-[#FF5A45] hover:decoration-2 transition-colors shrink-0"
+              className="font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B] underline decoration-[#07524C] dark:decoration-[#C9A24B] hover:decoration-[#DC3322] dark:hover:decoration-[#FF5A45] hover:decoration-2 transition-colors shrink-0"
             >
               Full Audit Log →
             </button>
           </div>
 
           {activityLog.length === 0 ? (
-            <p className="py-6 text-center font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC]">
+            <p className="py-6 text-center font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2]">
               Editorial actions (article saves, status moves, commissions, queue decisions, and
               settings changes) will appear here chronologically.
             </p>
@@ -392,11 +390,11 @@ export function AdminOverviewTracking({
                     <div className="font-display font-bold text-[#0C1F1E] dark:text-[#E6EFEC] truncate">
                       {ev.action} — <span className="font-semibold">{ev.targetTitle}</span>
                     </div>
-                    <div className="font-display text-[11px] text-[#465653] dark:text-[#9CB2AC] break-words">
+                    <div className="font-display text-[11px] text-[#4E605D] dark:text-[#8FA6A2] break-words">
                       {ev.actorEmail} {ev.details ? `· ${ev.details}` : ''}
                     </div>
                   </div>
-                  <span className="font-mono-tabular text-[11px] text-[#465653] dark:text-[#9CB2AC] shrink-0">
+                  <span className="font-mono-tabular text-[11px] text-[#4E605D] dark:text-[#8FA6A2] shrink-0">
                     {formatTimestamp(ev.createdAt)}
                   </span>
                 </li>
@@ -413,24 +411,21 @@ export function AdminOverviewTracking({
             <h2 className="font-display text-base font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
               Story Metadata &amp; QA Readiness Audit
             </h2>
-            <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] break-words">
+            <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">
               Tracks image alt text, photography credit, city/mood tags, voice notes, and editor sign-off.
             </p>
           </div>
-          {usingDemoFallback && isEditor && (
-            <button
-              type="button"
-              disabled={loading}
-              onClick={onSeedDemo}
-              className="px-3.5 py-2 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all"
-            >
-              Seed Edition to Firestore
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => onNavigateTab('articles')}
+            className="px-3.5 py-2 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all"
+          >
+            Open Articles →
+          </button>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
-            <thead className="bg-[#E7EEEB]/85 dark:bg-[#102826]/90 font-display uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC]">
+            <thead className="bg-[#E7EEEB]/85 dark:bg-[#102826]/90 font-display uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2]">
               <tr>
                 <th className="p-3">Essay</th>
                 <th className="p-3">Status</th>
@@ -439,65 +434,101 @@ export function AdminOverviewTracking({
               </tr>
             </thead>
             <tbody className="divide-y divide-[#0C1F1E]/12 dark:divide-[#E6EFEC]/12">
-              {qaEvaluations.map(({ article, pct, missing }) => (
-                <tr key={article.id}>
-                  <td className="p-3 font-display font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
-                    <Link to={`/stories/${article.slug}`} className="hover:underline inline-flex items-center gap-1">
-                      {article.title}
-                      <ExternalLink className="w-3 h-3 opacity-60" aria-hidden="true" />
-                    </Link>
-                  </td>
-                  <td className="p-3 font-display uppercase font-bold text-[#465653] dark:text-[#9CB2AC]">
-                    {article.status.replace(/_/g, ' ')}
-                  </td>
-                  <td className="p-3 font-mono-tabular font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
-                    {pct}%
-                  </td>
-                  <td className="p-3 font-serif-body text-[#465653] dark:text-[#9CB2AC]">
-                    {missing.length === 0 ? (
-                      <span className="inline-flex items-center gap-1 font-display font-bold text-[#07524C] dark:text-[#FFC45B]">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#07524C] dark:text-[#FFC45B]" aria-hidden="true" />
-                        All QA checks complete
-                      </span>
-                    ) : (
-                      missing.join(', ')
-                    )}
+              {qaEvaluations.length === 0 ? (
+                <tr>
+                  <td colSpan={4} className="p-6 text-center font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2]">
+                    No essays in the database yet. Publish or draft an article in the Articles tab to track metadata readiness here.
                   </td>
                 </tr>
-              ))}
+              ) : (
+                qaEvaluations.map(({ article, pct, missing }) => (
+                  <tr key={article.id}>
+                    <td className="p-3 font-display font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
+                      <Link to={`/stories/${article.slug}`} className="hover:underline inline-flex items-center gap-1">
+                        {article.title}
+                        <ExternalLink className="w-3 h-3 opacity-60" aria-hidden="true" />
+                      </Link>
+                    </td>
+                    <td className="p-3 font-display uppercase font-bold text-[#4E605D] dark:text-[#8FA6A2]">
+                      {article.status.replace(/_/g, ' ')}
+                    </td>
+                    <td className="p-3 font-mono-tabular font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
+                      {pct}%
+                    </td>
+                    <td className="p-3 font-serif-body text-[#4E605D] dark:text-[#8FA6A2]">
+                      {missing.length === 0 ? (
+                        <span className="inline-flex items-center gap-1 font-display font-bold text-[#07524C] dark:text-[#C9A24B]">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#07524C] dark:text-[#C9A24B]" aria-hidden="true" />
+                          All QA checks complete
+                        </span>
+                      ) : (
+                        missing.join(', ')
+                      )}
+                    </td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>
       </section>
 
-      {/* Demonstration Content Lifecycle */}
+      {/* Live Firestore Cleanup & Clean-Slate Workspace Controls */}
       {isEditor && (
         <div className="p-6 nn-glass rounded-xl space-y-4 overflow-hidden min-w-0">
           <h2 className="font-display text-lg font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
-            Demonstration Edition Lifecycle
+            Live Database Housekeeping
           </h2>
-          <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] max-w-2xl break-words">
-            Seed Inaugural Issue 01 and all sample essays (including voice notes, field notes,
-            listening pairings, and moods) into Firestore so staff can edit them live, or clear
-            demonstration records when publishing real editions.
+          <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] max-w-2xl break-words">
+            This newsroom reads directly from live Firestore. Remove any leftover demo-tagged records, or reset the entire publication workspace to a completely clean slate.
           </p>
-          <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              disabled={loading}
-              onClick={onSeedDemo}
-              className="px-5 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all min-h-[42px]"
-            >
-              Seed Demonstration Edition to Firestore
-            </button>
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               disabled={loading}
               onClick={onClearDemo}
-              className="px-5 py-2.5 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/35 text-[#0C1F1E] dark:text-[#E6EFEC] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] hover:border-[#DC3322] active:scale-[0.98] transition-all min-h-[42px]"
+              className="px-5 py-2.5 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/35 text-[#0C1F1E] dark:text-[#E6EFEC] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#07524C] hover:text-[#F6F2EA] hover:border-[#07524C] dark:hover:bg-[#C9A24B] dark:hover:text-[#0C1F1E] active:scale-[0.98] transition-all min-h-[42px]"
             >
-              Clear All Demonstration Records
+              Clear Demo-Tagged Records
             </button>
+
+            {isSuperAdmin && !confirmPurge && (
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => setConfirmPurge(true)}
+                className="px-5 py-2.5 rounded-xl bg-[#DC3322] text-[#FFFFFF] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#b52719] active:scale-[0.98] transition-all min-h-[42px]"
+              >
+                Wipe All Content &amp; Reader Accounts
+              </button>
+            )}
+
+            {isSuperAdmin && confirmPurge && (
+              <div className="flex flex-wrap items-center gap-2.5 p-3 rounded-xl border border-[#DC3322]/60 bg-[#DC3322]/10">
+                <span className="font-display text-xs font-bold text-[#DC3322] dark:text-[#FF5A45]">
+                  Permanently delete all articles, issues, reviews, contributors, and non-owner accounts?
+                </span>
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={async () => {
+                    setConfirmPurge(false);
+                    await onPurgeSite();
+                  }}
+                  className="px-4 py-2 rounded-lg bg-[#DC3322] text-[#FFFFFF] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#b52719] transition-all"
+                >
+                  Confirm Full Wipe
+                </button>
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => setConfirmPurge(false)}
+                  className="px-3 py-2 rounded-lg border border-[#0C1F1E]/30 dark:border-[#E6EFEC]/30 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC]"
+                >
+                  Cancel
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -628,7 +659,7 @@ export function AdminProductionTrackerTab({
         <h2 className="font-display text-2xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
           Production &amp; Commissioning Tracker
         </h2>
-        <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] break-words">
+        <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] break-words">
           Track commissioned pitches from assignment through editing, fact-checking, and issue
           publication, plus pre-flight QA sign-off on Firestore essays.
         </p>
@@ -740,7 +771,7 @@ export function AdminProductionTrackerTab({
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all min-h-[42px]"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all min-h-[42px]"
           >
             <Plus className="w-3.5 h-3.5" aria-hidden="true" />
             {saving ? 'Adding...' : 'Add Task'}
@@ -756,8 +787,8 @@ export function AdminProductionTrackerTab({
             onClick={() => setStageFilter('all')}
             className={`px-3 py-1.5 rounded-xl font-display text-xs font-bold uppercase border min-h-[36px] active:scale-[0.98] transition-all ${
               stageFilter === 'all'
-                ? 'bg-[#07524C] text-[#F6F2EA] border-[#07524C] dark:bg-[#FFC45B] dark:text-[#0C1F1E] dark:border-[#FFC45B]'
-                : 'border-[#0C1F1E]/30 dark:border-[#E6EFEC]/30 text-[#465653] dark:text-[#9CB2AC] hover:border-[#0C1F1E] dark:hover:border-[#E6EFEC]'
+                ? 'bg-[#07524C] text-[#F6F2EA] border-[#07524C] dark:bg-[#C9A24B] dark:text-[#0C1F1E] dark:border-[#C9A24B]'
+                : 'border-[#0C1F1E]/30 dark:border-[#E6EFEC]/30 text-[#4E605D] dark:text-[#8FA6A2] hover:border-[#0C1F1E] dark:hover:border-[#E6EFEC]'
             }`}
           >
             All ({tasks.length})
@@ -769,8 +800,8 @@ export function AdminProductionTrackerTab({
               onClick={() => setStageFilter(st.key)}
               className={`px-3 py-1.5 rounded-xl font-display text-xs font-bold uppercase border min-h-[36px] active:scale-[0.98] transition-all ${
                 stageFilter === st.key
-                  ? 'bg-[#07524C] text-[#F6F2EA] border-[#07524C] dark:bg-[#FFC45B] dark:text-[#0C1F1E] dark:border-[#FFC45B]'
-                  : 'border-[#0C1F1E]/30 dark:border-[#E6EFEC]/30 text-[#465653] dark:text-[#9CB2AC] hover:border-[#0C1F1E] dark:hover:border-[#E6EFEC]'
+                  ? 'bg-[#07524C] text-[#F6F2EA] border-[#07524C] dark:bg-[#C9A24B] dark:text-[#0C1F1E] dark:border-[#C9A24B]'
+                  : 'border-[#0C1F1E]/30 dark:border-[#E6EFEC]/30 text-[#4E605D] dark:text-[#8FA6A2] hover:border-[#0C1F1E] dark:hover:border-[#E6EFEC]'
               }`}
             >
               {st.label}
@@ -784,7 +815,7 @@ export function AdminProductionTrackerTab({
           className={`px-3 py-1.5 rounded-xl font-display text-xs font-bold uppercase border min-h-[36px] active:scale-[0.98] transition-all ${
             priorityFilter === 'urgent'
               ? 'bg-[#DC3322] text-[#FFFFFF] border-[#DC3322]'
-              : 'border-[#0C1F1E]/30 dark:border-[#E6EFEC]/30 text-[#465653] dark:text-[#9CB2AC] hover:border-[#DC3322] dark:hover:border-[#FF5A45]'
+              : 'border-[#0C1F1E]/30 dark:border-[#E6EFEC]/30 text-[#4E605D] dark:text-[#8FA6A2] hover:border-[#DC3322] dark:hover:border-[#FF5A45]'
           }`}
         >
           Urgent Only
@@ -810,7 +841,7 @@ export function AdminProductionTrackerTab({
                 <tr>
                   <td
                     colSpan={isEditor ? 6 : 5}
-                    className="p-8 text-center font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC]"
+                    className="p-8 text-center font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2]"
                   >
                     No production tasks match this filter. Log your first commission above.
                   </td>
@@ -828,19 +859,19 @@ export function AdminProductionTrackerTab({
                         {t.title}
                       </div>
                       {t.notes && (
-                        <div className="mt-0.5 font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC]">
+                        <div className="mt-0.5 font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2]">
                           {t.notes}
                         </div>
                       )}
                     </td>
-                    <td className="p-3 font-display text-[#465653] dark:text-[#9CB2AC]">
+                    <td className="p-3 font-display text-[#4E605D] dark:text-[#8FA6A2]">
                       {t.departmentSlug}
                       {t.issueNumber ? ` · Iss. ${t.issueNumber}` : ''}
                     </td>
                     <td className="p-3 font-display font-semibold text-[#0C1F1E] dark:text-[#E6EFEC]">
                       {t.assigneeName}
                     </td>
-                    <td className="p-3 font-mono-tabular text-[#465653] dark:text-[#9CB2AC]">
+                    <td className="p-3 font-mono-tabular text-[#4E605D] dark:text-[#8FA6A2]">
                       {t.targetDate || '—'}
                     </td>
                     <td className="p-3">
@@ -866,7 +897,7 @@ export function AdminProductionTrackerTab({
                             await deleteEditorialTask(t.id, t.title);
                             await onReload();
                           }}
-                          className="p-1.5 rounded-lg text-[#465653] dark:text-[#9CB2AC] hover:text-[#DC3322] dark:hover:text-[#FF5A45] transition-colors"
+                          className="p-1.5 rounded-lg text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#DC3322] dark:hover:text-[#FF5A45] transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                         </button>
@@ -884,7 +915,7 @@ export function AdminProductionTrackerTab({
       {isEditor && articles.length > 0 && (
         <section className="space-y-3">
           <div className="flex items-center gap-2">
-            <ClipboardCheck className="w-4 h-4 text-[#07524C] dark:text-[#FFC45B]" aria-hidden="true" />
+            <ClipboardCheck className="w-4 h-4 text-[#07524C] dark:text-[#C9A24B]" aria-hidden="true" />
             <h3 className="font-display text-lg font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
               Story Pre-Publication QA Checklist
             </h3>
@@ -907,7 +938,7 @@ export function AdminProductionTrackerTab({
                       <td className="p-3 font-display font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
                         {art.title}
                       </td>
-                      <td className="p-3 font-display uppercase text-[#465653] dark:text-[#9CB2AC]">
+                      <td className="p-3 font-display uppercase text-[#4E605D] dark:text-[#8FA6A2]">
                         {art.status.replace(/_/g, ' ')}
                       </td>
                       {(['factChecked', 'copyEdited', 'rightsCleared'] as const).map((flag) => {
@@ -920,8 +951,8 @@ export function AdminProductionTrackerTab({
                               onClick={() => handleToggleChecklist(art, flag)}
                               className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-display text-[11px] font-bold uppercase active:scale-[0.98] transition-all ${
                                 checked
-                                  ? 'border-[#07524C] bg-[#07524C] text-[#F6F2EA] dark:border-[#FFC45B] dark:bg-[#FFC45B] dark:text-[#0C1F1E]'
-                                  : 'border-[#0C1F1E]/30 dark:border-[#E6EFEC]/30 text-[#465653] dark:text-[#9CB2AC] hover:border-[#07524C] dark:hover:border-[#FFC45B]'
+                                  ? 'border-[#07524C] bg-[#07524C] text-[#F6F2EA] dark:border-[#C9A24B] dark:bg-[#C9A24B] dark:text-[#0C1F1E]'
+                                  : 'border-[#0C1F1E]/30 dark:border-[#E6EFEC]/30 text-[#4E605D] dark:text-[#8FA6A2] hover:border-[#07524C] dark:hover:border-[#C9A24B]'
                               }`}
                             >
                               {checked && <Check className="w-3 h-3" aria-hidden="true" />}
@@ -1036,7 +1067,7 @@ export function AdminReaderPulseTab({
           <h2 className="font-display text-2xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
             Reader Pulse &amp; Engagement Tracking
           </h2>
-          <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] break-words">
+          <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] break-words">
             Real “Did This Land?” reader resonance across essays, active poll tallies, Verdict
             criticism averages, and CSV operations export.
           </p>
@@ -1044,7 +1075,7 @@ export function AdminReaderPulseTab({
         <button
           type="button"
           onClick={exportTrackingCsv}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all min-h-[40px]"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all min-h-[40px]"
         >
           <Download className="w-3.5 h-3.5" aria-hidden="true" /> Export Tracking CSV
         </button>
@@ -1053,7 +1084,7 @@ export function AdminReaderPulseTab({
       {/* Aggregate Totals */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-4 nn-glass rounded-xl overflow-hidden min-w-0">
-          <div className="font-display text-[11px] font-bold uppercase text-[#465653] dark:text-[#9CB2AC]">
+          <div className="font-display text-[11px] font-bold uppercase text-[#4E605D] dark:text-[#8FA6A2]">
             Convinced Me
           </div>
           <div className="mt-1 font-mono-tabular text-2xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
@@ -1061,15 +1092,15 @@ export function AdminReaderPulseTab({
           </div>
         </div>
         <div className="p-4 nn-glass rounded-xl overflow-hidden min-w-0">
-          <div className="font-display text-[11px] font-bold uppercase text-[#465653] dark:text-[#9CB2AC]">
+          <div className="font-display text-[11px] font-bold uppercase text-[#4E605D] dark:text-[#8FA6A2]">
             Want Other Side
           </div>
-          <div className="mt-1 font-mono-tabular text-2xl font-bold text-[#07524C] dark:text-[#FFC45B]">
+          <div className="mt-1 font-mono-tabular text-2xl font-bold text-[#07524C] dark:text-[#C9A24B]">
             {totalSignals.other_side}
           </div>
         </div>
         <div className="p-4 nn-glass rounded-xl overflow-hidden min-w-0">
-          <div className="font-display text-[11px] font-bold uppercase text-[#465653] dark:text-[#9CB2AC]">
+          <div className="font-display text-[11px] font-bold uppercase text-[#4E605D] dark:text-[#8FA6A2]">
             Hit Too Close
           </div>
           <div className="mt-1 font-mono-tabular text-2xl font-bold text-[#DC3322] dark:text-[#FF5A45]">
@@ -1077,11 +1108,11 @@ export function AdminReaderPulseTab({
           </div>
         </div>
         <div className="p-4 nn-glass rounded-xl overflow-hidden min-w-0">
-          <div className="font-display text-[11px] font-bold uppercase text-[#465653] dark:text-[#9CB2AC]">
+          <div className="font-display text-[11px] font-bold uppercase text-[#4E605D] dark:text-[#8FA6A2]">
             Avg Verdict Score
           </div>
           <div className="mt-1 font-mono-tabular text-2xl font-bold">
-            <span className="inline-block px-2 py-0.5 rounded-md bg-[#FFC45B] text-[#0C1F1E]">
+            <span className="inline-block px-2 py-0.5 rounded-md bg-[#C9A24B] text-[#0C1F1E]">
               {averageVerdict} / 10
             </span>
           </div>
@@ -1113,7 +1144,7 @@ export function AdminReaderPulseTab({
                     <td className="p-3 text-right font-mono-tabular text-[#0C1F1E] dark:text-[#E6EFEC]">
                       {r.convinced}
                     </td>
-                    <td className="p-3 text-right font-mono-tabular text-[#07524C] dark:text-[#FFC45B] font-bold">
+                    <td className="p-3 text-right font-mono-tabular text-[#07524C] dark:text-[#C9A24B] font-bold">
                       {r.other_side}
                     </td>
                     <td className="p-3 text-right font-mono-tabular font-bold">
@@ -1122,7 +1153,7 @@ export function AdminReaderPulseTab({
                           {r.hit_close}
                         </span>
                       ) : (
-                        <span className="text-[#465653] dark:text-[#9CB2AC]">{r.hit_close}</span>
+                        <span className="text-[#4E605D] dark:text-[#8FA6A2]">{r.hit_close}</span>
                       )}
                     </td>
                     <td className="p-3 text-right font-mono-tabular font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
@@ -1152,7 +1183,7 @@ export function AdminReaderPulseTab({
                 {poll.options.map((opt) => {
                   const pct = totalVotes > 0 ? Math.round((opt.votes / totalVotes) * 100) : 0;
                   return (
-                    <div key={opt.id} className="flex items-center justify-between gap-2 text-xs font-display text-[#465653] dark:text-[#9CB2AC] min-w-0">
+                    <div key={opt.id} className="flex items-center justify-between gap-2 text-xs font-display text-[#4E605D] dark:text-[#8FA6A2] min-w-0">
                       <span className="min-w-0 break-words">{opt.label}</span>
                       <span className="font-mono-tabular font-bold text-[#0C1F1E] dark:text-[#E6EFEC] shrink-0">
                         {opt.votes} ({pct}%)
@@ -1174,7 +1205,7 @@ export function AdminReaderPulseTab({
               key={statusKey}
               className="flex items-center justify-between py-2 border-b border-[#0C1F1E]/12 dark:border-[#E6EFEC]/12 text-xs font-display"
             >
-              <span className="uppercase font-bold text-[#465653] dark:text-[#9CB2AC]">
+              <span className="uppercase font-bold text-[#4E605D] dark:text-[#8FA6A2]">
                 {statusKey.replace(/_/g, ' ')}
               </span>
               <span className="font-mono-tabular font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
@@ -1215,7 +1246,7 @@ export function AdminActivityLogTab({
         <h2 className="font-display text-2xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
           Editorial Audit &amp; Activity Log
         </h2>
-        <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] break-words">
+        <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] break-words">
           Immutable chronological record of newsroom publishing changes, stage transitions, queue
           decisions, and governance updates.
         </p>
@@ -1231,8 +1262,8 @@ export function AdminActivityLogTab({
                 onClick={() => setTypeFilter(tp)}
                 className={`px-3 py-1.5 rounded-xl font-display text-[11px] font-bold uppercase border min-h-[36px] active:scale-[0.98] transition-all ${
                   typeFilter === tp
-                    ? 'bg-[#07524C] text-[#F6F2EA] border-[#07524C] dark:bg-[#FFC45B] dark:text-[#0C1F1E] dark:border-[#FFC45B]'
-                    : 'border-[#0C1F1E]/30 dark:border-[#E6EFEC]/30 text-[#465653] dark:text-[#9CB2AC] hover:border-[#0C1F1E] dark:hover:border-[#E6EFEC]'
+                    ? 'bg-[#07524C] text-[#F6F2EA] border-[#07524C] dark:bg-[#C9A24B] dark:text-[#0C1F1E] dark:border-[#C9A24B]'
+                    : 'border-[#0C1F1E]/30 dark:border-[#E6EFEC]/30 text-[#4E605D] dark:text-[#8FA6A2] hover:border-[#0C1F1E] dark:hover:border-[#E6EFEC]'
                 }`}
               >
                 {tp}
@@ -1266,26 +1297,26 @@ export function AdminActivityLogTab({
             <tbody className="divide-y divide-[#0C1F1E]/12 dark:divide-[#E6EFEC]/12">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="p-8 text-center font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC]">
+                  <td colSpan={5} className="p-8 text-center font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2]">
                     No activity events match the active filter yet.
                   </td>
                 </tr>
               ) : (
                 filtered.map((ev) => (
                   <tr key={ev.id}>
-                    <td className="p-3 font-mono-tabular text-[#465653] dark:text-[#9CB2AC] whitespace-nowrap">
+                    <td className="p-3 font-mono-tabular text-[#4E605D] dark:text-[#8FA6A2] whitespace-nowrap">
                       {formatTimestamp(ev.createdAt)}
                     </td>
                     <td className="p-3 font-display text-[#0C1F1E] dark:text-[#E6EFEC]">
                       {ev.actorEmail}
                     </td>
-                    <td className="p-3 font-display font-bold text-[#07524C] dark:text-[#FFC45B]">
+                    <td className="p-3 font-display font-bold text-[#07524C] dark:text-[#C9A24B]">
                       {ev.action}
                     </td>
                     <td className="p-3 font-display font-semibold text-[#0C1F1E] dark:text-[#E6EFEC]">
                       [{ev.targetType}] {ev.targetTitle}
                     </td>
-                    <td className="p-3 font-serif-body text-[#465653] dark:text-[#9CB2AC]">
+                    <td className="p-3 font-serif-body text-[#4E605D] dark:text-[#8FA6A2]">
                       {ev.details || '—'}
                     </td>
                   </tr>

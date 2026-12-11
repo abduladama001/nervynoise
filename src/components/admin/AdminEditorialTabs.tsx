@@ -54,7 +54,7 @@ export function AdminIssuesTab({
       subtitle: '',
       description: '',
       editorsNote: '',
-      coverImage: '/src/assets/images/issue_cover_one_1795526570112.jpg',
+      coverImage: '',
       pdfUrl: '',
       pdfFileName: '',
       tableOfContents: [],
@@ -104,8 +104,7 @@ export function AdminIssuesTab({
           subtitle: editing.subtitle || '',
           description: editing.description || 'Curated issue of Nervy Noise.',
           editorsNote: editing.editorsNote || '',
-          coverImage:
-            editing.coverImage || '/src/assets/images/issue_cover_one_1795526570112.jpg',
+          coverImage: editing.coverImage?.trim() || '/favicon.svg',
           pdfUrl: editing.pdfUrl || `/api/issues/${editing.number || 1}/pdf`,
           pdfFileName:
             editing.pdfFileName || `nervy-noise-issue-${editing.number || 1}.pdf`,
@@ -142,13 +141,13 @@ export function AdminIssuesTab({
         <button
           type="button"
           onClick={startNew}
-          className="px-4 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all min-h-[40px]"
+          className="px-4 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all min-h-[40px]"
         >
           + Create Issue
         </button>
       </div>
       {msg && (
-        <p role="status" className="p-3 rounded-xl nn-glass font-display text-xs font-semibold text-[#07524C] dark:text-[#FFC45B] break-words">
+        <p role="status" className="p-3 rounded-xl nn-glass font-display text-xs font-semibold text-[#07524C] dark:text-[#C9A24B] break-words">
           {msg}
         </p>
       )}
@@ -297,7 +296,7 @@ export function AdminIssuesTab({
               />
             </div>
             <div>
-              <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#FFC45B] font-display text-xs font-bold uppercase cursor-pointer transition-colors min-h-[40px]">
+              <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#C9A24B] font-display text-xs font-bold uppercase cursor-pointer transition-colors min-h-[40px]">
                 <Upload className="w-3.5 h-3.5" aria-hidden="true" />
                 {pdfProgress !== null ? `Uploading ${pdfProgress}%` : 'Upload Genuine PDF'}
                 <input
@@ -313,14 +312,14 @@ export function AdminIssuesTab({
           <div className="flex flex-wrap gap-3">
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all min-h-[44px]"
+              className="px-5 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all min-h-[44px]"
             >
               Save Issue
             </button>
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="px-4 py-2.5 rounded-xl font-display text-xs font-bold uppercase text-[#465653] dark:text-[#9CB2AC] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC] min-h-[44px]"
+              className="px-4 py-2.5 rounded-xl font-display text-xs font-bold uppercase text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC] min-h-[44px]"
             >
               Cancel
             </button>
@@ -335,13 +334,13 @@ export function AdminIssuesTab({
             className="p-5 rounded-xl nn-glass flex items-start justify-between gap-4 overflow-hidden min-w-0"
           >
             <div className="min-w-0">
-              <span className="font-mono-tabular text-xs font-bold text-[#07524C] dark:text-[#FFC45B]">
+              <span className="font-mono-tabular text-xs font-bold text-[#07524C] dark:text-[#C9A24B]">
                 ISSUE {String(iss.number).padStart(2, '0')} · {iss.status.toUpperCase()}
               </span>
               <h3 className="font-display text-lg font-bold mt-1 text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                 {iss.title}
               </h3>
-              <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] break-words">{iss.theme}</p>
+              <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] break-words">{iss.theme}</p>
             </div>
             <button
               type="button"
@@ -349,7 +348,7 @@ export function AdminIssuesTab({
                 setIsNew(false);
                 setEditing({ ...iss });
               }}
-              className="px-3 py-1.5 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#FFC45B] font-display text-xs font-semibold active:scale-[0.98] transition-all min-h-[36px] shrink-0"
+              className="px-3 py-1.5 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#C9A24B] font-display text-xs font-semibold active:scale-[0.98] transition-all min-h-[36px] shrink-0"
             >
               Edit
             </button>
@@ -433,7 +432,7 @@ export function AdminMediaTab({
         Media Library
       </h2>
       {msg && (
-        <p role="status" className="p-3 rounded-xl nn-glass font-display text-xs font-semibold text-[#07524C] dark:text-[#FFC45B] break-words">
+        <p role="status" className="p-3 rounded-xl nn-glass font-display text-xs font-semibold text-[#07524C] dark:text-[#C9A24B] break-words">
           {msg}
         </p>
       )}
@@ -467,7 +466,7 @@ export function AdminMediaTab({
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
-          <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] font-display text-xs font-bold uppercase cursor-pointer active:scale-[0.98] transition-all min-h-[44px]">
+          <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] font-display text-xs font-bold uppercase cursor-pointer active:scale-[0.98] transition-all min-h-[44px]">
             <Upload className="w-3.5 h-3.5" aria-hidden="true" />
             {progress !== null ? `Uploading ${progress}%` : 'Upload Image or PDF to Storage'}
             <input
@@ -499,7 +498,7 @@ export function AdminMediaTab({
           </select>
           <button
             type="submit"
-            className="px-4 py-2 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#FFC45B] font-display text-xs font-bold uppercase active:scale-[0.98] transition-all min-h-[40px]"
+            className="px-4 py-2 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#C9A24B] font-display text-xs font-bold uppercase active:scale-[0.98] transition-all min-h-[40px]"
           >
             Register URL
           </button>
@@ -509,14 +508,14 @@ export function AdminMediaTab({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {media.map((m) => (
           <div key={m.id} className="p-4 rounded-xl nn-glass space-y-2 overflow-hidden min-w-0">
-            <div className="font-display text-xs font-bold uppercase text-[#07524C] dark:text-[#FFC45B]">
+            <div className="font-display text-xs font-bold uppercase text-[#07524C] dark:text-[#C9A24B]">
               {m.kind}
             </div>
             <div className="font-display font-bold text-sm text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
               {m.title}
             </div>
             {m.credit && (
-              <div className="font-display text-xs text-[#465653] dark:text-[#9CB2AC] break-words">
+              <div className="font-display text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">
                 Credit: {m.credit}
               </div>
             )}
@@ -581,7 +580,7 @@ export function AdminDesksAndContributorsTab({
   return (
     <div className="space-y-10">
       {msg && (
-        <p role="status" className="p-3 rounded-xl nn-glass font-display text-xs font-semibold text-[#07524C] dark:text-[#FFC45B] break-words">
+        <p role="status" className="p-3 rounded-xl nn-glass font-display text-xs font-semibold text-[#07524C] dark:text-[#C9A24B] break-words">
           {msg}
         </p>
       )}
@@ -615,14 +614,14 @@ export function AdminDesksAndContributorsTab({
             <div className="flex gap-3">
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase active:scale-[0.98] transition-all min-h-[40px]"
+                className="px-4 py-2 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase active:scale-[0.98] transition-all min-h-[40px]"
               >
                 Save Department
               </button>
               <button
                 type="button"
                 onClick={() => setEditingDept(null)}
-                className="px-3 py-2 rounded-xl font-display text-xs font-bold text-[#465653] dark:text-[#9CB2AC] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC]"
+                className="px-3 py-2 rounded-xl font-display text-xs font-bold text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC]"
               >
                 Cancel
               </button>
@@ -642,12 +641,12 @@ export function AdminDesksAndContributorsTab({
                 <button
                   type="button"
                   onClick={() => setEditingDept({ ...d })}
-                  className="text-xs font-display font-bold text-[#07524C] dark:text-[#FFC45B] hover:underline shrink-0"
+                  className="text-xs font-display font-bold text-[#07524C] dark:text-[#C9A24B] hover:underline shrink-0"
                 >
                   Edit
                 </button>
               </div>
-              <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] break-words">{d.tagline}</p>
+              <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">{d.tagline}</p>
             </div>
           ))}
         </div>
@@ -672,7 +671,7 @@ export function AdminDesksAndContributorsTab({
                 isDemo: false,
               });
             }}
-            className="px-4 py-2 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all min-h-[40px]"
+            className="px-4 py-2 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all min-h-[40px]"
           >
             + Add Contributor
           </button>
@@ -723,21 +722,21 @@ export function AdminDesksAndContributorsTab({
                 type="checkbox"
                 checked={Boolean(editingContrib.isSpotlight)}
                 onChange={(e) => setEditingContrib({ ...editingContrib, isSpotlight: e.target.checked })}
-                className="w-4 h-4 accent-[#07524C] dark:accent-[#FFC45B]"
+                className="w-4 h-4 accent-[#07524C] dark:accent-[#C9A24B]"
               />
               Homepage Contributor Spotlight
             </label>
             <div className="flex gap-3">
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase active:scale-[0.98] transition-all min-h-[40px]"
+                className="px-4 py-2 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase active:scale-[0.98] transition-all min-h-[40px]"
               >
                 Save Contributor
               </button>
               <button
                 type="button"
                 onClick={() => setEditingContrib(null)}
-                className="px-3 py-2 rounded-xl font-display text-xs font-bold text-[#465653] dark:text-[#9CB2AC] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC]"
+                className="px-3 py-2 rounded-xl font-display text-xs font-bold text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC]"
               >
                 Cancel
               </button>
@@ -753,7 +752,7 @@ export function AdminDesksAndContributorsTab({
             >
               <div className="min-w-0">
                 <h3 className="font-display font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">{c.name}</h3>
-                <p className="font-display text-xs text-[#465653] dark:text-[#9CB2AC] break-words">{c.roleTitle}</p>
+                <p className="font-display text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">{c.roleTitle}</p>
               </div>
               <button
                 type="button"
@@ -761,7 +760,7 @@ export function AdminDesksAndContributorsTab({
                   setIsNewContrib(false);
                   setEditingContrib({ ...c });
                 }}
-                className="text-xs font-display font-bold text-[#07524C] dark:text-[#FFC45B] hover:underline shrink-0"
+                className="text-xs font-display font-bold text-[#07524C] dark:text-[#C9A24B] hover:underline shrink-0"
               >
                 Edit
               </button>
@@ -786,6 +785,7 @@ export function AdminReviewsRankingsDilemmasTab({
   polls: Poll[];
   onReload: () => Promise<void>;
 }) {
+  const { user } = useAuth();
   const { refreshData } = usePublicationData();
   const [msg, setMsg] = useState('');
 
@@ -795,6 +795,8 @@ export function AdminReviewsRankingsDilemmasTab({
   const [revCreator, setRevCreator] = useState('');
   const [revScore, setRevScore] = useState('8.0');
   const [revSummary, setRevSummary] = useState('');
+  const [revStandout, setRevStandout] = useState('');
+  const [revBody, setRevBody] = useState('');
 
   // Quick Ranking creator
   const [rnkTitle, setRnkTitle] = useState('');
@@ -818,10 +820,14 @@ export function AdminReviewsRankingsDilemmasTab({
         subjectType: revType,
         creator: revCreator,
         verdictSummary: revSummary,
+        standoutLine: revStandout.trim() || undefined,
         score: Number(revScore) || 7.5,
-        body: revSummary + '\n\nFull critical notes added via Editorial Desk.',
-        authorSlug: 'chidinma-okoro-demo',
-        authorName: 'Nervy Noise Critic',
+        body:
+          revBody.trim().length >= 20
+            ? revBody.trim()
+            : revSummary + '\n\nFull critical notes published by The Verdict Desk.',
+        authorSlug: slugify(user?.displayName || 'editorial-desk'),
+        authorName: user?.displayName || 'Editorial Desk',
         status: 'published',
         isDemo: false,
         publishedAt: new Date().toISOString().slice(0, 10),
@@ -837,6 +843,8 @@ export function AdminReviewsRankingsDilemmasTab({
     setRevTitle('');
     setRevCreator('');
     setRevSummary('');
+    setRevStandout('');
+    setRevBody('');
     await onReload();
     await refreshData();
     setMsg('Verdict review published.');
@@ -954,7 +962,7 @@ export function AdminReviewsRankingsDilemmasTab({
   return (
     <div className="space-y-10">
       {msg && (
-        <p role="status" className="p-3 rounded-xl nn-glass font-display text-xs font-semibold text-[#07524C] dark:text-[#FFC45B] break-words">
+        <p role="status" className="p-3 rounded-xl nn-glass font-display text-xs font-semibold text-[#07524C] dark:text-[#C9A24B] break-words">
           {msg}
         </p>
       )}
@@ -1021,9 +1029,25 @@ export function AdminReviewsRankingsDilemmasTab({
             placeholder="Verdict summary (min 10 chars) *"
             className="w-full nn-input rounded-xl px-3 py-2 font-serif-body text-sm"
           />
+          <input
+            type="text"
+            aria-label="Standout detail (optional)"
+            value={revStandout}
+            onChange={(e) => setRevStandout(e.target.value)}
+            placeholder="Standout line (optional)"
+            className="w-full nn-input rounded-xl px-3 py-2 font-serif-body text-sm"
+          />
+          <textarea
+            rows={5}
+            aria-label="Full review essay"
+            value={revBody}
+            onChange={(e) => setRevBody(e.target.value)}
+            placeholder="Full review essay (supports ## headings and > blockquotes)"
+            className="w-full nn-input rounded-xl px-3 py-2 font-serif-body text-sm"
+          />
           <button
             type="submit"
-            className="px-4 py-2 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] font-display text-xs font-bold uppercase active:scale-[0.98] transition-all min-h-[40px]"
+            className="px-4 py-2 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] font-display text-xs font-bold uppercase active:scale-[0.98] transition-all min-h-[40px]"
           >
             Publish Review
           </button>
@@ -1066,7 +1090,7 @@ export function AdminReviewsRankingsDilemmasTab({
           />
           <button
             type="submit"
-            className="px-4 py-2 rounded-xl bg-[#DC3322] text-[#FFFFFF] hover:bg-[#07524C] hover:text-[#F6F2EA] dark:hover:bg-[#FFC45B] dark:hover:text-[#0C1F1E] font-display text-xs font-bold uppercase active:scale-[0.98] transition-all min-h-[40px]"
+            className="px-4 py-2 rounded-xl bg-[#DC3322] text-[#FFFFFF] hover:bg-[#07524C] hover:text-[#F6F2EA] dark:hover:bg-[#C9A24B] dark:hover:text-[#0C1F1E] font-display text-xs font-bold uppercase active:scale-[0.98] transition-all min-h-[40px]"
           >
             Publish Ranking
           </button>
@@ -1101,7 +1125,7 @@ export function AdminReviewsRankingsDilemmasTab({
         />
         <button
           type="submit"
-          className="px-4 py-2 rounded-xl bg-[#FFC45B] text-[#0C1F1E] hover:brightness-95 font-display text-xs font-bold uppercase active:scale-[0.98] transition-all min-h-[40px]"
+          className="px-4 py-2 rounded-xl bg-[#C9A24B] text-[#0C1F1E] hover:brightness-95 font-display text-xs font-bold uppercase active:scale-[0.98] transition-all min-h-[40px]"
         >
           Launch Poll
         </button>
@@ -1116,7 +1140,7 @@ export function AdminReviewsRankingsDilemmasTab({
           <div key={dil.id} className="p-5 rounded-xl nn-glass space-y-3 overflow-hidden min-w-0">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0">
-                <span className="font-display text-xs font-bold uppercase text-[#07524C] dark:text-[#FFC45B]">
+                <span className="font-display text-xs font-bold uppercase text-[#07524C] dark:text-[#C9A24B]">
                   {dil.status} · {dil.submittedByLabel}
                 </span>
                 <h4 className="font-display font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
@@ -1128,7 +1152,7 @@ export function AdminReviewsRankingsDilemmasTab({
                   <button
                     type="button"
                     onClick={() => handlePublishDilemma(dil)}
-                    className="px-3 py-1 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase active:scale-[0.98] transition-all min-h-[36px]"
+                    className="px-3 py-1 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase active:scale-[0.98] transition-all min-h-[36px]"
                   >
                     Publish
                   </button>
@@ -1136,7 +1160,7 @@ export function AdminReviewsRankingsDilemmasTab({
                 <button
                   type="button"
                   onClick={() => loadReplies(dil.id)}
-                  className="px-3 py-1 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#FFC45B] font-display text-xs font-bold active:scale-[0.98] transition-all min-h-[36px]"
+                  className="px-3 py-1 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#C9A24B] font-display text-xs font-bold active:scale-[0.98] transition-all min-h-[36px]"
                 >
                   Moderate Replies
                 </button>
@@ -1146,7 +1170,7 @@ export function AdminReviewsRankingsDilemmasTab({
             {activeDilemmaId === dil.id && (
               <div className="pt-3 border-t border-[#0C1F1E]/18 dark:border-white/10 space-y-2">
                 {pendingReplies.length === 0 ? (
-                  <p className="text-xs font-display text-[#465653] dark:text-[#9CB2AC]">
+                  <p className="text-xs font-display text-[#4E605D] dark:text-[#8FA6A2]">
                     No reader replies in Firestore for this dilemma.
                   </p>
                 ) : (
@@ -1167,7 +1191,7 @@ export function AdminReviewsRankingsDilemmasTab({
                         <button
                           type="button"
                           onClick={() => handleModerateReply(dil.id, rep.id, 'approved')}
-                          className="px-2.5 py-1 rounded-lg bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold active:scale-[0.98] transition-all"
+                          className="px-2.5 py-1 rounded-lg bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold active:scale-[0.98] transition-all"
                         >
                           Approve
                         </button>

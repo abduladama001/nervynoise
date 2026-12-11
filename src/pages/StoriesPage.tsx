@@ -160,13 +160,13 @@ export function StoriesPage() {
       <EchoReveal immediate>
         <header className="pb-6 sm:pb-8 border-b border-[#0C1F1E]/25 dark:border-[#E6EFEC]/25 flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
           <div className="min-w-0">
-            <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+            <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
               The Archive
             </p>
             <h1 className="mt-1.5 sm:mt-2 font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
               {shelfMode === 'saved' ? 'Saved for Sunday' : 'All Stories'}
             </h1>
-            <p className="mt-2 sm:mt-3 font-serif-body text-base sm:text-lg text-[#465653] dark:text-[#9CB2AC] max-w-2xl break-words">
+            <p className="mt-2 sm:mt-3 font-serif-body text-base sm:text-lg text-[#4E605D] dark:text-[#8FA6A2] max-w-2xl break-words">
               {shelfMode === 'saved'
                 ? 'Your personal weekend reading stack and saved lines—stored quietly in this browser without requiring an account.'
                 : 'Reported features, essays, tactical notebooks, and columns from across Nigeria and the wider conversation.'}
@@ -184,7 +184,7 @@ export function StoriesPage() {
               }}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl font-display text-xs font-bold uppercase tracking-wider min-h-[44px] transition-all active:scale-[0.98] whitespace-nowrap ${
                 shelfMode === 'saved'
-                  ? 'bg-[#07524C] text-[#F6F2EA] border border-[#07524C] dark:bg-[#FFC45B] dark:text-[#0C1F1E] dark:border-[#FFC45B] shadow-sm'
+                  ? 'bg-[#07524C] text-[#F6F2EA] border border-[#07524C] dark:bg-[#C9A24B] dark:text-[#0C1F1E] dark:border-[#C9A24B] shadow-sm'
                   : 'nn-glass nn-card-interactive text-[#0C1F1E] dark:text-[#E6EFEC]'
               }`}
             >
@@ -211,7 +211,7 @@ export function StoriesPage() {
           <div className="col-span-2 sm:col-span-1 min-w-0">
             <label
               htmlFor="stories-dept-filter"
-              className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+              className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
             >
               Desk
             </label>
@@ -235,7 +235,7 @@ export function StoriesPage() {
           <div className="min-w-0">
             <label
               htmlFor="stories-mood-filter"
-              className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+              className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
             >
               Mood
             </label>
@@ -261,7 +261,7 @@ export function StoriesPage() {
             <div className="min-w-0">
               <label
                 htmlFor="stories-city-filter"
-                className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+                className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
               >
                 Place
               </label>
@@ -287,7 +287,7 @@ export function StoriesPage() {
           <div className="min-w-0">
             <label
               htmlFor="stories-franchise-filter"
-              className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+              className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
             >
               Series
             </label>
@@ -312,7 +312,7 @@ export function StoriesPage() {
           <div className="min-w-0">
             <label
               htmlFor="stories-issue-filter"
-              className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+              className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
             >
               Issue
             </label>
@@ -335,7 +335,7 @@ export function StoriesPage() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5 text-xs font-mono-tabular text-[#465653] dark:text-[#9CB2AC]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5 text-xs font-mono-tabular text-[#4E605D] dark:text-[#8FA6A2]">
           <span>
             Showing {filtered.length} of {articles.length}{' '}
             {articles.length === 1 ? 'story' : 'stories'}
@@ -360,17 +360,17 @@ export function StoriesPage() {
             aria-label="Saved marginalia lines"
             className="mt-8 p-4 sm:p-6 nn-glass rounded-xl space-y-4 overflow-hidden min-w-0"
           >
-            <h2 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+            <h2 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
               Saved Lines &amp; Marginalia ({savedQuotes.length})
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {savedQuotes.slice(0, 6).map((q) => (
                 <div
                   key={q.id}
-                  className="p-4 nn-card-solid rounded-xl border border-[#FFC45B]/65 overflow-hidden min-w-0"
+                  className="p-4 nn-card-solid rounded-xl border border-[#C9A24B]/65 overflow-hidden min-w-0"
                 >
                   <span
-                    className="inline-block w-8 h-1 rounded-full bg-[#FFC45B] mb-2"
+                    className="inline-block w-8 h-1 rounded-full bg-[#C9A24B] mb-2"
                     aria-hidden="true"
                   />
                   <p className="font-serif-body italic text-sm text-[#0C1F1E] dark:text-[#E6EFEC] leading-relaxed break-words">
@@ -394,21 +394,31 @@ export function StoriesPage() {
         <div className="mt-8">
           <EditorialEmptyState
             mark="n"
-            eyebrow={shelfMode === 'saved' ? 'Your Sunday Shelf Is Empty' : 'Archive Filter Empty'}
+            eyebrow={
+              shelfMode === 'saved'
+                ? 'Your Sunday Shelf Is Empty'
+                : articles.length === 0
+                  ? 'Stories Archive'
+                  : 'Archive Filter Empty'
+            }
             title={
               shelfMode === 'saved'
                 ? 'You have not bookmarked any essays yet.'
-                : 'No stories match these filters.'
+                : articles.length === 0
+                  ? 'No dispatches published yet.'
+                  : 'No stories match these filters.'
             }
             description={
               shelfMode === 'saved'
                 ? 'Tap “Save” on any essay card or article header to tuck pieces away for your Sunday read.'
-                : 'Reset the active department, mood, city, series, or issue filter to browse the complete Nervy Noise archive.'
+                : articles.length === 0
+                  ? 'New essays, reported features, and fiction drops will appear here once published from the editorial desk.'
+                  : 'Reset the active department, mood, city, series, or issue filter to browse the complete Nervy Noise archive.'
             }
-            onReset={resetFilters}
+            onReset={articles.length > 0 || shelfMode === 'saved' ? resetFilters : undefined}
             resetLabel={shelfMode === 'saved' ? 'Browse All Stories' : 'Reset Filters'}
-            actionTo="/series"
-            actionLabel="Browse Editorial Series"
+            actionTo={articles.length === 0 && shelfMode !== 'saved' ? '/submit?tab=pitch' : '/series'}
+            actionLabel={articles.length === 0 && shelfMode !== 'saved' ? 'Submit a Pitch' : 'Browse Editorial Series'}
           />
         </div>
       ) : (

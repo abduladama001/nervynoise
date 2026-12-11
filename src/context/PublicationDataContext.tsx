@@ -1,15 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import {
-  DEFAULT_SETTINGS,
-  DEMO_ARTICLES,
-  DEMO_CONTRIBUTORS,
-  DEMO_DEPARTMENTS,
-  DEMO_DILEMMAS,
-  DEMO_ISSUES,
-  DEMO_POLLS,
-  DEMO_RANKINGS,
-  DEMO_REVIEWS,
-} from '../data/demoSeedData';
+import { DEFAULT_SETTINGS, DEMO_DEPARTMENTS } from '../data/demoSeedData';
 import { testFirestoreConnection } from '../lib/firebase';
 import {
   fetchContributors,
@@ -21,6 +11,7 @@ import {
   fetchPublishedIssues,
   fetchPublishedRankings,
   fetchPublishedReviews,
+  purgeLocalDemoStorageOnce,
 } from '../services/editorialService';
 import type {
   Article,
@@ -53,13 +44,13 @@ const PublicationDataContext = createContext<PublicationDataValue | undefined>(u
 
 export function PublicationDataProvider({ children }: { children: React.ReactNode }) {
   const [departments, setDepartments] = useState<Department[]>(DEMO_DEPARTMENTS);
-  const [articles, setArticles] = useState<Article[]>(DEMO_ARTICLES);
-  const [issues, setIssues] = useState<Issue[]>(DEMO_ISSUES);
-  const [contributors, setContributors] = useState<Contributor[]>(DEMO_CONTRIBUTORS);
-  const [reviews, setReviews] = useState<Review[]>(DEMO_REVIEWS);
-  const [rankings, setRankings] = useState<Ranking[]>(DEMO_RANKINGS);
-  const [dilemmas, setDilemmas] = useState<Dilemma[]>(DEMO_DILEMMAS);
-  const [polls, setPolls] = useState<Poll[]>(DEMO_POLLS);
+  const [articles, setArticles] = useState<Article[]>([]);
+  const [issues, setIssues] = useState<Issue[]>([]);
+  const [contributors, setContributors] = useState<Contributor[]>([]);
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [rankings, setRankings] = useState<Ranking[]>([]);
+  const [dilemmas, setDilemmas] = useState<Dilemma[]>([]);
+  const [polls, setPolls] = useState<Poll[]>([]);
   const [settings, setSettings] = useState<PublicationSettings>(DEFAULT_SETTINGS);
   const [loading, setLoading] = useState(false);
 
@@ -96,7 +87,8 @@ export function PublicationDataProvider({ children }: { children: React.ReactNod
   }, []);
 
   useEffect(() => {
-    // Seed content is already hydrated synchronously; defer remote Firestore sync until after initial paint.
+    purgeLocalDemoStorageOnce();
+    // Defer remote Firestore sync slightly so initial frame stays responsive.
     if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
       const idleId = window.requestIdleCallback(() => {
         void refreshData();

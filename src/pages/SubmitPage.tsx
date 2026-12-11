@@ -342,7 +342,7 @@ export function SubmitPage() {
       setLocalSubmissions((prev) => [saved, ...prev.filter((item) => item.id !== saved.id)]);
       setState('success');
       setFeedback(
-        'Received. Stored locally in your Demo Only submission queue and routed for editorial moderation. Nothing is published automatically without human review.'
+        'Received. Your submission has been routed to the editorial moderation queue and saved to your browser receipt tray below. Nothing is published automatically without human review.'
       );
       setName('');
       setEmail('');
@@ -376,17 +376,17 @@ export function SubmitPage() {
       <EchoReveal immediate>
         <header className="pb-5 sm:pb-8 border-b border-[#0C1F1E]/25 dark:border-[#E6EFEC]/25">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+            <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
               Editorial Commissioning &amp; Reader Participation
             </p>
-            <span className="hidden sm:inline font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
-              Demo Only · Local Browser Persistence Enabled
+            <span className="hidden sm:inline font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
+              Submissions Desk · Open for Pitches
             </span>
           </div>
           <h1 className="mt-1.5 sm:mt-2 font-display font-extrabold text-3xl sm:text-5xl text-[#0C1F1E] dark:text-[#E6EFEC]">
             Pitch &amp; Submit to the Desk
           </h1>
-          <p className="mt-2 sm:mt-3 font-serif-body text-base sm:text-lg text-[#465653] dark:text-[#9CB2AC]">
+          <p className="mt-2 sm:mt-3 font-serif-body text-base sm:text-lg text-[#4E605D] dark:text-[#8FA6A2]">
             Pitch a reported feature, apply to join the contributor roster, or send a dilemma or
             letter. Every submission enters a private moderation queue for human editorial review.
           </p>
@@ -396,7 +396,7 @@ export function SubmitPage() {
             </Link>
             <Link
               to="/policies"
-              className="text-[#465653] dark:text-[#9CB2AC] hover:text-[#07524C] dark:hover:text-[#FFC45B]"
+              className="text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#07524C] dark:hover:text-[#C9A24B]"
             >
               Read Pitch &amp; Editorial Guidelines →
             </Link>
@@ -409,7 +409,7 @@ export function SubmitPage() {
         <div className="flex-1 max-w-md min-w-0">
           <label
             htmlFor="submit-type-select"
-            className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+            className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
           >
             Submission Type
           </label>
@@ -427,7 +427,7 @@ export function SubmitPage() {
           </select>
         </div>
 
-        <p className="font-display text-[11px] font-semibold text-[#465653] dark:text-[#9CB2AC]">
+        <p className="font-display text-[11px] font-semibold text-[#4E605D] dark:text-[#8FA6A2]">
           Drafts stay saved for this browser session while you browse.
         </p>
       </div>
@@ -439,25 +439,25 @@ export function SubmitPage() {
             <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
               {currentTab.heading}
             </h2>
-            <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
-              Demo Only Queue
+            <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
+              Editorial Desk Queue
             </span>
           </div>
-          <p className="mt-1.5 sm:mt-2 font-serif-body text-sm sm:text-base text-[#465653] dark:text-[#9CB2AC] break-words">
+          <p className="mt-1.5 sm:mt-2 font-serif-body text-sm sm:text-base text-[#4E605D] dark:text-[#8FA6A2] break-words">
             {currentTab.prompt}
           </p>
 
           {state === 'success' && (
             <div
               role="status"
-              className="mt-6 p-5 rounded-xl nn-card-solid border border-[#07524C]/45 dark:border-[#FFC45B]/45 flex items-start gap-3"
+              className="mt-6 p-5 rounded-xl nn-card-solid border border-[#07524C]/45 dark:border-[#C9A24B]/45 flex items-start gap-3"
             >
-              <CheckCircle2 className="w-5 h-5 text-[#07524C] dark:text-[#FFC45B] shrink-0 mt-0.5" aria-hidden="true" />
+              <CheckCircle2 className="w-5 h-5 text-[#07524C] dark:text-[#C9A24B] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
                 <p className="font-display font-bold text-sm text-[#0C1F1E] dark:text-[#E6EFEC]">
-                  Submission Logged (Demo Only · Moderation Queue)
+                  Submission Logged · Moderation Queue
                 </p>
-                <p className="mt-1 font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC]">
+                <p className="mt-1 font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2]">
                   {feedback}
                 </p>
               </div>
@@ -487,7 +487,7 @@ export function SubmitPage() {
                   setAnonymous(e.target.checked);
                   if (e.target.checked) clearFieldError('name');
                 }}
-                className="w-4 h-4 rounded accent-[#07524C] dark:accent-[#FFC45B]"
+                className="w-4 h-4 rounded accent-[#07524C] dark:accent-[#C9A24B]"
               />
               <label
                 htmlFor="sub-anonymous"
@@ -704,7 +704,7 @@ export function SubmitPage() {
               >
                 {currentTab.bodyLabel}
               </label>
-              <span className="font-mono-tabular text-[11px] text-[#465653] dark:text-[#9CB2AC]">
+              <span className="font-mono-tabular text-[11px] text-[#4E605D] dark:text-[#8FA6A2]">
                 {body.length} / 8,000
               </span>
             </div>
@@ -737,7 +737,7 @@ export function SubmitPage() {
           </div>
 
           <div>
-            <label className="flex items-start gap-2.5 cursor-pointer text-xs font-serif-body text-[#465653] dark:text-[#9CB2AC]">
+            <label className="flex items-start gap-2.5 cursor-pointer text-xs font-serif-body text-[#4E605D] dark:text-[#8FA6A2]">
               <input
                 id="sub-consent"
                 type="checkbox"
@@ -748,7 +748,7 @@ export function SubmitPage() {
                 }}
                 aria-invalid={Boolean(fieldErrors.consent)}
                 aria-describedby={fieldErrors.consent ? 'sub-consent-error' : undefined}
-                className="mt-0.5 w-4 h-4 rounded accent-[#07524C] dark:accent-[#FFC45B] shrink-0"
+                className="mt-0.5 w-4 h-4 rounded accent-[#07524C] dark:accent-[#C9A24B] shrink-0"
               />
               <span>
                 I grant Nervy Noise permission to review and, if selected, edit this submission for
@@ -775,7 +775,7 @@ export function SubmitPage() {
           <button
             type="submit"
             disabled={state === 'submitting'}
-            className="px-6 py-3.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.14em] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] transition-all active:scale-[0.98] shadow-sm disabled:opacity-50 min-h-[44px]"
+            className="px-6 py-3.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.14em] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] transition-all active:scale-[0.98] shadow-sm disabled:opacity-50 min-h-[44px]"
           >
             {state === 'submitting' ? 'Submitting...' : `Submit ${currentTab.label}`}
           </button>
@@ -793,15 +793,15 @@ export function SubmitPage() {
             className="md:hidden w-full flex items-center justify-between gap-3 nn-glass rounded-xl px-4 py-3 text-left min-h-[48px]"
           >
             <div>
-              <span className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
-                Demo Only · Local Browser Storage
+              <span className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
+                Saved on This Device · Draft Receipts
               </span>
               <span className="font-display font-bold text-base text-[#0C1F1E] dark:text-[#E6EFEC]">
-                Your Local Submissions ({localSubmissions.length})
+                Your Submission Receipts ({localSubmissions.length})
               </span>
             </div>
             <ChevronDown
-              className={`w-4 h-4 text-[#07524C] dark:text-[#FFC45B] transition-transform duration-200 ${
+              className={`w-4 h-4 text-[#07524C] dark:text-[#C9A24B] transition-transform duration-200 ${
                 localQueueOpen ? 'rotate-180' : ''
               }`}
               aria-hidden="true"
@@ -809,11 +809,11 @@ export function SubmitPage() {
           </button>
 
           <div className="hidden md:block">
-            <p className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
-              Demo Only · Local Browser Storage
+            <p className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
+              Saved on This Device · Draft Receipts
             </p>
             <h2 className="mt-1 font-display font-bold text-2xl text-[#0C1F1E] dark:text-[#E6EFEC]">
-              Your Local Submissions ({localSubmissions.length})
+              Your Submission Receipts ({localSubmissions.length})
             </h2>
           </div>
 
@@ -823,10 +823,10 @@ export function SubmitPage() {
               onClick={handleClearLocal}
               className={`${
                 localQueueOpen ? 'inline-flex' : 'hidden md:inline-flex'
-              } nn-glass nn-card-interactive rounded-xl items-center gap-1.5 px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC] hover:border-[#DC3322] hover:text-[#07524C] dark:hover:border-[#FF5A45] dark:hover:text-[#FF5A45] min-h-[40px]`}
+              } nn-glass nn-card-interactive rounded-xl items-center gap-1.5 px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2] hover:border-[#DC3322] hover:text-[#07524C] dark:hover:border-[#FF5A45] dark:hover:text-[#FF5A45] min-h-[40px]`}
             >
               <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-              Clear Local Queue
+              Clear Receipt History
             </button>
           )}
         </div>
@@ -836,9 +836,9 @@ export function SubmitPage() {
             <EditorialEmptyState
               compact
               mark="n"
-              eyebrow="Demo Only · Empty Queue"
-              title="No local submissions saved in this browser yet."
-              description="When you submit a pitch, dilemma, or letter above, a Demo Only copy is stored locally here so you can verify your entry immediately."
+              eyebrow="Submission Tray Empty"
+              title="No submission receipts saved in this browser yet."
+              description="When you send a pitch, dilemma, or letter above, a copy is saved here on your device so you can keep a personal record."
             />
           ) : (
             <EchoStagger className="space-y-4">
@@ -846,21 +846,21 @@ export function SubmitPage() {
                 <EchoItem key={item.id}>
                   <article className="nn-glass rounded-xl p-4 sm:p-5 space-y-2 overflow-hidden min-w-0">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-display font-bold uppercase tracking-[0.14em]">
-                      <span className="px-2.5 py-0.5 rounded-md bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E]">
+                      <span className="px-2.5 py-0.5 rounded-md bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E]">
                         {item.type.replace('_', ' ')}
                         {item.departmentSlug ? ` · ${item.departmentSlug}` : ''}
                       </span>
-                      <span className="text-[#07524C] dark:text-[#FFC45B]">
-                        Demo Only · Stored Locally
+                      <span className="text-[#07524C] dark:text-[#C9A24B]">
+                        Queued · Copy Saved on Device
                       </span>
                     </div>
                     <h3 className="font-display font-bold text-lg text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                       {item.subject}
                     </h3>
-                    <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] leading-relaxed break-words">
+                    <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed break-words">
                       {item.body}
                     </p>
-                    <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-display text-[#465653] dark:text-[#9CB2AC]">
+                    <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-display text-[#4E605D] dark:text-[#8FA6A2]">
                       <span className="break-words">From: {item.name}</span>
                       {item.location && <span className="break-words">· {item.location}</span>}
                       {item.format && <span className="break-words">· {item.format}</span>}

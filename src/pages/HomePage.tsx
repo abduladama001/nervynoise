@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Bookmark, ChevronDown, Download, MessageSquare } from 'lucide-react';
+import { ArrowRight, Bookmark, ChevronDown, MessageSquare } from 'lucide-react';
 import { usePublicationData } from '../context/PublicationDataContext';
 import {
   getAllSavedReadingProgress,
@@ -10,7 +10,7 @@ import {
 } from '../services/editorialService';
 import { EDITORIAL_MOODS } from '../types/editorial';
 import { RandomDispatchButton } from '../components/ArticleHumanFeatures';
-import { EchoRule, PublicationStamp, StackedWordmark } from '../components/BrandMarks';
+import { EchoRule, PublicationStamp } from '../components/BrandMarks';
 import {
   EDITORIAL_EASE,
   EchoItem,
@@ -20,9 +20,10 @@ import {
   TabPanelTransition,
 } from '../components/EditorialMotion';
 import {
-  DemoColophonStrip,
   DepartmentLabel,
+  EditorialEmptyState,
   EditorialImage,
+  IssuePdfButton,
   MetaLine,
   NewsletterForm,
   PollWidget,
@@ -50,8 +51,8 @@ export function HomePage() {
 
   const leadArticle = articles.find((a) => a.featured) || articles[0];
   const secondaryArticles = articles.filter((a) => a.id !== leadArticle?.id);
-  const featurePair = secondaryArticles.slice(0, 4);
-  const compactList = secondaryArticles.slice(4, 8);
+  const featurePair = secondaryArticles.slice(0, 2);
+  const compactList = secondaryArticles.slice(2, 4);
 
   const currentIssue = issues.find((i) => i.isInaugural) || issues[0];
   const currentIssueArticles = currentIssue
@@ -69,9 +70,12 @@ export function HomePage() {
   const reflectionArticle =
     articles.find((a) => a.departmentSlug === 'the-reflection') || secondaryArticles[0];
 
-  const hasDemoContent = Boolean(
-    leadArticle?.isDemo || currentIssue?.isDemo || leadDilemma?.isDemo
-  );
+  const hasVerdictOrPulse = Boolean(reviews.length > 0 || primaryRanking || activePoll);
+  const availablePulseTabs = [
+    ...(reviews.length > 0 ? [{ id: 'verdict' as const, label: 'Verdict' }] : []),
+    ...(primaryRanking ? [{ id: 'rankings' as const, label: 'Rankings' }] : []),
+    ...(activePoll ? [{ id: 'poll' as const, label: 'Poll' }] : []),
+  ];
 
   const resolveTocTarget = (entry: string, idx: number): string => {
     const clean = entry.toLowerCase();
@@ -90,6 +94,7 @@ export function HomePage() {
   const [savedShelfCount, setSavedShelfCount] = useState<number>(() => getSavedShelfSlugs().length);
   const [issueTocOpen, setIssueTocOpen] = useState(false);
   const [mobileDesksOpen, setMobileDesksOpen] = useState(false);
+  const [mobileStoriesTab, setMobileStoriesTab] = useState<'latest' | 'circulation'>('latest');
   const [mobileBrowseTab, setMobileBrowseTab] = useState<'mood' | 'place'>('mood');
   const [mobilePulseTab, setMobilePulseTab] = useState<'verdict' | 'rankings' | 'poll'>('verdict');
   const [mobileReflectionTab, setMobileReflectionTab] = useState<'essay' | 'dilemma'>('essay');
@@ -124,6 +129,10 @@ export function HomePage() {
     return candidates[0] || null;
   }, [articles, savedProgressMap]);
 
+  const activePulseTab = availablePulseTabs.some((t) => t.id === mobilePulseTab)
+    ? mobilePulseTab
+    : (availablePulseTabs[0]?.id ?? 'verdict');
+
   useHead({
     title: 'Nervy Noise — Independent Nigerian Digital Publication',
     description:
@@ -132,26 +141,73 @@ export function HomePage() {
   });
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-10">
-      <DemoColophonStrip hasDemoContent={hasDemoContent} />
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-7">
+      {articles.length === 0 && issues.length === 0 && (
+        <EchoReveal immediate distance={12}>
+          <section
+            aria-labelledby="clean-edition-heading"
+            className="mb-6 sm:mb-10 p-6 sm:p-10 nn-glass-petrol rounded-xl text-[#F6F2EA] border-t-4 border-t-[#DC3322] overflow-hidden min-w-0"
+          >
+            <div className="max-w-3xl space-y-3 sm:space-y-4">
+              <div className="inline-flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.16em] text-[#C9A24B]">
+                <span aria-hidden="true" className="inline-block w-4 h-[2px] rounded-full bg-[#C9A24B]" />
+                <span>Independent Nigerian Digital Publication</span>
+              </div>
+              <h1
+                id="clean-edition-heading"
+                className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.08] text-[#F6F2EA] text-balance"
+              >
+                A clean newsroom, ready for its first edition.
+              </h1>
+              <p className="font-serif-body text-sm sm:text-lg text-[#F6F2EA]/88 leading-relaxed max-w-2xl">
+                Essays, cultural criticism, reported city notebooks, and curated magazine issues will appear on this front page as they are published from the editorial desk.
+              </p>
+              <div className="pt-1 flex flex-wrap items-center gap-3">
+                <Link
+                  to="/departments"
+                  className="rounded-xl px-5 py-2.5 bg-[#F6F2EA] text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#C9A24B] shadow-sm transition-all active:scale-[0.98] min-h-[42px] inline-flex items-center"
+                >
+                  Explore Six Desks
+                </Link>
+                <Link
+                  to="/submit"
+                  className="rounded-xl px-5 py-2.5 border border-[#F6F2EA]/40 bg-[#F6F2EA]/10 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#F6F2EA] hover:bg-[#F6F2EA] hover:text-[#0C1F1E] transition-all active:scale-[0.98] min-h-[42px] inline-flex items-center"
+                >
+                  Pitch a Story
+                </Link>
+                <Link
+                  to="/admin"
+                  className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#C9A24B] hover:underline underline-offset-4 px-1 py-2"
+                >
+                  Editorial Desk →
+                </Link>
+              </div>
+            </div>
+          </section>
+        </EchoReveal>
+      )}
 
       {(continueReadingItem || savedShelfCount > 0 || articles.length > 1) && (
         <EchoReveal immediate distance={8}>
-          <div className="mb-5 sm:mb-8 nn-glass rounded-xl px-3.5 sm:px-5 py-2.5 sm:py-3.5 flex items-center justify-between gap-2.5 overflow-hidden min-w-0">
+          <div
+            className={`mb-4 sm:mb-6 nn-glass rounded-xl px-3.5 sm:px-5 py-2.5 sm:py-3 items-center justify-between gap-2.5 overflow-hidden min-w-0 ${
+              continueReadingItem || savedShelfCount > 0 ? 'flex' : 'hidden sm:flex'
+            }`}
+          >
             {continueReadingItem ? (
               <div className="flex items-center gap-2 min-w-0 flex-1">
-                <span className="font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#FFC45B] shrink-0 whitespace-nowrap">
+                <span className="font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#C9A24B] shrink-0 whitespace-nowrap">
                   Resume · {continueReadingItem.entry.percent}%
                 </span>
                 <Link
                   to={`/stories/${continueReadingItem.article.slug}?resume=1`}
-                  className="font-display text-xs sm:text-sm font-bold text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#FFC45B] truncate"
+                  className="font-display text-xs sm:text-sm font-bold text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#C9A24B] truncate"
                 >
                   {continueReadingItem.article.title}
                 </Link>
               </div>
             ) : (
-              <div className="font-display text-xs font-semibold text-[#465653] dark:text-[#9CB2AC] truncate">
+              <div className="font-display text-xs font-semibold text-[#4E605D] dark:text-[#8FA6A2] truncate">
                 Save dispatches or open an unexpected essay.
               </div>
             )}
@@ -190,12 +246,12 @@ export function HomePage() {
       {/* 1. HERO: LEAD STORY (Compact Mobile First-Screen + Asymmetric Desktop Anchor) */}
       {leadArticle && (
         <EchoReveal immediate distance={12}>
-        <section aria-labelledby="lead-story-heading" className="pb-8 sm:pb-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-stretch">
+        <section aria-labelledby="lead-story-heading" className="pb-6 sm:pb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-7 lg:gap-9 items-stretch">
             <div className="lg:col-span-7">
               <Link
                 to={`/stories/${leadArticle.slug}`}
-                className="block overflow-hidden rounded-xl border border-[#0C1F1E]/14 dark:border-[#E6EFEC]/14 bg-[#F6F2EA] dark:bg-[#102826] shadow-md aspect-[16/10] lg:aspect-auto lg:min-h-[420px] lg:h-full"
+                className="block overflow-hidden rounded-xl border border-[#0C1F1E]/14 dark:border-[#E6EFEC]/14 bg-[#F6F2EA] dark:bg-[#102826] shadow-md aspect-[16/9] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[380px] lg:h-full"
               >
                 <EditorialImage
                   src={leadArticle.heroImage}
@@ -211,20 +267,21 @@ export function HomePage() {
 
             <div className="lg:col-span-5 flex flex-col justify-between py-0.5 sm:py-1 min-w-0">
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 pb-3 sm:pb-4 border-b border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 pb-2.5 sm:pb-3.5 border-b border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 min-w-0">
                   <DepartmentLabel
                     department={deptBySlug[leadArticle.departmentSlug]}
                     slug={leadArticle.departmentSlug}
                     franchise={leadArticle.franchise}
                   />
-                  <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] shrink-0">
+                  <span className="inline-flex items-center gap-1.5 font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] shrink-0">
+                    <span aria-hidden="true" className="inline-block w-3.5 h-[2px] rounded-full bg-[#C9A24B]" />
                     Lead Story
                   </span>
                 </div>
 
                 <h1
                   id="lead-story-heading"
-                  className="mt-3.5 sm:mt-5 font-display font-extrabold text-[1.7rem] sm:text-4xl lg:text-[2.75rem] leading-[1.08] tracking-[-0.025em] text-[#0C1F1E] dark:text-[#E6EFEC] text-balance break-words"
+                  className="mt-3 sm:mt-4 font-display font-extrabold text-[1.65rem] sm:text-4xl lg:text-[2.6rem] leading-[1.08] tracking-[-0.025em] text-[#0C1F1E] dark:text-[#E6EFEC] text-balance break-words"
                 >
                   <Link
                     to={`/stories/${leadArticle.slug}`}
@@ -234,12 +291,12 @@ export function HomePage() {
                   </Link>
                 </h1>
 
-                <p className="mt-2.5 sm:mt-4 font-serif-body text-[15px] sm:text-lg text-[#465653] dark:text-[#9CB2AC] leading-relaxed line-clamp-3 sm:line-clamp-none break-words">
+                <p className="mt-2 sm:mt-3.5 font-serif-body text-[15px] sm:text-lg text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed line-clamp-2 sm:line-clamp-3 lg:line-clamp-none break-words">
                   {leadArticle.deck}
                 </p>
               </div>
 
-              <div className="mt-4 sm:mt-6 pt-3.5 sm:pt-5 border-t border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 space-y-3 sm:space-y-4 min-w-0">
+              <div className="mt-3.5 sm:mt-5 pt-3 sm:pt-4 border-t border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 space-y-2.5 sm:space-y-3.5 min-w-0">
                 <MetaLine
                   authorName={leadArticle.authorName}
                   authorSlug={leadArticle.authorSlug}
@@ -257,7 +314,7 @@ export function HomePage() {
             </div>
           </div>
           {leadArticle.imageCredit && (
-            <p className="mt-2 font-display text-[11px] text-[#465653] dark:text-[#9CB2AC] break-words">
+            <p className="hidden sm:block mt-2 font-display text-[11px] text-[#4E605D] dark:text-[#8FA6A2] break-words">
               Photograph: {leadArticle.imageCredit}
             </p>
           )}
@@ -265,14 +322,14 @@ export function HomePage() {
         </EchoReveal>
       )}
 
-      <EchoRule label="Curated Magazine Edition" />
+      {currentIssue && <EchoRule label="Curated Magazine Edition" />}
 
       {/* 2. CURRENT ISSUE FEATURE (Compact Thumbnail Lockup on Mobile, Full Cover on Desktop) */}
       {currentIssue && (
         <ScrollCard>
         <section
           aria-labelledby="current-issue-heading"
-          className="my-8 sm:my-10 nn-glass-petrol rounded-xl text-[#F6F2EA] border-t-4 border-t-[#DC3322] p-4 sm:p-10 overflow-hidden min-w-0"
+          className="my-6 sm:my-8 nn-glass-petrol rounded-xl text-[#F6F2EA] border-t-4 border-t-[#DC3322] p-4 sm:p-8 overflow-hidden min-w-0"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             {/* Desktop full cover */}
@@ -309,7 +366,7 @@ export function HomePage() {
                   />
                 </Link>
                 <div className="min-w-0 flex-1 space-y-1.5">
-                  <span className="inline-block font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#FFC45B]">
+                  <span className="inline-block font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#C9A24B]">
                     {currentIssue.isInaugural
                       ? 'Inaugural Issue'
                       : `Issue ${String(currentIssue.number).padStart(2, '0')}`}
@@ -320,12 +377,12 @@ export function HomePage() {
                   >
                     <Link
                       to={`/issues/${currentIssue.number}`}
-                      className="hover:text-[#FFC45B] transition-colors"
+                      className="hover:text-[#C9A24B] transition-colors"
                     >
                       {currentIssue.title}
                     </Link>
                   </h2>
-                  <p className="font-serif-body italic text-sm sm:text-base text-[#FFC45B] leading-snug break-words">
+                  <p className="font-serif-body italic text-sm sm:text-base text-[#C9A24B] leading-snug break-words">
                     {currentIssue.theme}
                   </p>
                 </div>
@@ -334,7 +391,7 @@ export function HomePage() {
               {/* Desktop header */}
               <div className="hidden lg:flex flex-wrap items-center justify-between gap-3">
                 <PublicationStamp issueNumber={currentIssue.number} surface="petrol" />
-                <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#FFC45B]">
+                <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#C9A24B]">
                   {currentIssue.isInaugural
                     ? 'Inaugural Issue'
                     : `Issue ${String(currentIssue.number).padStart(2, '0')}`}
@@ -348,17 +405,17 @@ export function HomePage() {
                 >
                   <Link
                     to={`/issues/${currentIssue.number}`}
-                    className="hover:text-[#FFC45B] transition-colors"
+                    className="hover:text-[#C9A24B] transition-colors"
                   >
                     {currentIssue.title}
                   </Link>
                 </h2>
-                <p className="mt-1.5 font-serif-body italic text-lg text-[#FFC45B]">
+                <p className="mt-1.5 font-serif-body italic text-lg text-[#C9A24B]">
                   {currentIssue.theme}
                 </p>
               </div>
 
-              <p className="font-serif-body text-sm sm:text-base text-[#F6F2EA]/90 leading-relaxed max-w-2xl line-clamp-3 sm:line-clamp-none break-words">
+              <p className="font-serif-body text-sm sm:text-base text-[#F6F2EA]/90 leading-relaxed max-w-2xl line-clamp-2 sm:line-clamp-none break-words">
                 {currentIssue.description}
               </p>
 
@@ -369,7 +426,7 @@ export function HomePage() {
                     type="button"
                     onClick={() => setIssueTocOpen((prev) => !prev)}
                     aria-expanded={issueTocOpen}
-                    className="md:hidden w-full flex items-center justify-between gap-2 py-1.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#FFC45B] min-h-[40px]"
+                    className="md:hidden w-full flex items-center justify-between gap-2 py-1.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#C9A24B] min-h-[40px]"
                   >
                     <span className="truncate">
                       {issueTocOpen ? 'Hide' : 'See'} Contents ({currentIssue.tableOfContents.slice(0, 6).length})
@@ -382,7 +439,7 @@ export function HomePage() {
                     />
                   </button>
 
-                  <h3 className="hidden md:block font-display text-xs font-bold uppercase tracking-[0.14em] text-[#9CB2AC] mb-3">
+                  <h3 className="hidden md:block font-display text-xs font-bold uppercase tracking-[0.14em] text-[#8FA6A2] mb-3">
                     Inside This Edition
                   </h3>
                   <ul
@@ -394,7 +451,7 @@ export function HomePage() {
                       <li key={idx} className="leading-snug min-w-0 break-words">
                         <Link
                           to={resolveTocTarget(item, idx)}
-                          className="hover:text-[#FFC45B] hover:underline underline-offset-4 transition-colors break-words"
+                          className="hover:text-[#C9A24B] hover:underline underline-offset-4 transition-colors break-words"
                         >
                           {item}
                         </Link>
@@ -404,29 +461,27 @@ export function HomePage() {
                 </div>
               )}
 
-              <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 min-w-0">
-                <Link
-                  to={`/issues/${currentIssue.number}/read`}
-                  className="w-full sm:w-auto text-center rounded-xl px-5 py-3 bg-[#F6F2EA] text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#FFC45B] hover:text-[#0C1F1E] shadow-sm transition-all active:scale-[0.98] min-h-[44px] inline-flex items-center justify-center"
-                >
-                  Open Digital Reader
-                </Link>
-                <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2 sm:gap-2.5 min-w-0">
-                  <a
-                    href={currentIssue.pdfUrl || `/api/issues/${currentIssue.number}/pdf`}
-                    download={currentIssue.pdfFileName || `nervy-noise-issue-${currentIssue.number}.pdf`}
-                    className="rounded-xl inline-flex items-center justify-center gap-2 px-3.5 sm:px-5 py-3 border border-[#F6F2EA]/45 bg-[#F6F2EA]/10 backdrop-blur-sm font-display text-xs font-bold uppercase tracking-[0.12em] text-[#F6F2EA] hover:bg-[#F6F2EA] hover:text-[#0C1F1E] transition-all active:scale-[0.98] min-h-[44px]"
-                  >
-                    <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    Download PDF
-                  </a>
+              <div className="pt-1 sm:pt-2 space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:gap-3 min-w-0">
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2 sm:gap-3 min-w-0">
                   <Link
-                    to="/issues"
-                    className="px-2 sm:px-3 py-3 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#FFC45B] hover:underline underline-offset-4 whitespace-nowrap"
+                    to={`/issues/${currentIssue.number}/read`}
+                    className="text-center rounded-xl px-3 sm:px-5 py-2.5 sm:py-3 bg-[#F6F2EA] text-[#0C1F1E] font-display text-[11px] sm:text-xs font-bold uppercase tracking-[0.11em] hover:bg-[#C9A24B] hover:text-[#0C1F1E] shadow-sm transition-all active:scale-[0.98] min-h-[42px] inline-flex items-center justify-center"
                   >
-                    Full Archive →
+                    Digital Reader
                   </Link>
+                  <IssuePdfButton
+                    issue={currentIssue}
+                    label="PDF Edition"
+                    loadingLabel="Preparing PDF..."
+                    className="rounded-xl inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 sm:py-3 border border-[#F6F2EA]/45 bg-[#F6F2EA]/10 backdrop-blur-sm font-display text-[11px] sm:text-xs font-bold uppercase tracking-[0.11em] text-[#F6F2EA] hover:bg-[#F6F2EA] hover:text-[#0C1F1E] transition-all active:scale-[0.98] min-h-[42px] disabled:opacity-60"
+                  />
                 </div>
+                <Link
+                  to="/issues"
+                  className="inline-block px-0 sm:px-3 py-1 sm:py-3 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#C9A24B] hover:underline underline-offset-4 whitespace-nowrap"
+                >
+                  Full Archive →
+                </Link>
               </div>
             </div>
           </div>
@@ -434,9 +489,9 @@ export function HomePage() {
         </ScrollCard>
       )}
 
-      {/* 3. LATEST STORIES (Shorter & Wider Horizontal Cards on Mobile + Circulation List) */}
-      <section aria-labelledby="latest-stories-heading" className="py-6 sm:py-10">
-        <div className="flex items-baseline justify-between gap-4 pb-3.5 sm:pb-4 border-b border-[#0C1F1E] dark:border-[#E6EFEC]/35">
+      {/* 3. LATEST STORIES (Moods/Places above Mobile Tabbed Latest / Circulation + Compact Desktop Grid) */}
+      <section aria-labelledby="latest-stories-heading" className="py-5 sm:py-7">
+        <div className="flex items-baseline justify-between gap-4 pb-3 border-b border-[#0C1F1E] dark:border-[#E6EFEC]/35">
           <h2
             id="latest-stories-heading"
             className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-[#0C1F1E] dark:text-[#E6EFEC]"
@@ -451,195 +506,304 @@ export function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-5 sm:mt-8 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10">
-          <EchoStagger
-            groupReveal
-            className={`flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-4 px-4 pb-1 md:mx-0 md:px-0 md:pb-0 md:grid md:gap-3.5 lg:gap-5 ${
-              compactList.length > 0
-                ? 'md:col-span-7 md:grid-cols-1 lg:grid-cols-2'
-                : 'md:col-span-12 md:grid-cols-2 lg:grid-cols-4'
-            }`}
-          >
-            {featurePair.map((article) => (
-              <EchoItem
-                key={article.id}
-                className="w-[86vw] max-w-[350px] sm:w-[340px] md:w-auto md:max-w-none snap-start shrink-0"
-              >
-                <StoryCard
-                  article={{ ...article, isDemo: false }}
-                  department={deptBySlug[article.departmentSlug]}
-                  variant="feature"
-                  compactTablet
-                  savedProgress={savedProgressMap[article.slug]?.percent}
-                />
-              </EchoItem>
-            ))}
-          </EchoStagger>
-
-          {compactList.length > 0 && (
-            <EchoStagger className="md:col-span-5 md:border-l md:border-[#0C1F1E]/18 md:dark:border-[#E6EFEC]/18 md:pl-6 lg:pl-8">
-              <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] pb-1.5 sm:pb-2">
-                In Circulation
-              </h3>
-              <div>
-                {compactList.map((article, idx) => (
-                  <EchoItem key={article.id} className={idx >= 3 ? 'hidden sm:block' : ''}>
-                    <StoryCard
-                      article={{ ...article, isDemo: false }}
-                      department={deptBySlug[article.departmentSlug]}
-                      variant="list"
-                      compactOnMobile
-                      savedProgress={savedProgressMap[article.slug]?.percent}
-                    />
-                  </EchoItem>
-                ))}
-              </div>
-            </EchoStagger>
-          )}
-        </div>
-
-        {/* Mobile (< md): Unified Mood | Place Tabbed Strip */}
-        <div className="md:hidden mt-6 pt-5 border-t border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 space-y-3">
-          <div className="flex items-center justify-between gap-3">
-            <div
-              role="tablist"
-              aria-label="Browse by Reading Mood or Dispatches by Place"
-              className="inline-grid grid-cols-2 gap-1 p-1 nn-glass rounded-xl"
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={mobileBrowseTab === 'mood'}
-                onClick={() => setMobileBrowseTab('mood')}
-                className={`relative rounded-lg px-3.5 py-1.5 font-display text-[11px] font-bold uppercase tracking-[0.12em] transition-colors whitespace-nowrap min-h-[38px] ${
-                  mobileBrowseTab === 'mood'
-                    ? 'text-[#F6F2EA] dark:text-[#0C1F1E]'
-                    : 'text-[#465653] dark:text-[#9CB2AC]'
-                }`}
-              >
-                {mobileBrowseTab === 'mood' && (
-                  <motion.span
-                    layoutId="home-browse-tab"
-                    transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
-                    aria-hidden="true"
-                    className="absolute inset-0 rounded-lg bg-[#07524C] dark:bg-[#FFC45B] shadow-sm z-0"
-                  />
-                )}
-                <span className="relative z-10">Moods</span>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={mobileBrowseTab === 'place'}
-                onClick={() => setMobileBrowseTab('place')}
-                className={`relative rounded-lg px-3.5 py-1.5 font-display text-[11px] font-bold uppercase tracking-[0.12em] transition-colors whitespace-nowrap min-h-[38px] ${
-                  mobileBrowseTab === 'place'
-                    ? 'text-[#F6F2EA] dark:text-[#0C1F1E]'
-                    : 'text-[#465653] dark:text-[#9CB2AC]'
-                }`}
-              >
-                {mobileBrowseTab === 'place' && (
-                  <motion.span
-                    layoutId="home-browse-tab"
-                    transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
-                    aria-hidden="true"
-                    className="absolute inset-0 rounded-lg bg-[#07524C] dark:bg-[#FFC45B] shadow-sm z-0"
-                  />
-                )}
-                <span className="relative z-10">Places</span>
-              </button>
-            </div>
-            <Link
-              to="/stories"
-              className="font-display text-[11px] font-bold uppercase tracking-[0.12em] editorial-link whitespace-nowrap"
-            >
-              Browse All →
-            </Link>
+        {articles.length === 0 ? (
+          <div className="mt-5">
+            <EditorialEmptyState
+              compact
+              mark="n"
+              eyebrow="Dispatches"
+              title="No dispatches published yet."
+              description="Once stories are published, they will appear here sorted by latest arrivals, reading moods, and city datelines."
+              actionTo="/submit?tab=pitch"
+              actionLabel="Submit a Pitch"
+            />
           </div>
-
-          <div className="flex flex-nowrap overflow-x-auto no-scrollbar snap-x gap-2 -mx-4 px-4 pb-1">
-            {mobileBrowseTab === 'mood'
-              ? EDITORIAL_MOODS.map((mood) => (
-                  <Link
-                    key={mood}
-                    to={`/stories?mood=${encodeURIComponent(mood)}`}
-                    className="nn-glass nn-card-interactive rounded-xl px-3.5 py-2 font-display text-xs font-semibold text-[#0C1F1E] dark:text-[#E6EFEC] whitespace-nowrap shrink-0 snap-start min-h-[40px] inline-flex items-center"
+        ) : (
+          <>
+            {/* Mobile (< md): Unified Mood | Place Tabbed Strip ABOVE Latest Dispatches */}
+            <div className="md:hidden mt-3.5 pb-3.5 border-b border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 space-y-2.5">
+              <div className="flex items-center justify-between gap-3">
+                {cities.length > 0 ? (
+                  <div
+                    role="tablist"
+                    aria-label="Browse by Reading Mood or Dispatches by Place"
+                    className="inline-grid grid-cols-2 gap-1 p-1 nn-glass rounded-xl"
                   >
-                    {mood}
-                  </Link>
-                ))
-              : cities.map((city) => (
-                  <Link
-                    key={city}
-                    to={`/stories?city=${encodeURIComponent(city)}`}
-                    className="nn-glass nn-card-interactive rounded-xl px-3.5 py-2 font-display text-xs font-semibold text-[#0C1F1E] dark:text-[#E6EFEC] whitespace-nowrap shrink-0 snap-start min-h-[40px] inline-flex items-center"
-                  >
-                    {city}
-                  </Link>
-                ))}
-          </div>
-        </div>
-
-        {/* Tablet & Desktop: 2-Column Mood & Place Strip */}
-        <div className="hidden md:grid mt-10 pt-6 border-t border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 grid-cols-12 gap-6 items-start">
-          <div className="col-span-7">
-            <h3 className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-3">
-              Browse by Reading Mood
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {EDITORIAL_MOODS.map((mood) => (
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={mobileBrowseTab === 'mood'}
+                      onClick={() => setMobileBrowseTab('mood')}
+                      className={`relative rounded-lg px-3.5 py-1.5 font-display text-[11px] font-bold uppercase tracking-[0.12em] transition-colors whitespace-nowrap min-h-[36px] ${
+                        mobileBrowseTab === 'mood'
+                          ? 'text-[#F6F2EA] dark:text-[#0C1F1E]'
+                          : 'text-[#4E605D] dark:text-[#8FA6A2]'
+                      }`}
+                    >
+                      {mobileBrowseTab === 'mood' && (
+                        <motion.span
+                          layoutId="home-browse-tab"
+                          transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-lg bg-[#07524C] dark:bg-[#C9A24B] shadow-sm z-0"
+                        />
+                      )}
+                      <span className="relative z-10">Moods</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={mobileBrowseTab === 'place'}
+                      onClick={() => setMobileBrowseTab('place')}
+                      className={`relative rounded-lg px-3.5 py-1.5 font-display text-[11px] font-bold uppercase tracking-[0.12em] transition-colors whitespace-nowrap min-h-[36px] ${
+                        mobileBrowseTab === 'place'
+                          ? 'text-[#F6F2EA] dark:text-[#0C1F1E]'
+                          : 'text-[#4E605D] dark:text-[#8FA6A2]'
+                      }`}
+                    >
+                      {mobileBrowseTab === 'place' && (
+                        <motion.span
+                          layoutId="home-browse-tab"
+                          transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-lg bg-[#07524C] dark:bg-[#C9A24B] shadow-sm z-0"
+                        />
+                      )}
+                      <span className="relative z-10">Places</span>
+                    </button>
+                  </div>
+                ) : (
+                  <span className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2]">
+                    Reading Moods
+                  </span>
+                )}
                 <Link
-                  key={mood}
-                  to={`/stories?mood=${encodeURIComponent(mood)}`}
-                  className="nn-glass nn-card-interactive rounded-xl px-3.5 py-2 font-display text-xs font-semibold text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B] whitespace-nowrap"
+                  to="/stories"
+                  className="font-display text-[11px] font-bold uppercase tracking-[0.12em] editorial-link whitespace-nowrap"
                 >
-                  {mood}
+                  Browse All →
                 </Link>
-              ))}
-            </div>
-          </div>
+              </div>
 
-          {cities.length > 0 && (
-            <div className="col-span-5 border-l border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 pl-6">
-              <h3 className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-3">
-                Dispatches by Place
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {cities.map((city) => (
+              <div className="flex flex-nowrap overflow-x-auto no-scrollbar snap-x gap-2 -mx-4 px-4 pb-0.5">
+                {(mobileBrowseTab === 'place' && cities.length > 0 ? cities : EDITORIAL_MOODS).map((item) => (
                   <Link
-                    key={city}
-                    to={`/stories?city=${encodeURIComponent(city)}`}
-                    className="nn-glass nn-card-interactive rounded-xl px-3.5 py-2 font-display text-xs font-semibold text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B] whitespace-nowrap"
+                    key={item}
+                    to={
+                      mobileBrowseTab === 'place' && cities.length > 0
+                        ? `/stories?city=${encodeURIComponent(item)}`
+                        : `/stories?mood=${encodeURIComponent(item)}`
+                    }
+                    className="nn-glass nn-card-interactive rounded-xl px-3 py-1.5 font-display text-xs font-semibold text-[#0C1F1E] dark:text-[#E6EFEC] whitespace-nowrap shrink-0 snap-start min-h-[36px] inline-flex items-center"
                   >
-                    {city}
+                    {item}
                   </Link>
                 ))}
               </div>
             </div>
-          )}
-        </div>
+
+            {/* Tablet & Desktop: Browse by Reading Mood & Single-Line Dispatches by Place ABOVE Latest Dispatches */}
+            <div className="hidden md:grid mt-4 pb-4 border-b border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 grid-cols-12 gap-5 items-center">
+              <div className={cities.length > 0 ? 'col-span-6 lg:col-span-7 min-w-0' : 'col-span-12 min-w-0'}>
+                <h3 className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-2">
+                  Browse by Reading Mood
+                </h3>
+                <div className="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pb-0.5">
+                  {EDITORIAL_MOODS.map((mood) => (
+                    <Link
+                      key={mood}
+                      to={`/stories?mood=${encodeURIComponent(mood)}`}
+                      className="nn-glass nn-card-interactive rounded-xl px-3 py-1.5 font-display text-xs font-semibold text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B] whitespace-nowrap shrink-0"
+                    >
+                      {mood}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {cities.length > 0 && (
+                <div className="col-span-6 lg:col-span-5 border-l border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 pl-5 min-w-0">
+                  <h3 className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-2">
+                    Dispatches by Place
+                  </h3>
+                  <div className="flex flex-nowrap items-center overflow-x-auto no-scrollbar gap-2 pb-0.5">
+                    {cities.map((city) => (
+                      <Link
+                        key={city}
+                        to={`/stories?city=${encodeURIComponent(city)}`}
+                        className="nn-glass nn-card-interactive rounded-xl px-3 py-1.5 font-display text-xs font-semibold text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B] whitespace-nowrap shrink-0"
+                      >
+                        {city}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Mobile (< md): Switcher between Latest Swipe Deck & In Circulation (2 stories + Read More) */}
+            <div className="md:hidden mt-4 space-y-3.5">
+              {compactList.length > 0 && (
+                <div
+                  role="tablist"
+                  aria-label="Latest dispatches or stories in circulation"
+                  className="grid grid-cols-2 gap-1 p-1 nn-glass rounded-xl"
+                >
+                  {(
+                    [
+                      { id: 'latest', label: 'Latest' },
+                      { id: 'circulation', label: 'In Circulation' },
+                    ] as const
+                  ).map((tab) => {
+                    const active = mobileStoriesTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setMobileStoriesTab(tab.id)}
+                        className={`relative rounded-lg py-2 px-2 font-display text-[11px] font-bold uppercase tracking-[0.12em] min-h-[38px] transition-colors ${
+                          active
+                            ? 'text-[#F6F2EA] dark:text-[#0C1F1E]'
+                            : 'text-[#4E605D] dark:text-[#8FA6A2]'
+                        }`}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="home-stories-tab"
+                            transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+                            aria-hidden="true"
+                            className="absolute inset-0 rounded-lg bg-[#07524C] dark:bg-[#C9A24B] shadow-sm z-0"
+                          />
+                        )}
+                        <span className="relative z-10">{tab.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {mobileStoriesTab === 'latest' || compactList.length === 0 ? (
+                <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3 -mx-4 px-4 pb-1">
+                  {(secondaryArticles.length > 0 ? secondaryArticles : articles).slice(0, 4).map((article) => (
+                    <div
+                      key={article.id}
+                      className="w-[82vw] max-w-[310px] snap-start shrink-0"
+                    >
+                      <StoryCard
+                        article={{ ...article, isDemo: false }}
+                        department={deptBySlug[article.departmentSlug]}
+                        variant="feature"
+                        compactTablet
+                        savedProgress={savedProgressMap[article.slug]?.percent}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  <div>
+                    {compactList.slice(0, 2).map((article) => (
+                      <StoryCard
+                        key={article.id}
+                        article={{ ...article, isDemo: false }}
+                        department={deptBySlug[article.departmentSlug]}
+                        variant="list"
+                        compactOnMobile
+                        savedProgress={savedProgressMap[article.slug]?.percent}
+                      />
+                    ))}
+                  </div>
+                  <Link
+                    to="/stories"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-[0.98]"
+                  >
+                    <span>Read More</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* Tablet & Desktop: 2-Column Compact Latest Row + In Circulation (2 stories + Read More) */}
+            {featurePair.length > 0 && (
+              <div className="hidden md:grid mt-5 grid-cols-12 gap-5 lg:gap-8 items-start">
+                <EchoStagger
+                  groupReveal
+                  className={`grid gap-3.5 lg:gap-4 ${
+                    compactList.length > 0
+                      ? 'md:col-span-7 md:grid-cols-1 lg:grid-cols-2'
+                      : 'md:col-span-12 md:grid-cols-2 lg:grid-cols-4'
+                  }`}
+                >
+                  {featurePair.map((article) => (
+                    <EchoItem key={article.id}>
+                      <StoryCard
+                        article={{ ...article, isDemo: false }}
+                        department={deptBySlug[article.departmentSlug]}
+                        variant="feature"
+                        compactTablet
+                        savedProgress={savedProgressMap[article.slug]?.percent}
+                      />
+                    </EchoItem>
+                  ))}
+                </EchoStagger>
+
+                {compactList.length > 0 && (
+                  <EchoStagger className="md:col-span-5 md:border-l md:border-[#0C1F1E]/18 md:dark:border-[#E6EFEC]/18 md:pl-5 lg:pl-7">
+                    <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] pb-1">
+                      In Circulation
+                    </h3>
+                    <div>
+                      {compactList.slice(0, 2).map((article) => (
+                        <EchoItem key={article.id}>
+                          <StoryCard
+                            article={{ ...article, isDemo: false }}
+                            department={deptBySlug[article.departmentSlug]}
+                            variant="list"
+                            compactOnMobile
+                            savedProgress={savedProgressMap[article.slug]?.percent}
+                          />
+                        </EchoItem>
+                      ))}
+                    </div>
+                    <div className="pt-3">
+                      <Link
+                        to="/stories"
+                        className="inline-flex items-center gap-2 rounded-xl px-4 py-2 bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-[0.98]"
+                      >
+                        <span>Read More</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </EchoStagger>
+                )}
+              </div>
+            )}
+          </>
+        )}
       </section>
 
       <EchoRule label="Six Permanent Desks" />
 
-      {/* 4. SIX DEPARTMENT SHOWCASES (Collapsed Trigger on Mobile, 3-Column Grid on Desktop) */}
-      <section aria-labelledby="departments-heading" className="py-5 sm:py-10">
-        <div className="hidden md:flex flex-row items-end justify-between gap-4 mb-8">
-          <div>
+      {/* 4. SIX DEPARTMENT SHOWCASES (Collapsed Trigger on Mobile, Compact 3x2 Tiles on Tablet & Desktop) */}
+      <section aria-labelledby="departments-heading" className="py-4 sm:py-6">
+        <div className="hidden md:flex flex-row items-baseline justify-between gap-4 mb-4">
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 min-w-0">
             <h2
               id="departments-heading"
-              className="font-display font-extrabold text-3xl tracking-tight text-[#0C1F1E] dark:text-[#E6EFEC]"
+              className="font-display font-extrabold text-2xl tracking-tight text-[#0C1F1E] dark:text-[#E6EFEC]"
             >
               The Editorial Desks
             </h2>
-            <p className="mt-1.5 font-serif-body text-base text-[#465653] dark:text-[#9CB2AC] max-w-2xl">
-              Six permanent rooms covering public argument, sound and style, infrastructure, sport,
-              interior life, and unsentimental criticism.
+            <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2]">
+              Six permanent rooms covering culture, infrastructure, sport, criticism, and interior life.
             </p>
           </div>
           <Link
             to="/departments"
-            className="font-display text-xs font-bold uppercase tracking-[0.14em] editorial-link whitespace-nowrap"
+            className="font-display text-xs font-bold uppercase tracking-[0.14em] editorial-link whitespace-nowrap shrink-0"
           >
             Explore All Desks →
           </Link>
@@ -653,25 +817,25 @@ export function HomePage() {
             onClick={() => setMobileDesksOpen((prev) => !prev)}
             aria-expanded={mobileDesksOpen}
             aria-controls="mobile-desks-panel"
-            className="w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left min-h-[48px] transition-colors hover:bg-[#07524C]/8 dark:hover:bg-[#FFC45B]/10 min-w-0"
+            className="w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left min-h-[48px] transition-colors hover:bg-[#07524C]/8 dark:hover:bg-[#C9A24B]/10 min-w-0"
           >
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="font-display font-extrabold text-xl tracking-tight text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                   The Editorial Desks
                 </h2>
-                <span className="rounded-md px-1.5 py-0.5 bg-[#FFC45B] font-mono-tabular text-[11px] font-bold text-[#0C1F1E] shrink-0">
+                <span className="rounded-md px-1.5 py-0.5 bg-[#C9A24B] font-mono-tabular text-[11px] font-bold text-[#0C1F1E] shrink-0">
                   0{departments.length}
                 </span>
               </div>
-              <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] mt-0.5 break-words">
+              <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] mt-0.5 break-words">
                 {mobileDesksOpen
                   ? 'Tap any desk to open its room'
                   : 'Tap to browse all six editorial rooms'}
               </p>
             </div>
             <ChevronDown
-              className={`w-5 h-5 text-[#07524C] dark:text-[#FFC45B] shrink-0 transition-transform duration-200 ${
+              className={`w-5 h-5 text-[#07524C] dark:text-[#C9A24B] shrink-0 transition-transform duration-200 ${
                 mobileDesksOpen ? 'rotate-180' : ''
               }`}
               aria-hidden="true"
@@ -693,28 +857,28 @@ export function HomePage() {
                     <Link
                       key={dept.slug}
                       to={`/${dept.slug}`}
-                      className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 min-h-[48px] hover:bg-[#07524C]/8 dark:hover:bg-[#FFC45B]/10 transition-colors group min-w-0"
+                      className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 min-h-[48px] hover:bg-[#07524C]/8 dark:hover:bg-[#C9A24B]/10 transition-colors group min-w-0"
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
-                          <span className="font-mono-tabular text-[11px] font-semibold text-[#465653] dark:text-[#9CB2AC] shrink-0">
+                          <span className="font-mono-tabular text-[11px] font-semibold text-[#4E605D] dark:text-[#8FA6A2] shrink-0">
                             0{index + 1}
                           </span>
-                          <span className="font-display text-sm font-bold text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#FFC45B] break-words">
+                          <span className="font-display text-sm font-bold text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#C9A24B] break-words">
                             {dept.name}
                           </span>
                           {dept.franchise && (
-                            <span className="font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#FFC45B] break-words">
+                            <span className="font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#C9A24B] break-words">
                               · {dept.franchise}
                             </span>
                           )}
                         </div>
-                        <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] line-clamp-2 break-words mt-0.5">
+                        <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] line-clamp-2 break-words mt-0.5">
                           {dept.tagline}
                         </p>
                       </div>
                       <ArrowRight
-                        className="w-4 h-4 text-[#465653] dark:text-[#9CB2AC] group-hover:text-[#07524C] dark:group-hover:text-[#FFC45B] shrink-0"
+                        className="w-4 h-4 text-[#4E605D] dark:text-[#8FA6A2] group-hover:text-[#07524C] dark:group-hover:text-[#C9A24B] shrink-0"
                         aria-hidden="true"
                       />
                     </Link>
@@ -734,443 +898,446 @@ export function HomePage() {
         </div>
         </ScrollCard>
 
-        {/* Desktop 3-Column Desk Cards */}
-        <EchoStagger className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6">
-          {departments.map((dept, index) => {
-            const latestInDept = articles.find((a) => a.departmentSlug === dept.slug);
-            return (
-              <EchoItem
-                key={dept.slug}
-                className="nn-glass nn-card-interactive rounded-xl p-6 flex flex-col justify-between hover:border-[#07524C]/60 dark:hover:border-[#FFC45B]/60 overflow-hidden min-w-0"
+        {/* Tablet & Desktop 3x2 Mini Desk Tiles */}
+        <EchoStagger className="hidden md:grid md:grid-cols-3 md:gap-3 lg:gap-3.5">
+          {departments.map((dept, index) => (
+            <EchoItem key={dept.slug} className="min-w-0">
+              <Link
+                to={`/${dept.slug}`}
+                className="group nn-glass nn-card-interactive rounded-xl p-3 lg:p-3.5 flex items-center justify-between gap-3 hover:border-[#07524C]/60 dark:hover:border-[#C9A24B]/60 overflow-hidden min-w-0 h-full"
               >
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#0C1F1E]/14 dark:border-[#E6EFEC]/14">
-                    <span className="font-mono-tabular text-xs font-semibold text-[#465653] dark:text-[#9CB2AC]">
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="font-mono-tabular text-[11px] font-semibold text-[#4E605D] dark:text-[#8FA6A2] shrink-0">
                       0{index + 1}
                     </span>
                     {dept.franchise && (
-                      <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B] break-words">
-                        {dept.franchise}
+                      <span className="font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#C9A24B] truncate">
+                        · {dept.franchise}
                       </span>
                     )}
                   </div>
-                  <h3 className="mt-4 font-display text-xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
-                    <Link
-                      to={`/${dept.slug}`}
-                      className="hover:text-[#07524C] dark:hover:text-[#FFC45B] transition-colors"
-                    >
-                      {dept.name}
-                    </Link>
+                  <h3 className="mt-1 font-display text-[15px] lg:text-base font-bold text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#C9A24B] transition-colors truncate">
+                    {dept.name}
                   </h3>
-                  <p className="mt-2 font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] leading-relaxed break-words">
+                  <p className="mt-0.5 font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] line-clamp-1">
                     {dept.tagline}
                   </p>
                 </div>
-
-                {latestInDept && (
-                  <div className="mt-5 pt-4 border-t border-[#0C1F1E]/12 dark:border-[#E6EFEC]/12 min-w-0">
-                    <span className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
-                      Latest Entry
-                    </span>
-                    <Link
-                      to={`/stories/${latestInDept.slug}`}
-                      className="mt-1 block font-display text-sm font-semibold text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#FFC45B] line-clamp-2 break-words"
-                    >
-                      {latestInDept.title}
-                    </Link>
-                  </div>
-                )}
-              </EchoItem>
-            );
-          })}
+                <ArrowRight
+                  className="w-4 h-4 text-[#4E605D] dark:text-[#8FA6A2] group-hover:text-[#07524C] dark:group-hover:text-[#C9A24B] shrink-0 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </EchoItem>
+          ))}
         </EchoStagger>
       </section>
 
-      {/* 5. THE VERDICT + THE RANKINGS + READER PULSE (Mobile Tabbed, Desktop 2-Column) */}
-      <section aria-labelledby="verdict-rankings-heading" className="py-8 sm:py-10">
-        <div className="flex items-baseline justify-between gap-4 pb-4 border-b border-[#0C1F1E] dark:border-[#E6EFEC]/35">
-          <h2
-            id="verdict-rankings-heading"
-            className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-[#0C1F1E] dark:text-[#E6EFEC]"
-          >
-            The Verdict &amp; The Rankings
-          </h2>
-          <Link
-            to="/the-verdict"
-            className="font-display text-xs font-bold uppercase tracking-[0.14em] editorial-link whitespace-nowrap"
-          >
-            All Reviews →
-          </Link>
-        </div>
-
-        {/* Mobile segmented tabs (< md) for Verdict / Rankings / Poll */}
-        <div className="mt-5 md:hidden space-y-5">
-          <div
-            role="tablist"
-            aria-label="Verdict, Rankings, and Reader Poll"
-            className="grid grid-cols-3 gap-1 p-1 nn-glass rounded-xl"
-          >
-            {(
-              [
-                { id: 'verdict', label: 'Verdict' },
-                { id: 'rankings', label: 'Rankings' },
-                { id: 'poll', label: 'Poll' },
-              ] as const
-            ).map((tab) => {
-              const active = mobilePulseTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setMobilePulseTab(tab.id)}
-                  className={`relative rounded-lg py-2.5 px-1.5 sm:px-3 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider min-h-[42px] leading-tight transition-colors ${
-                    active
-                      ? 'text-[#F6F2EA] dark:text-[#0C1F1E]'
-                      : 'text-[#465653] dark:text-[#9CB2AC]'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="home-pulse-tab"
-                      transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
-                      aria-hidden="true"
-                      className="absolute inset-0 rounded-lg bg-[#07524C] dark:bg-[#FFC45B] shadow-sm z-0"
-                    />
-                  )}
-                  <span className="relative z-10">{tab.label}</span>
-                </button>
-              );
-            })}
+      {/* 5. THE VERDICT + THE RANKINGS + READER PULSE (Only shown when reviews, rankings, or polls exist) */}
+      {hasVerdictOrPulse && (
+        <section aria-labelledby="verdict-rankings-heading" className="py-6 sm:py-8">
+          <div className="flex items-baseline justify-between gap-4 pb-4 border-b border-[#0C1F1E] dark:border-[#E6EFEC]/35">
+            <h2
+              id="verdict-rankings-heading"
+              className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-[#0C1F1E] dark:text-[#E6EFEC]"
+            >
+              The Verdict &amp; The Rankings
+            </h2>
+            <Link
+              to="/the-verdict"
+              className="font-display text-xs font-bold uppercase tracking-[0.14em] editorial-link whitespace-nowrap"
+            >
+              All Reviews →
+            </Link>
           </div>
 
-          <AnimatePresence mode="wait">
-            <TabPanelTransition tabKey={mobilePulseTab}>
-              {mobilePulseTab === 'verdict' && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {reviews.slice(0, 2).map((review) => (
-                    <VerdictScoreCard key={review.id} review={review} scrollReveal />
-                  ))}
-                </div>
-              )}
-              {mobilePulseTab === 'rankings' && primaryRanking && (
-                <RankingListCard
-                  ranking={{ ...primaryRanking, isDemo: false }}
-                  previousRankings={previousRankings}
-                  archiveLinkTo="/series/the-rankings"
-                />
-              )}
-              {mobilePulseTab === 'poll' && activePoll && (
-                <PollWidget
-                  poll={{ ...activePoll, isDemo: false }}
-                  previousPolls={previousPolls}
-                  archiveLinkTo="/mailroom#poll"
-                  onVoted={updateLocalPoll}
-                />
-              )}
-            </TabPanelTransition>
-          </AnimatePresence>
-        </div>
-
-        {/* Tablet & Desktop 2-column grid */}
-        <div className="hidden md:grid mt-8 grid-cols-12 gap-6 lg:gap-8">
-          <div className="col-span-7 space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6">
-              {reviews.slice(0, 2).map((review) => (
-                <VerdictScoreCard key={review.id} review={review} scrollReveal />
-              ))}
-            </div>
-            {activePoll && (
-              <PollWidget
-                poll={{ ...activePoll, isDemo: false }}
-                previousPolls={previousPolls}
-                archiveLinkTo="/mailroom#poll"
-                onVoted={updateLocalPoll}
-              />
-            )}
-          </div>
-
-          <div className="col-span-5">
-            {primaryRanking && (
-              <RankingListCard
-                ranking={{ ...primaryRanking, isDemo: false }}
-                previousRankings={previousRankings}
-                archiveLinkTo="/series/the-rankings"
-                compactTablet
-              />
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. THE REFLECTION & READER DILEMMA SPOTLIGHT (Mobile Tabbed, Tablet/Desktop Split) */}
-      <section
-        aria-labelledby="reflection-heading"
-        className="my-8 sm:my-10 border-y border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20 py-8 sm:py-12"
-      >
-        {/* Mobile switcher (< md) */}
-        <EchoReveal className="md:hidden">
-        <div className="space-y-5 min-w-0">
-          <div
-            role="tablist"
-            aria-label="Reflection Essay or Reader Dilemma"
-            className="grid grid-cols-2 gap-1 p-1 nn-glass rounded-xl"
-          >
-            {(
-              [
-                { id: 'essay', label: 'The Reflection' },
-                { id: 'dilemma', label: 'Reader Dilemma' },
-              ] as const
-            ).map((tab) => {
-              const active = mobileReflectionTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setMobileReflectionTab(tab.id)}
-                  className={`relative rounded-lg py-2.5 px-2 sm:px-3 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider min-h-[42px] leading-tight transition-colors ${
-                    active
-                      ? 'text-[#F6F2EA] dark:text-[#0C1F1E]'
-                      : 'text-[#465653] dark:text-[#9CB2AC]'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="home-reflection-tab"
-                      transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
-                      aria-hidden="true"
-                      className="absolute inset-0 rounded-lg bg-[#07524C] dark:bg-[#FFC45B] shadow-sm z-0"
-                    />
-                  )}
-                  <span className="relative z-10">{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <AnimatePresence mode="wait">
-            <TabPanelTransition tabKey={mobileReflectionTab}>
-              {mobileReflectionTab === 'essay' && reflectionArticle && (
-                <div className="space-y-3.5 min-w-0">
-                  <div className="text-[11px] font-display font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
-                    The Reflection · Personal Essay
-                  </div>
-                  <h2
-                    id="reflection-heading-mobile"
-                    className="font-display font-extrabold text-2xl text-[#0C1F1E] dark:text-[#E6EFEC] text-balance break-words"
-                  >
-                    <Link
-                      to={`/stories/${reflectionArticle.slug}`}
-                      className="hover:text-[#07524C] dark:hover:text-[#FFC45B] transition-colors"
+          {/* Mobile segmented tabs (< md) for Verdict / Rankings / Poll */}
+          <div className="mt-5 md:hidden space-y-5">
+            {availablePulseTabs.length > 1 && (
+              <div
+                role="tablist"
+                aria-label="Verdict, Rankings, and Reader Poll"
+                className="grid gap-1 p-1 nn-glass rounded-xl"
+                style={{ gridTemplateColumns: `repeat(${availablePulseTabs.length}, minmax(0, 1fr))` }}
+              >
+                {availablePulseTabs.map((tab) => {
+                  const active = activePulseTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setMobilePulseTab(tab.id)}
+                      className={`relative rounded-lg py-2.5 px-1.5 sm:px-3 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider min-h-[42px] leading-tight transition-colors ${
+                        active
+                          ? 'text-[#F6F2EA] dark:text-[#0C1F1E]'
+                          : 'text-[#4E605D] dark:text-[#8FA6A2]'
+                      }`}
                     >
-                      {reflectionArticle.title}
-                    </Link>
-                  </h2>
-                  <p className="font-serif-body text-sm sm:text-base text-[#465653] dark:text-[#9CB2AC] leading-relaxed break-words">
-                    {reflectionArticle.deck}
-                  </p>
-                  <MetaLine
-                    authorName={reflectionArticle.authorName}
-                    authorSlug={reflectionArticle.authorSlug}
-                    readingTime={reflectionArticle.readingTimeMinutes}
+                      {active && (
+                        <motion.span
+                          layoutId="home-pulse-tab"
+                          transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-lg bg-[#07524C] dark:bg-[#C9A24B] shadow-sm z-0"
+                        />
+                      )}
+                      <span className="relative z-10">{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <AnimatePresence mode="wait">
+              <TabPanelTransition tabKey={activePulseTab}>
+                {activePulseTab === 'verdict' && reviews.length > 0 && (
+                  <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-4 px-4 pb-1">
+                    {reviews.slice(0, 2).map((review) => (
+                      <div key={review.id} className="w-[84vw] max-w-[330px] shrink-0 snap-start">
+                        <VerdictScoreCard review={review} scrollReveal />
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {activePulseTab === 'rankings' && primaryRanking && (
+                  <RankingListCard
+                    ranking={{ ...primaryRanking, isDemo: false }}
+                    previousRankings={previousRankings}
+                    archiveLinkTo="/series/the-rankings"
                   />
-                </div>
-              )}
-              {mobileReflectionTab === 'dilemma' && leadDilemma && (
-                <div className="space-y-3.5 min-w-0">
-                  <div className="text-[11px] font-display font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B] break-words">
-                    Reader Dilemma · {leadDilemma.submittedByLabel}
+                )}
+                {activePulseTab === 'poll' && activePoll && (
+                  <PollWidget
+                    poll={{ ...activePoll, isDemo: false }}
+                    previousPolls={previousPolls}
+                    archiveLinkTo="/mailroom#poll"
+                    onVoted={updateLocalPoll}
+                  />
+                )}
+              </TabPanelTransition>
+            </AnimatePresence>
+          </div>
+
+          {/* Tablet & Desktop: Verdict Reviews row + Aligned Reader Pulse & Ranking row */}
+          <div className="hidden md:block mt-6 space-y-6">
+            {reviews.length > 0 && (
+              <div className="grid grid-cols-2 gap-5 lg:gap-6 items-stretch">
+                {reviews.slice(0, 2).map((review) => (
+                  <VerdictScoreCard key={review.id} review={review} scrollReveal />
+                ))}
+              </div>
+            )}
+
+            {(activePoll || primaryRanking) && (
+              <div className="grid grid-cols-12 gap-6 lg:gap-8 items-stretch">
+                {activePoll && (
+                  <div className={primaryRanking ? 'col-span-6 lg:col-span-7 flex' : 'col-span-12 flex'}>
+                    <PollWidget
+                      poll={{ ...activePoll, isDemo: false }}
+                      previousPolls={previousPolls}
+                      archiveLinkTo="/mailroom#poll"
+                      onVoted={updateLocalPoll}
+                      fullHeight
+                    />
                   </div>
-                  <h3 className="font-display text-xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
-                    {leadDilemma.title}
-                  </h3>
-                  <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] leading-relaxed line-clamp-3 break-words">
-                    {leadDilemma.question}
-                  </p>
-                  <div className="pt-1 flex flex-wrap items-center gap-4">
-                    <Link
-                      to="/the-reflection"
-                      className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#FFC45B]"
-                    >
-                      <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
-                      Read Advice &amp; Replies
-                    </Link>
-                    <Link
-                      to="/submit?tab=dilemma"
-                      className="font-display text-xs font-bold uppercase tracking-[0.12em] editorial-link"
-                    >
-                      Submit Your Dilemma →
-                    </Link>
+                )}
+
+                {primaryRanking && (
+                  <div className={activePoll ? 'col-span-6 lg:col-span-5 flex' : 'col-span-12 flex'}>
+                    <RankingListCard
+                      ranking={{ ...primaryRanking, isDemo: false }}
+                      previousRankings={previousRankings}
+                      archiveLinkTo="/series/the-rankings"
+                      compactTablet
+                      fullHeight
+                    />
                   </div>
-                </div>
-              )}
-            </TabPanelTransition>
-          </AnimatePresence>
-        </div>
-        </EchoReveal>
-
-        {/* Tablet & Desktop side-by-side layout */}
-        <EchoReveal className="hidden md:block">
-        <div className="grid grid-cols-12 gap-6 lg:gap-10 items-start">
-          {reflectionArticle && (
-            <div className="col-span-6 space-y-4 min-w-0">
-              <div className="text-[11px] font-display font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
-                The Reflection · Personal Essay
+                )}
               </div>
-              <h2
-                id="reflection-heading"
-                className="font-display font-extrabold text-2xl lg:text-3xl text-[#0C1F1E] dark:text-[#E6EFEC] text-balance break-words"
-              >
-                <Link
-                  to={`/stories/${reflectionArticle.slug}`}
-                  className="hover:text-[#07524C] dark:hover:text-[#FFC45B] transition-colors"
-                >
-                  {reflectionArticle.title}
-                </Link>
-              </h2>
-              <p className="font-serif-body text-base text-[#465653] dark:text-[#9CB2AC] leading-relaxed break-words">
-                {reflectionArticle.deck}
-              </p>
-              <MetaLine
-                authorName={reflectionArticle.authorName}
-                authorSlug={reflectionArticle.authorSlug}
-                readingTime={reflectionArticle.readingTimeMinutes}
-              />
-            </div>
-          )}
-
-          {leadDilemma && (
-            <div className="col-span-6 border-l border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 pl-6 lg:pl-10 min-w-0">
-              <div className="text-[11px] font-display font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B] break-words">
-                Reader Dilemma · {leadDilemma.submittedByLabel}
-              </div>
-              <h3 className="mt-3 font-display text-2xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
-                {leadDilemma.title}
-              </h3>
-              <p className="mt-3 font-serif-body text-base text-[#465653] dark:text-[#9CB2AC] leading-relaxed line-clamp-3 break-words">
-                {leadDilemma.question}
-              </p>
-              <div className="mt-5 flex flex-wrap items-center gap-4">
-                <Link
-                  to="/the-reflection"
-                  className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#FFC45B]"
-                >
-                  <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
-                  Read Advice &amp; Replies
-                </Link>
-                <Link
-                  to="/submit?tab=dilemma"
-                  className="font-display text-xs font-bold uppercase tracking-[0.12em] editorial-link"
-                >
-                  Submit Your Dilemma →
-                </Link>
-              </div>
-            </div>
-          )}
-        </div>
-        </EchoReveal>
-      </section>
-
-      {/* 7. CONTRIBUTOR SPOTLIGHT */}
-      {spotlightContributor && (
-        <EchoReveal>
-        <section aria-labelledby="spotlight-heading" className="py-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20 pb-10 min-w-0">
-            <div className="max-w-2xl min-w-0">
-              <span className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
-                Contributor Spotlight
-              </span>
-              <h2
-                id="spotlight-heading"
-                className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-[#0C1F1E] dark:text-[#E6EFEC] break-words"
-              >
-                <Link
-                  to={`/contributors/${spotlightContributor.slug}`}
-                  className="hover:text-[#07524C] dark:hover:text-[#FFC45B] transition-colors"
-                >
-                  {spotlightContributor.name}
-                </Link>
-              </h2>
-              <p className="font-display text-xs font-semibold uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC] mt-0.5 break-words">
-                {spotlightContributor.roleTitle}
-              </p>
-              <p className="mt-3 font-serif-body text-sm sm:text-base text-[#0C1F1E]/85 dark:text-[#E6EFEC]/85 leading-relaxed break-words">
-                {spotlightContributor.bio}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <Link
-                to={`/contributors/${spotlightContributor.slug}`}
-                className="rounded-xl px-5 py-3 bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-[0.98]"
-              >
-                View Profile
-              </Link>
-              <Link
-                to="/submit?tab=contributor"
-                className="nn-glass nn-card-interactive rounded-xl px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B]"
-              >
-                Pitch Us
-              </Link>
-            </div>
+            )}
           </div>
         </section>
-        </EchoReveal>
       )}
 
-      {/* 8. NEWSLETTER & WHATSAPP CHANNEL INVITATION */}
-      <ScrollCard>
-      <section aria-labelledby="newsletter-heading" className="py-5 sm:py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 nn-glass rounded-xl p-4 sm:p-8 lg:p-10 overflow-hidden min-w-0">
-          <div className="lg:col-span-6 space-y-2.5 sm:space-y-4 min-w-0">
-            <div className="hidden sm:block">
-              <StackedWordmark size="md" withEcho />
-            </div>
-            <div className="sm:hidden font-display text-[11px] font-bold uppercase tracking-[0.16em] text-[#07524C] dark:text-[#FFC45B]">
-              The Sunday Dispatch
-            </div>
-            <h2
-              id="newsletter-heading"
-              className="font-display font-extrabold text-xl sm:text-3xl text-[#0C1F1E] dark:text-[#E6EFEC] text-balance break-words"
-            >
-              Read the Sunday dispatch before the week gets noisy.
-            </h2>
-            <p className="font-serif-body text-sm sm:text-base text-[#465653] dark:text-[#9CB2AC] leading-relaxed break-words">
-              New issues, sharp essays, Verdict scores, and reader dilemmas—delivered cleanly
-              without clutter.
-            </p>
-            <div className="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2">
-              <Link
-                to="/dispatch"
-                className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] editorial-link"
+      {/* 6. THE REFLECTION & READER DILEMMA SPOTLIGHT (Only shown when reflection essay or dilemma exists) */}
+      {(reflectionArticle || leadDilemma) && (
+        <section
+          aria-labelledby="reflection-heading"
+          className="my-6 sm:my-8 border-y border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20 py-6 sm:py-9"
+        >
+          {/* Mobile switcher (< md) */}
+          <EchoReveal className="md:hidden">
+          <div className="space-y-5 min-w-0">
+            {reflectionArticle && leadDilemma && (
+              <div
+                role="tablist"
+                aria-label="Reflection Essay or Reader Dilemma"
+                className="grid grid-cols-2 gap-1 p-1 nn-glass rounded-xl"
               >
-                <span className="sm:hidden">Dispatch Options →</span>
-                <span className="hidden sm:inline">
-                  Explore Sunday Dispatch &amp; Frequency Options →
-                </span>
-              </Link>
-              {settings.whatsappChannelUrl && (
-                <a
-                  href={settings.whatsappChannelUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] editorial-link"
-                >
-                  <span className="sm:hidden">WhatsApp Channel →</span>
-                  <span className="hidden sm:inline">Join the Nervy Noise WhatsApp Channel →</span>
-                </a>
-              )}
-            </div>
-          </div>
+                {(
+                  [
+                    { id: 'essay', label: 'The Reflection' },
+                    { id: 'dilemma', label: 'Reader Dilemma' },
+                  ] as const
+                ).map((tab) => {
+                  const active = mobileReflectionTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setMobileReflectionTab(tab.id)}
+                      className={`relative rounded-lg py-2.5 px-2 sm:px-3 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider min-h-[42px] leading-tight transition-colors ${
+                        active
+                          ? 'text-[#F6F2EA] dark:text-[#0C1F1E]'
+                          : 'text-[#4E605D] dark:text-[#8FA6A2]'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="home-reflection-tab"
+                          transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-lg bg-[#07524C] dark:bg-[#C9A24B] shadow-sm z-0"
+                        />
+                      )}
+                      <span className="relative z-10">{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
-          <div className="lg:col-span-6 flex flex-col justify-center min-w-0">
-            <NewsletterForm compactOnMobile showCadenceSelector />
+            <AnimatePresence mode="wait">
+              <TabPanelTransition tabKey={reflectionArticle && leadDilemma ? mobileReflectionTab : reflectionArticle ? 'essay' : 'dilemma'}>
+                {(mobileReflectionTab === 'essay' || !leadDilemma) && reflectionArticle && (
+                  <div className="space-y-3.5 min-w-0">
+                    <div className="inline-flex items-center gap-2 text-[11px] font-display font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
+                      <span aria-hidden="true" className="inline-block w-4 h-[2px] rounded-full bg-[#C9A24B]" />
+                      <span>The Reflection · Personal Essay</span>
+                    </div>
+                    <h2
+                      id="reflection-heading-mobile"
+                      className="font-display font-extrabold text-2xl text-[#0C1F1E] dark:text-[#E6EFEC] text-balance break-words"
+                    >
+                      <Link
+                        to={`/stories/${reflectionArticle.slug}`}
+                        className="hover:text-[#07524C] dark:hover:text-[#C9A24B] transition-colors"
+                      >
+                        {reflectionArticle.title}
+                      </Link>
+                    </h2>
+                    <p className="font-serif-body text-sm sm:text-base text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed break-words">
+                      {reflectionArticle.deck}
+                    </p>
+                    <MetaLine
+                      authorName={reflectionArticle.authorName}
+                      authorSlug={reflectionArticle.authorSlug}
+                      readingTime={reflectionArticle.readingTimeMinutes}
+                    />
+                  </div>
+                )}
+                {(mobileReflectionTab === 'dilemma' || !reflectionArticle) && leadDilemma && (
+                  <div className="space-y-3.5 min-w-0">
+                    <div className="inline-flex items-center gap-2 text-[11px] font-display font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B] break-words">
+                      <span aria-hidden="true" className="inline-block w-4 h-[2px] rounded-full bg-[#C9A24B] shrink-0" />
+                      <span>Reader Dilemma · {leadDilemma.submittedByLabel}</span>
+                    </div>
+                    <h3 className="font-display text-xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
+                      {leadDilemma.title}
+                    </h3>
+                    <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed line-clamp-3 break-words">
+                      {leadDilemma.question}
+                    </p>
+                    <div className="pt-1 flex flex-wrap items-center gap-4">
+                      <Link
+                        to="/the-reflection"
+                        className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#C9A24B]"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
+                        Read Advice &amp; Replies
+                      </Link>
+                      <Link
+                        to="/submit?tab=dilemma"
+                        className="font-display text-xs font-bold uppercase tracking-[0.12em] editorial-link"
+                      >
+                        Submit Your Dilemma →
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </TabPanelTransition>
+            </AnimatePresence>
           </div>
-        </div>
-      </section>
-      </ScrollCard>
+          </EchoReveal>
+
+          {/* Tablet & Desktop side-by-side layout */}
+          <EchoReveal className="hidden md:block">
+          <div className="grid grid-cols-12 gap-6 lg:gap-10 items-start">
+            {reflectionArticle && (
+              <div className={`${leadDilemma ? 'col-span-6' : 'col-span-12'} space-y-4 min-w-0`}>
+                <div className="inline-flex items-center gap-2 text-[11px] font-display font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
+                  <span aria-hidden="true" className="inline-block w-4 h-[2px] rounded-full bg-[#C9A24B] shrink-0" />
+                  <span>The Reflection · Personal Essay</span>
+                </div>
+                <h2
+                  id="reflection-heading"
+                  className="font-display font-extrabold text-2xl lg:text-3xl text-[#0C1F1E] dark:text-[#E6EFEC] text-balance break-words"
+                >
+                  <Link
+                    to={`/stories/${reflectionArticle.slug}`}
+                    className="hover:text-[#07524C] dark:hover:text-[#C9A24B] transition-colors"
+                  >
+                    {reflectionArticle.title}
+                  </Link>
+                </h2>
+                <p className="font-serif-body text-base text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed break-words">
+                  {reflectionArticle.deck}
+                </p>
+                <MetaLine
+                  authorName={reflectionArticle.authorName}
+                  authorSlug={reflectionArticle.authorSlug}
+                  readingTime={reflectionArticle.readingTimeMinutes}
+                />
+              </div>
+            )}
+
+            {leadDilemma && (
+              <div
+                className={`${
+                  reflectionArticle
+                    ? 'col-span-6 border-l border-[#C9D5D1] dark:border-[#1F3B38] pl-6 lg:pl-10'
+                    : 'col-span-12'
+                } min-w-0`}
+              >
+                <div className="inline-flex items-center gap-2 text-[11px] font-display font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B] break-words">
+                  <span aria-hidden="true" className="inline-block w-4 h-[2px] rounded-full bg-[#C9A24B] shrink-0" />
+                  <span>Reader Dilemma · {leadDilemma.submittedByLabel}</span>
+                </div>
+                <h3 className="mt-3 font-display text-2xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
+                  {leadDilemma.title}
+                </h3>
+                <p className="mt-3 font-serif-body text-base text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed line-clamp-3 break-words">
+                  {leadDilemma.question}
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-4">
+                  <Link
+                    to="/the-reflection"
+                    className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#C9A24B]"
+                  >
+                    <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
+                    Read Advice &amp; Replies
+                  </Link>
+                  <Link
+                    to="/submit?tab=dilemma"
+                    className="font-display text-xs font-bold uppercase tracking-[0.12em] editorial-link"
+                  >
+                    Submit Your Dilemma →
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+          </EchoReveal>
+        </section>
+      )}
+
+      {/* 7. PROMINENT SUNDAY DISPATCH & CHANNELS + CONTRIBUTOR SPOTLIGHT */}
+      <EchoReveal>
+        <section
+          aria-labelledby="newsletter-heading"
+          className="py-5 sm:py-7"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+            <div
+              className={`${
+                spotlightContributor ? 'md:col-span-7' : 'md:col-span-12'
+              } nn-glass rounded-xl border-t-4 border-t-[#C9A24B] p-5 sm:p-6 shadow-md flex flex-col justify-between gap-4 overflow-hidden min-w-0`}
+            >
+              <div className="space-y-2 min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.16em] text-[#07524C] dark:text-[#C9A24B]">
+                    <span aria-hidden="true" className="inline-block w-4 h-[2px] rounded-full bg-[#C9A24B] shrink-0" />
+                    <span>The Sunday Dispatch</span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3 text-[11px] font-display font-bold uppercase tracking-[0.12em]">
+                    <Link to="/dispatch" className="editorial-link whitespace-nowrap">
+                      Dispatch Options →
+                    </Link>
+                    {settings.whatsappChannelUrl && (
+                      <a
+                        href={settings.whatsappChannelUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#07524C] dark:hover:text-[#C9A24B] transition-colors whitespace-nowrap"
+                      >
+                        WhatsApp Channel →
+                      </a>
+                    )}
+                  </div>
+                </div>
+                <h2
+                  id="newsletter-heading"
+                  className="font-display font-extrabold text-xl sm:text-2xl lg:text-3xl text-[#0C1F1E] dark:text-[#E6EFEC] text-balance break-words leading-tight"
+                >
+                  Read the Sunday dispatch before the week gets noisy.
+                </h2>
+                <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed max-w-xl break-words">
+                  Weekly essays, Verdict scores, and new digital issues delivered straight to your
+                  inbox—never algorithmic clutter.
+                </p>
+              </div>
+              <NewsletterForm compact showCadenceSelector />
+            </div>
+
+            {spotlightContributor && (
+              <div className="md:col-span-5 nn-glass rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+                <div className="min-w-0">
+                  <span className="inline-flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
+                    <span aria-hidden="true" className="inline-block w-4 h-[2px] rounded-full bg-[#C9A24B] shrink-0" />
+                    <span>Contributor Spotlight</span>
+                  </span>
+                  <h2
+                    id="spotlight-heading"
+                    className="mt-2 font-display text-xl sm:text-2xl font-extrabold text-[#0C1F1E] dark:text-[#E6EFEC] break-words"
+                  >
+                    <Link
+                      to={`/contributors/${spotlightContributor.slug}`}
+                      className="hover:text-[#07524C] dark:hover:text-[#C9A24B] transition-colors"
+                    >
+                      {spotlightContributor.name}
+                    </Link>
+                  </h2>
+                  <p className="font-display text-[11px] font-semibold uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2] mt-0.5 break-words">
+                    {spotlightContributor.roleTitle}
+                  </p>
+                  <p className="mt-2.5 font-serif-body text-sm text-[#0C1F1E]/85 dark:text-[#E6EFEC]/85 leading-relaxed line-clamp-3 break-words">
+                    {spotlightContributor.bio}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2.5 shrink-0">
+                  <Link
+                    to={`/contributors/${spotlightContributor.slug}`}
+                    className="rounded-xl px-4 py-2 bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-[0.98]"
+                  >
+                    View Profile
+                  </Link>
+                  <Link
+                    to="/submit?tab=contributor"
+                    className="nn-glass nn-card-interactive rounded-xl px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B]"
+                  >
+                    Pitch Us
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      </EchoReveal>
     </div>
   );
 }

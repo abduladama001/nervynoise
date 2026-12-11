@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronDown } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
 import { usePublicationData } from '../context/PublicationDataContext';
 import {
   type ArticleSortOption,
@@ -95,13 +95,13 @@ export function DepartmentsIndexPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
       <EchoReveal immediate>
         <header className="pb-6 sm:pb-8 border-b border-[#0C1F1E]/25 dark:border-[#E6EFEC]/25">
-          <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
             Editorial Architecture
           </p>
           <h1 className="mt-1.5 sm:mt-2 font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-[#0C1F1E] dark:text-[#E6EFEC]">
             Six Permanent Departments
           </h1>
-          <p className="mt-2 sm:mt-3 font-serif-body text-base sm:text-lg text-[#465653] dark:text-[#9CB2AC] max-w-2xl">
+          <p className="mt-2 sm:mt-3 font-serif-body text-base sm:text-lg text-[#4E605D] dark:text-[#8FA6A2] max-w-2xl">
             Every piece in Nervy Noise enters through one of six editorial desks, each with its own
             voice, recurring series, and line of inquiry.
           </p>
@@ -118,7 +118,7 @@ export function DepartmentsIndexPage() {
           <div className="sm:col-span-7">
             <label
               htmlFor="departments-search"
-              className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+              className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
             >
               Search Desks
             </label>
@@ -139,7 +139,7 @@ export function DepartmentsIndexPage() {
           <div className="sm:col-span-5">
             <label
               htmlFor="departments-franchise-filter"
-              className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+              className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
             >
               Recurring Series
             </label>
@@ -161,7 +161,7 @@ export function DepartmentsIndexPage() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono-tabular text-[#465653] dark:text-[#9CB2AC]">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono-tabular text-[#4E605D] dark:text-[#8FA6A2]">
           <span>
             Showing {filteredDepartments.length} of {departments.length} departments
           </span>
@@ -231,7 +231,7 @@ export function DepartmentsIndexPage() {
                         aria-hidden="true"
                       />
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono-tabular text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC]">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono-tabular text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2]">
                           <span>DESK {deskNumber}</span>
                           {dept.franchise && <span className="break-words">· {dept.franchise}</span>}
                         </div>
@@ -241,7 +241,7 @@ export function DepartmentsIndexPage() {
                       </div>
                     </div>
                     <ChevronDown
-                      className={`w-4 h-4 shrink-0 text-[#07524C] dark:text-[#FFC45B] transition-transform duration-200 ${
+                      className={`w-4 h-4 shrink-0 text-[#07524C] dark:text-[#C9A24B] transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                       aria-hidden="true"
@@ -261,7 +261,7 @@ export function DepartmentsIndexPage() {
                           <p className="font-display font-medium text-sm text-[#0C1F1E] dark:text-[#E6EFEC]">
                             {dept.tagline}
                           </p>
-                          <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] leading-relaxed">
+                          <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed">
                             {dept.description}
                           </p>
                           {deptArticles.length > 0 && (
@@ -279,7 +279,7 @@ export function DepartmentsIndexPage() {
                           )}
                           <Link
                             to={`/${dept.slug}`}
-                            className="inline-flex items-center justify-center w-full rounded-xl px-4 py-2.5 bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.14em] min-h-[44px]"
+                            className="inline-flex items-center justify-center w-full rounded-xl px-4 py-2.5 bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.14em] min-h-[44px]"
                           >
                             Open {dept.name} →
                           </Link>
@@ -315,7 +315,7 @@ export function DepartmentsIndexPage() {
                         style={{ backgroundColor: swatchColor }}
                         aria-hidden="true"
                       />
-                      <span className="font-mono-tabular text-xs font-bold text-[#465653] dark:text-[#9CB2AC]">
+                      <span className="font-mono-tabular text-xs font-bold text-[#4E605D] dark:text-[#8FA6A2]">
                         DESK {deskNumber}
                       </span>
                       {dept.franchise && (
@@ -330,7 +330,7 @@ export function DepartmentsIndexPage() {
                     <h2 className="font-display font-extrabold text-3xl text-[#0C1F1E] dark:text-[#E6EFEC]">
                       <Link
                         to={`/${dept.slug}`}
-                        className="hover:text-[#07524C] dark:hover:text-[#FFC45B] transition-colors"
+                        className="hover:text-[#07524C] dark:hover:text-[#C9A24B] transition-colors"
                       >
                         {dept.name}
                       </Link>
@@ -338,7 +338,7 @@ export function DepartmentsIndexPage() {
                     <p className="font-display font-medium text-base text-[#0C1F1E] dark:text-[#E6EFEC]">
                       {dept.tagline}
                     </p>
-                    <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] leading-relaxed">
+                    <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed">
                       {dept.description}
                     </p>
                     <Link
@@ -426,7 +426,7 @@ function DilemmaCard({
     <ScrollCard>
       <div className="nn-glass rounded-xl p-4 sm:p-8 space-y-5 sm:space-y-6 overflow-hidden min-w-0">
         <div className="min-w-0">
-          <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B] break-words">
+          <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B] break-words">
             {dilemma.submittedByLabel}
           </span>
           <h3 className="mt-2 font-display text-xl sm:text-2xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
@@ -438,8 +438,8 @@ function DilemmaCard({
         </div>
 
         {dilemma.editorialReply && (
-          <div className="p-4 sm:p-5 nn-card-solid rounded-xl border border-[#07524C]/25 dark:border-[#FFC45B]/25 overflow-hidden min-w-0">
-            <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+          <div className="p-4 sm:p-5 nn-card-solid rounded-xl border border-[#07524C]/25 dark:border-[#C9A24B]/25 overflow-hidden min-w-0">
+            <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
               Nervy Noise Editorial Response
             </span>
             <p className="mt-2 font-serif-body text-sm sm:text-base leading-relaxed text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
@@ -450,7 +450,7 @@ function DilemmaCard({
 
         {approvedReplies.length > 0 && (
           <div className="space-y-3 min-w-0">
-            <h4 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC]">
+            <h4 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2]">
               Moderated Reader Responses ({approvedReplies.length})
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -462,7 +462,7 @@ function DilemmaCard({
                   <span className="font-display text-xs font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                     {rep.authorLabel}
                   </span>
-                  <p className="mt-1.5 font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] leading-relaxed break-words">
+                  <p className="mt-1.5 font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed break-words">
                     {rep.body}
                   </p>
                 </div>
@@ -534,7 +534,7 @@ function DilemmaCard({
           <button
             type="submit"
             disabled={replyState === 'submitting'}
-            className="px-5 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] transition-all active:scale-[0.98] min-h-[44px] shadow-sm"
+            className="px-5 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] transition-all active:scale-[0.98] min-h-[44px] shadow-sm"
           >
             {replyState === 'submitting' ? 'Sending...' : 'Submit Reply for Moderation'}
           </button>
@@ -544,7 +544,7 @@ function DilemmaCard({
               className={`text-xs font-display font-medium ${
                 replyState === 'error'
                   ? 'inline-block rounded-md px-2.5 py-1 bg-[#DC3322] text-[#FFFFFF]'
-                  : 'text-[#07524C] dark:text-[#FFC45B]'
+                  : 'text-[#07524C] dark:text-[#C9A24B]'
               }`}
             >
               {replyMsg}
@@ -595,7 +595,12 @@ export function DepartmentDetailPage({ forcedSlug }: { forcedSlug?: string }) {
 
   // Dilemma replies state (for The Reflection)
   const [repliesMap, setRepliesMap] = useState<Record<string, DilemmaReply[]>>({});
-  const [mobileVerdictTab, setMobileVerdictTab] = useState<'reviews' | 'rankings'>('reviews');
+  const [verdictTab, setVerdictTab] = useState<'reviews' | 'rankings'>(
+    searchParams.get('tab') === 'rankings' ? 'rankings' : 'reviews'
+  );
+  const [selectedRankingSlug, setSelectedRankingSlug] = useState<string | null>(
+    searchParams.get('ranking') || null
+  );
 
   const prevSlugRef = useRef(slug);
   useEffect(() => {
@@ -607,6 +612,8 @@ export function DepartmentDetailPage({ forcedSlug }: { forcedSlug?: string }) {
       setArticleQuery('');
       setReviewFilter('All');
       setReviewSort('newest');
+      setVerdictTab('reviews');
+      setSelectedRankingSlug(null);
       setSearchParams({}, { replace: true });
     }
   }, [slug, setSearchParams]);
@@ -618,6 +625,8 @@ export function DepartmentDetailPage({ forcedSlug }: { forcedSlug?: string }) {
     q?: string;
     review?: 'All' | ReviewSubjectType;
     reviewSort?: ReviewSortOption;
+    tab?: 'reviews' | 'rankings';
+    ranking?: string | null;
   }) => {
     const nextSeries = overrides.series ?? seriesFilter;
     const nextTag = overrides.tag ?? tagFilter;
@@ -625,6 +634,9 @@ export function DepartmentDetailPage({ forcedSlug }: { forcedSlug?: string }) {
     const nextQ = overrides.q ?? articleQuery;
     const nextReview = overrides.review ?? reviewFilter;
     const nextReviewSort = overrides.reviewSort ?? reviewSort;
+    const nextTab = overrides.tab ?? verdictTab;
+    const nextRanking =
+      overrides.ranking !== undefined ? overrides.ranking : selectedRankingSlug;
 
     const params: Record<string, string> = {};
     if (nextSeries !== 'all') params.series = nextSeries;
@@ -633,6 +645,8 @@ export function DepartmentDetailPage({ forcedSlug }: { forcedSlug?: string }) {
     if (nextQ.trim()) params.q = nextQ.trim();
     if (nextReview !== 'All') params.review = nextReview;
     if (nextReviewSort !== 'newest') params.reviewSort = nextReviewSort;
+    if (nextTab === 'rankings') params.tab = 'rankings';
+    if (nextTab === 'rankings' && nextRanking) params.ranking = nextRanking;
     setSearchParams(params, { replace: true });
   };
 
@@ -755,7 +769,7 @@ export function DepartmentDetailPage({ forcedSlug }: { forcedSlug?: string }) {
           <header className="nn-glass-petrol rounded-xl text-[#F6F2EA] p-4 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-end overflow-hidden min-w-0">
             <div className="lg:col-span-8 space-y-3 sm:space-y-4 min-w-0">
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                <span className="px-2.5 py-0.5 rounded-lg bg-[#FFC45B] text-[#0C1F1E] font-display text-[10px] font-bold uppercase tracking-[0.14em]">
+                <span className="px-2.5 py-0.5 rounded-lg bg-[#C9A24B] text-[#0C1F1E] font-display text-[10px] font-bold uppercase tracking-[0.14em]">
                   Permanent Department
                 </span>
                 {dept.franchise && (
@@ -765,7 +779,7 @@ export function DepartmentDetailPage({ forcedSlug }: { forcedSlug?: string }) {
                     </span>
                     <Link
                       to={`/series/${slugify(dept.franchise)}`}
-                      className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#FFC45B] hover:underline underline-offset-4 break-words"
+                      className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#C9A24B] hover:underline underline-offset-4 break-words"
                     >
                       Series: {dept.franchise}
                     </Link>
@@ -775,7 +789,7 @@ export function DepartmentDetailPage({ forcedSlug }: { forcedSlug?: string }) {
               <h1 className="font-display font-extrabold text-3xl sm:text-6xl tracking-tight text-[#F6F2EA] break-words">
                 {dept.name}
               </h1>
-              <p className="font-display text-base sm:text-xl font-medium text-[#FFC45B] break-words">
+              <p className="font-display text-base sm:text-xl font-medium text-[#C9A24B] break-words">
                 {dept.tagline}
               </p>
               <p className="font-serif-body text-sm sm:text-lg text-[#F6F2EA]/90 max-w-2xl leading-relaxed break-words">
@@ -805,7 +819,7 @@ export function DepartmentDetailPage({ forcedSlug }: { forcedSlug?: string }) {
                 </span>
                 {dept.franchise && (
                   <>
-                    <span className="text-[#465653] dark:text-[#9CB2AC]" aria-hidden="true">
+                    <span className="text-[#4E605D] dark:text-[#8FA6A2]" aria-hidden="true">
                       ·
                     </span>
                     <Link
@@ -823,7 +837,7 @@ export function DepartmentDetailPage({ forcedSlug }: { forcedSlug?: string }) {
               <p className="font-display text-base sm:text-xl font-medium text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                 {dept.tagline}
               </p>
-              <p className="font-serif-body text-sm sm:text-lg text-[#465653] dark:text-[#9CB2AC] max-w-2xl leading-relaxed break-words">
+              <p className="font-serif-body text-sm sm:text-lg text-[#4E605D] dark:text-[#8FA6A2] max-w-2xl leading-relaxed break-words">
                 {dept.description}
               </p>
             </div>
@@ -849,10 +863,10 @@ export function DepartmentDetailPage({ forcedSlug }: { forcedSlug?: string }) {
         <ScrollCard>
         <div className="p-3.5 sm:p-5 nn-glass rounded-xl space-y-3 sm:space-y-4 overflow-hidden min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC]">
+            <h2 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2]">
               Published in {dept.name}
             </h2>
-            <span className="font-mono-tabular text-xs text-[#465653] dark:text-[#9CB2AC]">
+            <span className="font-mono-tabular text-xs text-[#4E605D] dark:text-[#8FA6A2]">
               {filteredDeptArticles.length} of {deptArticles.length}{' '}
               {deptArticles.length === 1 ? 'dispatch' : 'dispatches'}
             </span>
@@ -871,7 +885,7 @@ export function DepartmentDetailPage({ forcedSlug }: { forcedSlug?: string }) {
               >
                 <label
                   htmlFor={`dept-search-${dept.slug}`}
-                  className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+                  className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
                 >
                   Search
                 </label>
@@ -897,7 +911,7 @@ export function DepartmentDetailPage({ forcedSlug }: { forcedSlug?: string }) {
                 >
                   <label
                     htmlFor={`dept-series-${dept.slug}`}
-                    className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+                    className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
                   >
                     Series
                   </label>
@@ -924,7 +938,7 @@ export function DepartmentDetailPage({ forcedSlug }: { forcedSlug?: string }) {
                 <div className="lg:col-span-2">
                   <label
                     htmlFor={`dept-tag-${dept.slug}`}
-                    className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+                    className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
                   >
                     Topic
                   </label>
@@ -959,7 +973,7 @@ export function DepartmentDetailPage({ forcedSlug }: { forcedSlug?: string }) {
               >
                 <label
                   htmlFor={`dept-sort-${dept.slug}`}
-                  className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
+                  className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
                 >
                   Sort
                 </label>
@@ -1040,43 +1054,57 @@ export function DepartmentDetailPage({ forcedSlug }: { forcedSlug?: string }) {
 
       {/* Department-Specific Interactive Modules */}
       {slug === 'the-verdict' && (
-        <section className="mt-10 sm:mt-14 pt-8 sm:pt-10 border-t border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20 space-y-6 sm:space-y-10">
+        <section className="mt-10 sm:mt-14 pt-8 sm:pt-10 border-t border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20 space-y-6 sm:space-y-8">
           {rankings.length > 0 && (
-            <div className="lg:hidden grid grid-cols-2 gap-1 p-1 nn-glass rounded-xl">
+            <div
+              role="tablist"
+              aria-label="The Verdict sections: Reviews and Rankings"
+              className="grid grid-cols-2 max-w-md gap-1 p-1 nn-glass rounded-xl"
+            >
               <button
                 type="button"
-                onClick={() => setMobileVerdictTab('reviews')}
-                className={`relative rounded-xl py-2.5 px-2 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider min-h-[42px] leading-tight ${
-                  mobileVerdictTab === 'reviews'
+                role="tab"
+                aria-selected={verdictTab === 'reviews'}
+                onClick={() => {
+                  setVerdictTab('reviews');
+                  syncDeptParams({ tab: 'reviews', ranking: null });
+                }}
+                className={`relative rounded-xl py-2.5 px-3 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider min-h-[42px] leading-tight transition-colors ${
+                  verdictTab === 'reviews'
                     ? 'text-[#F6F2EA] dark:text-[#0C1F1E]'
-                    : 'text-[#465653] dark:text-[#9CB2AC]'
+                    : 'text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC]'
                 }`}
               >
-                {mobileVerdictTab === 'reviews' && (
+                {verdictTab === 'reviews' && (
                   <motion.span
-                    layoutId="verdict-mobile-tab"
+                    layoutId="verdict-section-tab"
                     transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-xl bg-[#07524C] dark:bg-[#FFC45B] shadow-sm z-0"
+                    className="absolute inset-0 rounded-xl bg-[#07524C] dark:bg-[#C9A24B] shadow-sm z-0"
                   />
                 )}
                 <span className="relative z-10">Reviews ({filteredReviews.length})</span>
               </button>
               <button
                 type="button"
-                onClick={() => setMobileVerdictTab('rankings')}
-                className={`relative rounded-xl py-2.5 px-2 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider min-h-[42px] leading-tight ${
-                  mobileVerdictTab === 'rankings'
+                role="tab"
+                aria-selected={verdictTab === 'rankings'}
+                onClick={() => {
+                  setVerdictTab('rankings');
+                  syncDeptParams({ tab: 'rankings' });
+                }}
+                className={`relative rounded-xl py-2.5 px-3 font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider min-h-[42px] leading-tight transition-colors ${
+                  verdictTab === 'rankings'
                     ? 'text-[#F6F2EA] dark:text-[#0C1F1E]'
-                    : 'text-[#465653] dark:text-[#9CB2AC]'
+                    : 'text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC]'
                 }`}
               >
-                {mobileVerdictTab === 'rankings' && (
+                {verdictTab === 'rankings' && (
                   <motion.span
-                    layoutId="verdict-mobile-tab"
+                    layoutId="verdict-section-tab"
                     transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-xl bg-[#07524C] dark:bg-[#FFC45B] shadow-sm z-0"
+                    className="absolute inset-0 rounded-xl bg-[#07524C] dark:bg-[#C9A24B] shadow-sm z-0"
                   />
                 )}
                 <span className="relative z-10">Rankings ({rankings.length})</span>
@@ -1084,108 +1112,192 @@ export function DepartmentDetailPage({ forcedSlug }: { forcedSlug?: string }) {
             </div>
           )}
 
-          <div className={mobileVerdictTab === 'reviews' || rankings.length === 0 ? 'block' : 'hidden lg:block'}>
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5 sm:mb-6">
-              <div>
-                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0C1F1E] dark:text-[#E6EFEC]">
-                  Media Reviews &amp; Scores
-                </h2>
-                <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC]">
-                  Scored on a disciplined 0–10 critical scale.
-                </p>
-              </div>
-              <div className="grid grid-cols-2 sm:flex sm:items-end gap-2.5 sm:gap-3">
+          {verdictTab === 'reviews' || rankings.length === 0 ? (
+            <TabPanelTransition tabKey="verdict-reviews">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5 sm:mb-6">
                 <div>
-                  <label
-                    htmlFor="verdict-review-category"
-                    className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
-                  >
-                    Format
-                  </label>
-                  <select
-                    id="verdict-review-category"
-                    value={reviewFilter}
-                    onChange={(e) => {
-                      const val = e.target.value as 'All' | ReviewSubjectType;
-                      setReviewFilter(val);
-                      syncDeptParams({ review: val });
-                    }}
-                    className="nn-input w-full sm:w-auto rounded-xl px-3.5 py-2 font-display text-xs font-semibold min-h-[42px]"
-                  >
-                    {reviewCategoryOptions.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.value === 'All' ? 'All Formats' : opt.label} ({opt.count})
-                      </option>
-                    ))}
-                  </select>
+                  <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0C1F1E] dark:text-[#E6EFEC]">
+                    Media Reviews &amp; Scores
+                  </h2>
+                  <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2]">
+                    Scored on a disciplined 0–10 critical scale. Open any card for the full essay.
+                  </p>
                 </div>
-                <div>
-                  <label
-                    htmlFor="verdict-review-sort"
-                    className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-1.5 px-0.5"
-                  >
-                    Sort
-                  </label>
-                  <select
-                    id="verdict-review-sort"
-                    value={reviewSort}
-                    onChange={(e) => {
-                      const val = e.target.value as ReviewSortOption;
-                      setReviewSort(val);
-                      syncDeptParams({ reviewSort: val });
-                    }}
-                    className="nn-input w-full sm:w-auto rounded-xl px-3.5 py-2 font-display text-xs font-semibold min-h-[42px]"
-                  >
-                    <option value="newest">Latest Reviews</option>
-                    <option value="highest">Highest Score</option>
-                    <option value="lowest">Lowest Score</option>
-                  </select>
+                <div className="grid grid-cols-2 sm:flex sm:items-end gap-2.5 sm:gap-3">
+                  <div>
+                    <label
+                      htmlFor="verdict-review-category"
+                      className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
+                    >
+                      Format
+                    </label>
+                    <select
+                      id="verdict-review-category"
+                      value={reviewFilter}
+                      onChange={(e) => {
+                        const val = e.target.value as 'All' | ReviewSubjectType;
+                        setReviewFilter(val);
+                        syncDeptParams({ review: val });
+                      }}
+                      className="nn-input w-full sm:w-auto rounded-xl px-3.5 py-2 font-display text-xs font-semibold min-h-[42px]"
+                    >
+                      {reviewCategoryOptions.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.value === 'All' ? 'All Formats' : opt.label} ({opt.count})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="verdict-review-sort"
+                      className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-1.5 px-0.5"
+                    >
+                      Sort
+                    </label>
+                    <select
+                      id="verdict-review-sort"
+                      value={reviewSort}
+                      onChange={(e) => {
+                        const val = e.target.value as ReviewSortOption;
+                        setReviewSort(val);
+                        syncDeptParams({ reviewSort: val });
+                      }}
+                      className="nn-input w-full sm:w-auto rounded-xl px-3.5 py-2 font-display text-xs font-semibold min-h-[42px]"
+                    >
+                      <option value="newest">Latest Reviews</option>
+                      <option value="highest">Highest Score</option>
+                      <option value="lowest">Lowest Score</option>
+                    </select>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {filteredReviews.length === 0 ? (
-              <EditorialEmptyState
-                mark="n"
-                eyebrow="The Verdict"
-                title={`No ${reviewFilter} reviews published yet.`}
-                description="Switch categories or reset the filter to browse all scored album, film, tech, and book critiques."
-                onReset={() => {
-                  setReviewFilter('All');
-                  setReviewSort('newest');
-                  syncDeptParams({ review: 'All', reviewSort: 'newest' });
-                }}
-                resetLabel="Show All Reviews"
-              />
-            ) : (
-              <EchoStagger key={`${reviewFilter}-${reviewSort}`} className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-                {filteredReviews.map((rev) => (
-                  <EchoItem key={rev.id}>
-                    <VerdictScoreCard review={rev} />
-                  </EchoItem>
-                ))}
-              </EchoStagger>
-            )}
-          </div>
+              {filteredReviews.length === 0 ? (
+                <EditorialEmptyState
+                  mark="n"
+                  eyebrow="The Verdict"
+                  title={`No ${reviewFilter} reviews published yet.`}
+                  description="Switch categories or reset the filter to browse all scored album, film, tech, and book critiques."
+                  onReset={() => {
+                    setReviewFilter('All');
+                    setReviewSort('newest');
+                    syncDeptParams({ review: 'All', reviewSort: 'newest' });
+                  }}
+                  resetLabel="Show All Reviews"
+                />
+              ) : (
+                <EchoStagger key={`${reviewFilter}-${reviewSort}`} className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                  {filteredReviews.map((rev) => (
+                    <EchoItem key={rev.id}>
+                      <VerdictScoreCard review={rev} />
+                    </EchoItem>
+                  ))}
+                </EchoStagger>
+              )}
+            </TabPanelTransition>
+          ) : (
+            <TabPanelTransition tabKey={`verdict-rankings-${selectedRankingSlug || 'list'}`}>
+              {(() => {
+                const activeBreakdown = selectedRankingSlug
+                  ? rankings.find(
+                      (r) => r.slug === selectedRankingSlug || r.id === selectedRankingSlug
+                    )
+                  : null;
 
-          {rankings.length > 0 && (
-            <div className={mobileVerdictTab === 'rankings' ? 'block pt-2' : 'hidden lg:grid lg:grid-cols-2 gap-8 pt-6'}>
-              <div className="lg:hidden">
-                <TabPanelTransition tabKey="verdict-rankings">
-                  <RankingListCard
-                    ranking={rankings[0]}
-                    previousRankings={rankings.slice(1)}
-                    archiveLinkTo="/series/the-rankings"
-                    scrollReveal={false}
-                  />
-                </TabPanelTransition>
-              </div>
-              <div className="hidden lg:contents">
-                {rankings.map((rnk) => (
-                  <RankingListCard key={rnk.id} ranking={rnk} />
-                ))}
-              </div>
-            </div>
+                if (activeBreakdown) {
+                  return (
+                    <div className="space-y-5">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedRankingSlug(null);
+                            syncDeptParams({ tab: 'rankings', ranking: null });
+                          }}
+                          className="nn-glass nn-card-interactive rounded-xl inline-flex items-center gap-2 px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#0C1F1E] dark:text-[#E6EFEC] min-h-[40px]"
+                        >
+                          <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          All Ranking Headlines
+                        </button>
+                        <Link
+                          to="/series/the-rankings"
+                          className="editorial-link font-display text-xs font-bold uppercase tracking-[0.14em]"
+                        >
+                          Rankings Series Index →
+                        </Link>
+                      </div>
+
+                      <div className="max-w-3xl">
+                        <RankingListCard ranking={activeBreakdown} scrollReveal={false} />
+                      </div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <div className="space-y-5 sm:space-y-6">
+                    <div className="flex flex-wrap items-end justify-between gap-3">
+                      <div>
+                        <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0C1F1E] dark:text-[#E6EFEC]">
+                          Cultural Rankings
+                        </h2>
+                        <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2]">
+                          Select any headline below to open the numbered breakdown and critical notes.
+                        </p>
+                      </div>
+                      <Link
+                        to="/series/the-rankings"
+                        className="editorial-link font-display text-xs font-bold uppercase tracking-[0.14em]"
+                      >
+                        Full Archive →
+                      </Link>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                      {rankings.map((rnk) => (
+                        <button
+                          key={rnk.id}
+                          type="button"
+                          onClick={() => {
+                            const key = rnk.slug || rnk.id;
+                            setSelectedRankingSlug(key);
+                            syncDeptParams({ tab: 'rankings', ranking: key });
+                          }}
+                          className="group nn-glass nn-card-interactive rounded-xl p-5 sm:p-6 text-left flex flex-col justify-between gap-4 overflow-hidden min-w-0"
+                        >
+                          <div className="space-y-2.5 min-w-0">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="inline-block rounded-lg px-2.5 py-0.5 bg-[#DC3322] text-[#FFFFFF] text-[10px] font-display font-bold uppercase tracking-[0.14em]">
+                                The Rankings
+                              </span>
+                              <span className="font-mono-tabular text-[11px] text-[#4E605D] dark:text-[#8FA6A2]">
+                                {rnk.entries.length} Entries · {rnk.publishedAt}
+                              </span>
+                            </div>
+
+                            <h3 className="font-display font-extrabold text-xl sm:text-2xl leading-snug text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#C9A24B] transition-colors break-words">
+                              {rnk.title}
+                            </h3>
+
+                            <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed line-clamp-2 break-words">
+                              {rnk.deck}
+                            </p>
+                          </div>
+
+                          <div className="pt-3 border-t border-[#0C1F1E]/14 dark:border-[#E6EFEC]/14 flex items-center justify-between gap-3 w-full">
+                            <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B] inline-flex items-center gap-1.5 group-hover:translate-x-0.5 transition-transform">
+                              View Breakdown
+                              <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            </span>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+            </TabPanelTransition>
           )}
         </section>
       )}
@@ -1197,7 +1309,7 @@ export function DepartmentDetailPage({ forcedSlug }: { forcedSlug?: string }) {
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0C1F1E] dark:text-[#E6EFEC]">
                 Reader Dilemmas &amp; Advice
               </h2>
-              <p className="font-serif-body text-sm sm:text-base text-[#465653] dark:text-[#9CB2AC] mt-1">
+              <p className="font-serif-body text-sm sm:text-base text-[#4E605D] dark:text-[#8FA6A2] mt-1">
                 All reader replies enter our editorial moderation queue before appearing publicly.
               </p>
             </div>

@@ -93,8 +93,8 @@ export function SaveForSundayButton({
         title={saved ? 'Saved on Sunday shelf' : 'Save for Sunday'}
         className={`no-print rounded-lg inline-flex items-center gap-1.5 font-display text-[11px] font-bold uppercase tracking-wider transition-all active:scale-95 min-h-[38px] px-3 py-1.5 border ${
           saved
-            ? 'border-[#07524C] text-[#07524C] dark:border-[#FFC45B] dark:text-[#FFC45B] bg-[#07524C]/12 dark:bg-[#FFC45B]/14'
-            : 'border-[#0C1F1E]/22 dark:border-[#E6EFEC]/22 bg-[#F6F2EA]/65 dark:bg-[#102826]/60 text-[#465653] dark:text-[#9CB2AC] hover:border-[#0C1F1E] dark:hover:border-[#E6EFEC] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC]'
+            ? 'border-[#07524C] text-[#07524C] dark:border-[#C9A24B] dark:text-[#C9A24B] bg-[#07524C]/12 dark:bg-[#C9A24B]/14'
+            : 'border-[#0C1F1E]/22 dark:border-[#E6EFEC]/22 bg-[#F6F2EA]/65 dark:bg-[#102826]/60 text-[#4E605D] dark:text-[#8FA6A2] hover:border-[#0C1F1E] dark:hover:border-[#E6EFEC] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC]'
         } ${className}`}
       >
         <Bookmark
@@ -113,14 +113,14 @@ export function SaveForSundayButton({
       onClick={handleToggle}
       aria-pressed={saved}
       aria-label={saved ? 'Remove from Sunday shelf' : 'Save for Sunday reading shelf'}
-      className={`no-print rounded-xl inline-flex items-center gap-1.5 px-3.5 py-2 border font-display text-xs font-semibold transition-all active:scale-95 min-h-[42px] ${
+      className={`no-print rounded-xl inline-flex items-center gap-1.5 px-3 py-1.5 border font-display text-xs font-semibold transition-all active:scale-95 h-[38px] whitespace-nowrap shrink-0 ${
         saved
-          ? 'border-[#07524C] bg-[#07524C] text-[#F6F2EA] dark:border-[#FFC45B] dark:bg-[#FFC45B] dark:text-[#0C1F1E] shadow-sm'
-          : 'border-[#0C1F1E]/25 dark:border-[#E6EFEC]/22 bg-[#F6F2EA]/70 dark:bg-[#102826]/65 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B]'
+          ? 'border-[#07524C] bg-[#07524C] text-[#F6F2EA] dark:border-[#C9A24B] dark:bg-[#C9A24B] dark:text-[#0C1F1E] shadow-sm'
+          : 'border-[#0C1F1E]/25 dark:border-[#E6EFEC]/22 bg-[#F6F2EA]/70 dark:bg-[#102826]/65 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B]'
       } ${className}`}
     >
       <Bookmark
-        className="w-3.5 h-3.5"
+        className="w-3.5 h-3.5 shrink-0"
         fill={saved ? 'currentColor' : 'none'}
         aria-hidden="true"
       />
@@ -161,7 +161,7 @@ export function RandomDispatchButton({
       className={
         variant === 'subtle'
           ? `no-print inline-flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-[0.12em] editorial-link min-h-[36px] whitespace-nowrap shrink-0 ${className}`
-          : `no-print nn-glass nn-card-interactive rounded-xl inline-flex items-center gap-1.5 px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B] active:scale-[0.98] min-h-[36px] whitespace-nowrap shrink-0 ${className}`
+          : `no-print nn-glass nn-card-interactive rounded-xl inline-flex items-center gap-1.5 px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B] active:scale-[0.98] min-h-[36px] whitespace-nowrap shrink-0 ${className}`
       }
     >
       <Shuffle className="w-3.5 h-3.5" aria-hidden="true" />
@@ -283,7 +283,7 @@ export function VoiceNotePlayer({ voiceNote }: { voiceNote: ArticleVoiceNote }) 
               type="button"
               onClick={togglePlay}
               aria-label={playing ? 'Pause author voice note' : 'Play author voice note'}
-              className="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-95"
+              className="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-95"
             >
               {playing ? (
                 <Pause className="w-4 h-4" aria-hidden="true" />
@@ -293,11 +293,11 @@ export function VoiceNotePlayer({ voiceNote }: { voiceNote: ArticleVoiceNote }) 
             </button>
 
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-display font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B] break-words">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-display font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B] break-words">
                 <Volume2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Before You Read</span>
                 <span aria-hidden="true">·</span>
-                <span className="text-[#465653] dark:text-[#9CB2AC] break-words">
+                <span className="text-[#4E605D] dark:text-[#8FA6A2] break-words">
                   Voice Note by {voiceNote.speaker}
                 </span>
               </div>
@@ -308,14 +308,14 @@ export function VoiceNotePlayer({ voiceNote }: { voiceNote: ArticleVoiceNote }) 
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
-            <span className="font-mono-tabular text-xs font-semibold text-[#465653] dark:text-[#9CB2AC]">
+            <span className="font-mono-tabular text-xs font-semibold text-[#4E605D] dark:text-[#8FA6A2]">
               {formatSeconds(elapsed)} / {formatSeconds(totalSec)}
             </span>
             <button
               type="button"
               aria-expanded={transcriptOpen}
               onClick={() => setTranscriptOpen((prev) => !prev)}
-              className="rounded-xl inline-flex items-center gap-1 px-3 py-1.5 border border-[#0C1F1E]/25 dark:border-[#E6EFEC]/22 bg-[#F6F2EA]/75 dark:bg-[#071716]/65 font-display text-[11px] font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#FFC45B] min-h-[34px] transition-colors whitespace-nowrap"
+              className="rounded-xl inline-flex items-center gap-1 px-3 py-1.5 border border-[#0C1F1E]/25 dark:border-[#E6EFEC]/22 bg-[#F6F2EA]/75 dark:bg-[#071716]/65 font-display text-[11px] font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#C9A24B] min-h-[34px] transition-colors whitespace-nowrap"
             >
               <span>{transcriptOpen ? 'Hide Note' : 'Read Note'}</span>
               {transcriptOpen ? (
@@ -336,7 +336,7 @@ export function VoiceNotePlayer({ voiceNote }: { voiceNote: ArticleVoiceNote }) 
           className="mt-4 h-1 w-full rounded-full bg-[#0C1F1E]/15 dark:bg-[#E6EFEC]/15 overflow-hidden"
         >
           <div
-            className="h-full rounded-full bg-[#07524C] dark:bg-[#FFC45B] transition-transform duration-200 origin-left"
+            className="h-full rounded-full bg-[#07524C] dark:bg-[#C9A24B] transition-transform duration-200 origin-left"
             style={{ transform: `scaleX(${progressPct / 100})` }}
           />
         </div>
@@ -350,7 +350,7 @@ export function VoiceNotePlayer({ voiceNote }: { voiceNote: ArticleVoiceNote }) 
               transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
               className="overflow-hidden"
             >
-              <div className="mt-4 pt-4 border-t border-[#0C1F1E]/15 dark:border-[#E6EFEC]/15 font-serif-body italic text-sm text-[#465653] dark:text-[#9CB2AC] leading-relaxed break-words">
+              <div className="mt-4 pt-4 border-t border-[#0C1F1E]/15 dark:border-[#E6EFEC]/15 font-serif-body italic text-sm text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed break-words">
                 “{voiceNote.transcript}”
               </div>
             </motion.div>
@@ -433,14 +433,14 @@ export function ListeningPairingBox({ pairing }: { pairing: ArticleListeningPair
       >
         <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4 pb-4 border-b border-[#0C1F1E]/15 dark:border-[#E6EFEC]/15 min-w-0">
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B] break-words">
+            <div className="flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B] break-words">
               <Headphones className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Listening Pairing · Desk Soundtrack</span>
             </div>
             <h3 className="mt-1 font-display text-lg sm:text-xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
               {pairing.title}
             </h3>
-            <p className="mt-1 font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] break-words">
+            <p className="mt-1 font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] break-words">
               {pairing.curatorNote}
             </p>
           </div>
@@ -448,7 +448,7 @@ export function ListeningPairingBox({ pairing }: { pairing: ArticleListeningPair
           <button
             type="button"
             onClick={handleTogglePlay}
-            className="rounded-xl inline-flex items-center gap-2 px-4 py-2 bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-95 min-h-[40px] shrink-0 whitespace-nowrap"
+            className="rounded-xl inline-flex items-center gap-2 px-4 py-2 bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-95 min-h-[40px] shrink-0 whitespace-nowrap"
           >
             {playing ? (
               <>
@@ -463,7 +463,7 @@ export function ListeningPairingBox({ pairing }: { pairing: ArticleListeningPair
         </div>
 
         {activeTrack && (
-          <div className="py-3 flex items-center justify-between gap-3 font-mono-tabular text-xs text-[#465653] dark:text-[#9CB2AC] min-w-0">
+          <div className="py-3 flex items-center justify-between gap-3 font-mono-tabular text-xs text-[#4E605D] dark:text-[#8FA6A2] min-w-0">
             <span className="min-w-0 flex-1 truncate flex items-center gap-2">
               <Disc3 className={`w-3.5 h-3.5 shrink-0 text-[#DC3322] dark:text-[#FF5A45] ${playing ? 'animate-spin' : ''}`} aria-hidden="true" />
               <strong className="text-[#0C1F1E] dark:text-[#E6EFEC] truncate">{activeTrack.title}</strong>
@@ -491,23 +491,23 @@ export function ListeningPairingBox({ pairing }: { pairing: ArticleListeningPair
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
-                      <span className="font-mono-tabular text-xs font-bold text-[#07524C] dark:text-[#FFC45B] shrink-0">
+                      <span className="font-mono-tabular text-xs font-bold text-[#07524C] dark:text-[#C9A24B] shrink-0">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <span className="font-display text-sm font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                         {track.title}
                       </span>
-                      <span className="font-display text-xs text-[#465653] dark:text-[#9CB2AC] break-words">
+                      <span className="font-display text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">
                         {track.artist}
                       </span>
                     </div>
                     {track.note && (
-                      <p className="mt-1 pl-5 sm:pl-6 font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] break-words">
+                      <p className="mt-1 pl-5 sm:pl-6 font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">
                         {track.note}
                       </p>
                     )}
                   </div>
-                  <span className="font-mono-tabular text-xs text-[#465653] dark:text-[#9CB2AC] shrink-0">
+                  <span className="font-mono-tabular text-xs text-[#4E605D] dark:text-[#8FA6A2] shrink-0">
                     {track.duration}
                   </span>
                 </button>
@@ -533,7 +533,7 @@ export function BehindTheDeskNotes({ notes }: { notes: ArticleFieldNote[] }) {
         className="mt-10 nn-card-solid rounded-xl p-4 sm:p-6 overflow-hidden min-w-0"
       >
         <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 min-w-0">
-          <div className="min-w-0 flex-1 flex items-center gap-2 font-display text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B] break-words">
+          <div className="min-w-0 flex-1 flex items-center gap-2 font-display text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B] break-words">
             <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span className="min-w-0 break-words">
               Behind the Desk · Reporting & Margin Notes ({notes.length})
@@ -543,7 +543,7 @@ export function BehindTheDeskNotes({ notes }: { notes: ArticleFieldNote[] }) {
             type="button"
             aria-expanded={open}
             onClick={() => setOpen((p) => !p)}
-            className="no-print rounded-lg px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC] hover:bg-[#E4ECE9]/70 dark:hover:bg-[#071716]/55 inline-flex items-center gap-1 min-h-[32px] transition-colors shrink-0 whitespace-nowrap"
+            className="no-print rounded-lg px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC] hover:bg-[#E4ECE9]/70 dark:hover:bg-[#071716]/55 inline-flex items-center gap-1 min-h-[32px] transition-colors shrink-0 whitespace-nowrap"
           >
             {open ? 'Collapse' : 'Expand'}
             {open ? (
@@ -568,7 +568,7 @@ export function BehindTheDeskNotes({ notes }: { notes: ArticleFieldNote[] }) {
                   <dt className="font-display text-xs font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                     {fn.label}
                   </dt>
-                  <dd className="mt-1 font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] leading-relaxed break-words">
+                  <dd className="mt-1 font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed break-words">
                     {fn.note}
                   </dd>
                 </div>
@@ -643,14 +643,14 @@ export function DidThisLandReactions({
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2 min-w-0">
           <div className="min-w-0">
-            <span className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+            <span className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
               Reader Resonance
             </span>
             <h3 className="mt-1 font-display text-lg font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
               Did this essay land?
             </h3>
           </div>
-          <span className="font-mono-tabular text-xs text-[#465653] dark:text-[#9CB2AC] shrink-0">
+          <span className="font-mono-tabular text-xs text-[#4E605D] dark:text-[#8FA6A2] shrink-0">
             {total} {total === 1 ? 'reader signal' : 'reader signals'}
           </span>
         </div>
@@ -673,8 +673,8 @@ export function DidThisLandReactions({
                 onClick={() => handleReact(opt.key)}
                 className={`relative overflow-hidden text-left rounded-xl border px-3.5 sm:px-4 py-3 transition-all duration-150 min-h-[54px] min-w-0 ${
                   isChosen
-                    ? 'border-[#07524C] dark:border-[#FFC45B] bg-[#F6F2EA]/90 dark:bg-[#071716]/85 shadow-sm'
-                    : 'border-[#0C1F1E]/24 dark:border-[#E6EFEC]/22 bg-[#F6F2EA]/75 dark:bg-[#071716]/65 hover:border-[#07524C] dark:hover:border-[#FFC45B]'
+                    ? 'border-[#07524C] dark:border-[#C9A24B] bg-[#F6F2EA]/90 dark:bg-[#071716]/85 shadow-sm'
+                    : 'border-[#0C1F1E]/24 dark:border-[#E6EFEC]/22 bg-[#F6F2EA]/75 dark:bg-[#071716]/65 hover:border-[#07524C] dark:hover:border-[#C9A24B]'
                 }`}
               >
                 {selected && (
@@ -683,26 +683,26 @@ export function DidThisLandReactions({
                     animate={{ scaleX: pct / 100 }}
                     transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
                     style={{ originX: 0 }}
-                    className="absolute inset-0 rounded-xl bg-[#FFC45B]/50 dark:bg-[#FFC45B]/30"
+                    className="absolute inset-0 rounded-xl bg-[#C9A24B]/50 dark:bg-[#C9A24B]/30"
                   />
                 )}
                 <div className="relative flex items-center justify-between gap-2 min-w-0">
                   <span className="min-w-0 flex-1 font-display text-xs font-bold text-[#0C1F1E] dark:text-[#E6EFEC] flex items-center gap-1.5 break-words">
                     {isChosen && (
                       <Check
-                        className="w-3.5 h-3.5 text-[#07524C] dark:text-[#FFC45B] shrink-0"
+                        className="w-3.5 h-3.5 text-[#07524C] dark:text-[#C9A24B] shrink-0"
                         aria-hidden="true"
                       />
                     )}
                     <span className="min-w-0 break-words">{opt.label}</span>
                   </span>
                   {selected && (
-                    <span className="rounded-md px-1.5 py-0.5 bg-[#FFC45B] text-[#0C1F1E] font-mono-tabular text-[11px] font-bold shrink-0">
+                    <span className="rounded-md px-1.5 py-0.5 bg-[#C9A24B] text-[#0C1F1E] font-mono-tabular text-[11px] font-bold shrink-0">
                       {pct}%
                     </span>
                   )}
                 </div>
-                <p className="relative mt-0.5 font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] break-words">
+                <p className="relative mt-0.5 font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">
                   {opt.hint}
                 </p>
               </button>
@@ -712,7 +712,7 @@ export function DidThisLandReactions({
 
         {selected === 'other_side' && (
           <div className="mt-4 pt-3 border-t border-[#0C1F1E]/15 dark:border-[#E6EFEC]/15 flex flex-wrap items-center justify-between gap-3">
-            <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] break-words">
+            <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">
               Think an angle is missing? Send a reasoned counter-argument straight to our editors.
             </p>
             <Link
@@ -834,7 +834,7 @@ export function SelectionQuoteToolbar({
               <button
                 type="button"
                 onClick={handleSaveQuote}
-                className="rounded-full inline-flex items-center gap-1 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider hover:text-[#FFC45B] transition-colors"
+                className="rounded-full inline-flex items-center gap-1 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider hover:text-[#C9A24B] transition-colors"
               >
                 <Bookmark className="w-3 h-3" aria-hidden="true" />
                 Save Line
@@ -845,7 +845,7 @@ export function SelectionQuoteToolbar({
               <button
                 type="button"
                 onClick={handleCopyQuote}
-                className="rounded-full inline-flex items-center gap-1 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider hover:text-[#FFC45B] transition-colors"
+                className="rounded-full inline-flex items-center gap-1 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider hover:text-[#C9A24B] transition-colors"
               >
                 <Copy className="w-3 h-3" aria-hidden="true" />
                 Copy

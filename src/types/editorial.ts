@@ -391,7 +391,7 @@ export interface MailroomLetter {
   body: string;
   editorialReply?: string;
   publishedAt: string;
-  isDemo: true;
+  isDemo: boolean;
   storedLocally?: boolean;
   reviewStatus?: EditorReviewStatus;
   reviewNote?: string;

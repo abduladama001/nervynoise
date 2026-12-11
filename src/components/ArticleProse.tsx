@@ -243,7 +243,7 @@ export function ArticleProse({
           case 'blockquote':
             return (
               <React.Fragment key={i}>
-                <blockquote className="my-6 py-4 px-5 nn-glass rounded-xl border-[#07524C]/25 dark:border-[#FFC45B]/25 font-serif-body italic text-[#0C1F1E] dark:text-[#E6EFEC]">
+                <blockquote className="my-6 py-4 px-5 nn-card-solid border border-[#C9D5D1] dark:border-[#1F3B38] border-l-4 border-l-[#DC3322] dark:border-l-[#FF5A45] rounded-xl font-serif-body italic text-[#0C1F1E] dark:text-[#E6EFEC]">
                   {renderInline(block.text)}
                 </blockquote>
                 {quoteEl}
@@ -253,7 +253,7 @@ export function ArticleProse({
           case 'ul':
             return (
               <React.Fragment key={i}>
-                <ul className="list-disc pl-6 space-y-2 marker:text-[#07524C] dark:marker:text-[#FFC45B]">
+                <ul className="list-disc pl-6 space-y-2 marker:text-[#07524C] dark:marker:text-[#C9A24B]">
                   {block.items.map((item, idx) => (
                     <li key={idx}>{renderInline(item)}</li>
                   ))}
@@ -265,7 +265,7 @@ export function ArticleProse({
           case 'ol':
             return (
               <React.Fragment key={i}>
-                <ol className="list-decimal pl-6 space-y-2 marker:font-mono-tabular marker:font-bold marker:text-[#07524C] dark:marker:text-[#FFC45B]">
+                <ol className="list-decimal pl-6 space-y-2 marker:font-mono-tabular marker:font-bold marker:text-[#07524C] dark:marker:text-[#C9A24B]">
                   {block.items.map((item, idx) => (
                     <li key={idx}>{renderInline(item)}</li>
                   ))}
@@ -288,7 +288,7 @@ export function ArticleProse({
                     />
                   </div>
                   {(block.caption || block.alt) && (
-                    <figcaption className="mt-2 font-display text-xs text-[#465653] dark:text-[#9CB2AC]">
+                    <figcaption className="mt-2 font-display text-xs text-[#4E605D] dark:text-[#8FA6A2]">
                       {block.caption || block.alt}
                     </figcaption>
                   )}

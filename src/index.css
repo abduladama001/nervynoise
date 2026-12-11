@@ -10,15 +10,18 @@
   --color-paper-alt: #E7EEEB;
   --color-paper-card: #F6F2EA;
   --color-ink: #0C1F1E;
-  --color-ink-muted: #465653;
+  --color-ink-muted: #4E605D;
   --color-noise-red: #DC3322;
   --color-noise-dark-red: #FF5A45;
   --color-noise-petrol: #07524C;
-  --color-noise-mango: #FFC45B;
+  --color-noise-mango: #C9A24B;
   --color-night: #071716;
+  --color-night-lift: #0D2523;
   --color-night-surface: #102826;
   --color-night-ink: #E6EFEC;
-  --color-link-marigold: #FFC45B;
+  --color-line-mist: #C9D5D1;
+  --color-line-petrol: #1F3B38;
+  --color-link-marigold: #C9A24B;
 }
 
 :root {
@@ -26,14 +29,14 @@
   --bg-alt: #E7EEEB;
   --surface: #F6F2EA;
   --text: #0C1F1E;
-  --muted: #465653;
-  --rule: rgba(12, 31, 30, 0.16);
+  --muted: #4E605D;
+  --rule: #C9D5D1;
   --red: #DC3322;
   --on-red: #FFFFFF;
   --petrol: #07524C;
   --on-petrol: #F6F2EA;
   --link: #07524C;
-  --mango: #FFC45B;
+  --mango: #C9A24B;
   --on-mango: #0C1F1E;
 
   --nn-bg: var(--bg);
@@ -53,22 +56,22 @@
 
 html.dark {
   --bg: #071716;
-  --bg-alt: #071716;
+  --bg-alt: #0D2523;
   --surface: #102826;
   --text: #E6EFEC;
-  --muted: #9CB2AC;
-  --rule: rgba(230, 239, 236, 0.16);
+  --muted: #8FA6A2;
+  --rule: #1F3B38;
   --red: #FF5A45;
   --on-red: #FFFFFF;
   --petrol: #07524C;
   --on-petrol: #F6F2EA;
-  --link: #FFC45B;
-  --mango: #FFC45B;
+  --link: #C9A24B;
+  --mango: #C9A24B;
   --on-mango: #0C1F1E;
 
   --nn-bg: var(--bg);
   --nn-surface: var(--surface);
-  --nn-surface-alt: #0B201E;
+  --nn-surface-alt: #0D2523;
   --nn-ink: var(--text);
   --nn-muted: var(--muted);
   --nn-border: var(--rule);
@@ -76,7 +79,7 @@ html.dark {
   --nn-petrol: var(--petrol);
   --nn-link: var(--link);
   --nn-mango: var(--mango);
-  --nn-focus-ring: #FFC45B;
+  --nn-focus-ring: #C9A24B;
 }
 
 @layer base {
@@ -133,7 +136,7 @@ html.dark {
 .skip-link:focus {
   left: 1rem;
   top: 1rem;
-  outline: 2px solid #FFC45B;
+  outline: 2px solid #C9A24B;
   outline-offset: 2px;
 }
 
@@ -143,16 +146,17 @@ html.dark {
   background-image:
     linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, transparent 55%),
     radial-gradient(circle at 0% 100%, rgba(7, 82, 76, 0.12) 0%, transparent 58%),
-    radial-gradient(circle at 100% 0%, rgba(255, 196, 91, 0.22) 0%, transparent 52%);
+    radial-gradient(circle at 100% 0%, rgba(201, 162, 75, 0.18) 0%, transparent 52%);
   background-attachment: fixed;
 }
 
 html.dark .nn-canvas-bg {
   background-color: #071716;
   background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 55%),
-    radial-gradient(circle at 0% 100%, rgba(7, 82, 76, 0.50) 0%, transparent 58%),
-    radial-gradient(circle at 100% 0%, rgba(255, 196, 91, 0.10) 0%, transparent 52%);
+    radial-gradient(circle at 0% 0%, #0D2523 0%, transparent 56%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 55%),
+    radial-gradient(circle at 0% 100%, rgba(7, 82, 76, 0.42) 0%, transparent 58%),
+    radial-gradient(circle at 100% 0%, rgba(201, 162, 75, 0.09) 0%, transparent 52%);
   background-attachment: fixed;
 }
 
@@ -196,14 +200,14 @@ html.dark .nn-paper-grain {
     background-color: #F6F2EA;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    border: 1px solid rgba(12, 31, 30, 0.10);
+    border: 1px solid #C9D5D1;
     border-radius: 0.75rem;
     box-shadow: 0 10px 26px -16px rgba(12, 31, 30, 0.12);
   }
 
   html.dark .nn-card-solid {
     background-color: #102826;
-    border-color: rgba(255, 255, 255, 0.10);
+    border-color: #1F3B38;
     box-shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.55);
   }
 
@@ -227,21 +231,23 @@ html.dark .nn-paper-grain {
 
   .nn-glass-petrol {
     background-color: rgba(7, 82, 76, 0.94);
+    background-image: radial-gradient(circle at 0% 0%, rgba(13, 37, 35, 0.52) 0%, transparent 62%);
     backdrop-filter: blur(14px) saturate(1.2);
     -webkit-backdrop-filter: blur(14px) saturate(1.2);
-    border: 1px solid rgba(255, 255, 255, 0.20);
+    border: 1px solid rgba(201, 162, 75, 0.22);
     border-radius: 0.75rem;
     box-shadow:
-      inset 0 1px 0 rgba(246, 242, 234, 0.22),
+      inset 0 1px 0 rgba(246, 242, 234, 0.20),
       0 20px 44px -18px rgba(7, 82, 76, 0.45);
   }
 
   html.dark .nn-glass-petrol {
-    background-color: rgba(7, 82, 76, 0.90);
-    border-color: rgba(255, 196, 91, 0.24);
+    background-color: rgba(7, 23, 22, 0.94);
+    background-image: radial-gradient(circle at 0% 0%, #0D2523 0%, transparent 64%);
+    border-color: #1F3B38;
     box-shadow:
-      inset 0 1px 0 rgba(230, 239, 236, 0.14),
-      0 22px 48px -18px rgba(0, 0, 0, 0.68);
+      inset 0 1px 0 rgba(201, 162, 75, 0.16),
+      0 22px 48px -18px rgba(0, 0, 0, 0.72);
   }
 
   .nn-card-interactive {
@@ -289,9 +295,9 @@ html.dark .nn-paper-grain {
   }
 
   html.dark .nn-input:focus {
-    border-color: #FFC45B;
+    border-color: #C9A24B;
     background-color: #102826;
-    box-shadow: 0 0 0 3px rgba(255, 196, 91, 0.18);
+    box-shadow: 0 0 0 3px rgba(201, 162, 75, 0.18);
   }
 }
 
@@ -377,7 +383,7 @@ html.dark .nn-skeleton {
   background-image: linear-gradient(
     90deg,
     rgba(230, 239, 236, 0.05) 0%,
-    rgba(255, 196, 91, 0.14) 45%,
+    rgba(201, 162, 75, 0.14) 45%,
     rgba(230, 239, 236, 0.05) 90%
   );
   background-size: 200% 100%;

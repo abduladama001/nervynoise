@@ -12,21 +12,7 @@ import {
   where,
   writeBatch,
 } from 'firebase/firestore';
-import {
-  DEFAULT_SETTINGS,
-  DEMO_ARTICLE_BODIES,
-  DEMO_ARTICLES,
-  DEMO_CONTRIBUTORS,
-  DEMO_DEPARTMENTS,
-  DEMO_DILEMMAS,
-  DEMO_DILEMMA_REPLIES,
-  DEMO_IMAGES,
-  DEMO_ISSUES,
-  DEMO_MAILROOM_LETTERS,
-  DEMO_POLLS,
-  DEMO_RANKINGS,
-  DEMO_REVIEWS,
-} from '../data/demoSeedData';
+import { DEFAULT_SETTINGS, DEMO_DEPARTMENTS } from '../data/demoSeedData';
 import { db, getAuthLazy, getStorageLazy, handleFirestoreError, OperationType } from '../lib/firebase';
 import {
   type Article,
@@ -75,7 +61,7 @@ function makeId(prefix: string): string {
   return `${prefix}-${Date.now().toString(36)}-${rand}`.replace(/[^a-zA-Z0-9_-]/g, '');
 }
 
-// ---------- PUBLIC READS (Firestore with graceful demo fallback when empty) ----------
+// ---------- PUBLIC READS (Clean Firestore reads with empty collection defaults) ----------
 
 export async function fetchDepartments(): Promise<Department[]> {
   try {
@@ -85,9 +71,7 @@ export async function fetchDepartments(): Promise<Department[]> {
     }
     const items = snap.docs.map((d) => d.data() as Department);
     return items.sort((a, b) => a.order - b.order);
-  } catch (err) {
-    // Public fallback if rules/network momentarily unavailable
-    console.warn('Using demonstration departments:', err);
+  } catch {
     return [...DEMO_DEPARTMENTS].sort((a, b) => a.order - b.order);
   }
 }
@@ -96,15 +80,12 @@ export async function fetchPublishedArticles(): Promise<Article[]> {
   try {
     const q = query(collection(db, 'articles'), where('status', '==', 'published'));
     const snap = await getDocs(q);
-    if (snap.empty) {
-      return DEMO_ARTICLES;
-    }
+    if (snap.empty) return [];
     return snap.docs
       .map((d) => ({ ...(d.data() as Article), id: d.id }))
       .sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''));
-  } catch (err) {
-    console.warn('Using demonstration articles:', err);
-    return DEMO_ARTICLES;
+  } catch {
+    return [];
   }
 }
 
@@ -124,13 +105,12 @@ export async function fetchPublishedIssues(): Promise<Issue[]> {
   try {
     const q = query(collection(db, 'issues'), where('status', '==', 'published'));
     const snap = await getDocs(q);
-    if (snap.empty) return DEMO_ISSUES;
+    if (snap.empty) return [];
     return snap.docs
       .map((d) => ({ ...(d.data() as Issue), id: d.id }))
       .sort((a, b) => b.number - a.number);
-  } catch (err) {
-    console.warn('Using demonstration issues:', err);
-    return DEMO_ISSUES;
+  } catch {
+    return [];
   }
 }
 
@@ -148,11 +128,10 @@ export async function fetchAllIssuesForStaff(): Promise<Issue[]> {
 export async function fetchContributors(): Promise<Contributor[]> {
   try {
     const snap = await getDocs(collection(db, 'contributors'));
-    if (snap.empty) return DEMO_CONTRIBUTORS;
+    if (snap.empty) return [];
     return snap.docs.map((d) => d.data() as Contributor);
-  } catch (err) {
-    console.warn('Using demonstration contributors:', err);
-    return DEMO_CONTRIBUTORS;
+  } catch {
+    return [];
   }
 }
 
@@ -160,13 +139,12 @@ export async function fetchPublishedReviews(): Promise<Review[]> {
   try {
     const q = query(collection(db, 'reviews'), where('status', '==', 'published'));
     const snap = await getDocs(q);
-    if (snap.empty) return DEMO_REVIEWS;
+    if (snap.empty) return [];
     return snap.docs
       .map((d) => ({ ...(d.data() as Review), id: d.id }))
       .sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''));
-  } catch (err) {
-    console.warn('Using demonstration reviews:', err);
-    return DEMO_REVIEWS;
+  } catch {
+    return [];
   }
 }
 
@@ -183,11 +161,10 @@ export async function fetchPublishedRankings(): Promise<Ranking[]> {
   try {
     const q = query(collection(db, 'rankings'), where('status', '==', 'published'));
     const snap = await getDocs(q);
-    if (snap.empty) return DEMO_RANKINGS;
+    if (snap.empty) return [];
     return snap.docs.map((d) => ({ ...(d.data() as Ranking), id: d.id }));
-  } catch (err) {
-    console.warn('Using demonstration rankings:', err);
-    return DEMO_RANKINGS;
+  } catch {
+    return [];
   }
 }
 
@@ -204,11 +181,10 @@ export async function fetchPublishedDilemmas(): Promise<Dilemma[]> {
   try {
     const q = query(collection(db, 'dilemmas'), where('status', '==', 'published'));
     const snap = await getDocs(q);
-    if (snap.empty) return DEMO_DILEMMAS;
+    if (snap.empty) return [];
     return snap.docs.map((d) => ({ ...(d.data() as Dilemma), id: d.id }));
-  } catch (err) {
-    console.warn('Using demonstration dilemmas:', err);
-    return DEMO_DILEMMAS;
+  } catch {
+    return [];
   }
 }
 
@@ -227,26 +203,22 @@ export async function fetchDilemmaReplies(dilemmaId: string, includePending = fa
       ? query(collection(db, 'dilemmas', dilemmaId, 'replies'))
       : query(collection(db, 'dilemmas', dilemmaId, 'replies'), where('status', '==', 'approved'));
     const snap = await getDocs(q);
-    if (snap.empty && !includePending && dilemmaId === 'demo-dilemma-01') {
-      return DEMO_DILEMMA_REPLIES;
-    }
     return snap.docs.map((d) => ({ ...(d.data() as DilemmaReply), id: d.id }));
   } catch (err) {
     if (includePending) {
       handleFirestoreError(err, OperationType.LIST, `dilemmas/${dilemmaId}/replies`);
     }
-    return dilemmaId === 'demo-dilemma-01' ? DEMO_DILEMMA_REPLIES : [];
+    return [];
   }
 }
 
 export async function fetchPolls(): Promise<Poll[]> {
   try {
     const snap = await getDocs(collection(db, 'polls'));
-    if (snap.empty) return DEMO_POLLS;
+    if (snap.empty) return [];
     return snap.docs.map((d) => ({ ...(d.data() as Poll), id: d.id }));
-  } catch (err) {
-    console.warn('Using demonstration polls:', err);
-    return DEMO_POLLS;
+  } catch {
+    return [];
   }
 }
 
@@ -777,10 +749,10 @@ export async function saveIssue(
     title: clampString(issue.title, 160),
     theme: clampString(issue.theme, 180),
     description: clampString(issue.description, 2000),
-    coverImage: sanitizeUrl(issue.coverImage) || DEMO_IMAGES.issueCoverOne,
+    coverImage: sanitizeUrl(issue.coverImage) || '/favicon.svg',
     status: issue.status,
     isInaugural: Boolean(issue.isInaugural),
-    isDemo: Boolean(issue.isDemo),
+    isDemo: false,
     updatedAt: serverTimestamp(),
   };
 
@@ -1193,167 +1165,58 @@ export async function removeStaffRole(uid: string): Promise<void> {
   }
 }
 
-export async function seedDemoEditionToFirestore(adminUid: string): Promise<void> {
+export async function seedDemoEditionToFirestore(_adminUid: string): Promise<void> {
+  // Demo seeding retired so publication starts completely clean.
+}
+
+const CLEAN_STORAGE_RESET_FLAG = 'nn-clean-site-reset-v1';
+
+export function purgeLocalBrowserSiteData(): void {
+  if (typeof window === 'undefined') return;
   try {
-    const batch = writeBatch(db);
-
-    for (const dept of DEMO_DEPARTMENTS) {
-      batch.set(doc(db, 'departments', dept.slug), {
-        ...dept,
-        updatedAt: serverTimestamp(),
-      });
-    }
-
-    for (const contributor of DEMO_CONTRIBUTORS) {
-      batch.set(doc(db, 'contributors', contributor.slug), {
-        ...contributor,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-    }
-
-    for (const issue of DEMO_ISSUES) {
-      batch.set(doc(db, 'issues', issue.id), {
-        number: issue.number,
-        title: issue.title,
-        theme: issue.theme,
-        subtitle: issue.subtitle,
-        description: issue.description,
-        editorsNote: issue.editorsNote,
-        coverImage: issue.coverImage,
-        pdfUrl: issue.pdfUrl,
-        pdfFileName: issue.pdfFileName,
-        tableOfContents: issue.tableOfContents,
-        status: issue.status,
-        isInaugural: issue.isInaugural,
-        isDemo: true,
-        publishedAt: issue.publishedAt,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-    }
-
-    for (const article of DEMO_ARTICLES) {
-      const seedPayload: Record<string, unknown> = {
-        slug: article.slug,
-        title: article.title,
-        deck: article.deck,
-        departmentSlug: article.departmentSlug,
-        franchise: article.franchise,
-        authorSlug: article.authorSlug,
-        authorName: article.authorName,
-        authorUid: adminUid,
-        issueNumber: article.issueNumber ?? null,
-        status: article.status,
-        featured: article.featured,
-        heroImage: article.heroImage,
-        imageCredit: article.imageCredit,
-        imageAlt: article.imageAlt,
-        body: article.body,
-        pullQuotes: article.pullQuotes ?? [],
-        references: article.references ?? [],
-        tags: article.tags ?? [],
-        moods: article.moods ?? [],
-        readingTimeMinutes: article.readingTimeMinutes,
-        accessTier: article.accessTier === 'members' ? 'members' : 'free',
-        isFiction: Boolean(article.isFiction),
-        seoTitle: article.seoTitle || article.title,
-        seoDescription: article.seoDescription || article.deck,
-        isDemo: true,
-        publishedAt: article.publishedAt,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      };
-      if (article.city) seedPayload.city = article.city;
-      if (article.voiceNote) seedPayload.voiceNote = article.voiceNote;
-      if (article.fieldNotes?.length) seedPayload.fieldNotes = article.fieldNotes;
-      if (article.listeningPairing) seedPayload.listeningPairing = article.listeningPairing;
-      if (article.editorChecklist) seedPayload.editorChecklist = article.editorChecklist;
-      batch.set(doc(db, 'articles', article.id), seedPayload);
-
-      const memberFullBody = DEMO_ARTICLE_BODIES[article.id];
-      if (memberFullBody) {
-        batch.set(doc(db, 'article_bodies', article.id), {
-          articleId: article.id,
-          slug: article.slug,
-          fullBody: memberFullBody,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
+    const exactKeys = [
+      'nn-demo-submissions',
+      'nn-demo-mailroom-letters',
+      'nn-demo-poll-tallies',
+      'nn-demo-dispatch-subscribers',
+      'nn-demo-banner-dismissed',
+      'nn-article-reaction-counts',
+      'nn-article-reactions',
+      'nn-reading-progress',
+      'nn-reading-shelf',
+      'nn-saved-quotes',
+      'nn-submit-drafts-v1',
+    ];
+    exactKeys.forEach((k) => {
+      window.localStorage.removeItem(k);
+      window.sessionStorage.removeItem(k);
+    });
+    const toRemove: string[] = [];
+    for (let i = 0; i < window.localStorage.length; i += 1) {
+      const key = window.localStorage.key(i);
+      if (
+        key &&
+        (key.startsWith('nn-poll-') ||
+          key.startsWith('nn-article-reaction-') ||
+          key.startsWith('nn-demo-'))
+      ) {
+        toRemove.push(key);
       }
     }
+    toRemove.forEach((k) => window.localStorage.removeItem(k));
+  } catch {
+    // ignore browser storage errors
+  }
+}
 
-    for (const rev of DEMO_REVIEWS) {
-      batch.set(doc(db, 'reviews', rev.id), {
-        slug: rev.slug,
-        title: rev.title,
-        subjectType: rev.subjectType,
-        creator: rev.creator,
-        verdictSummary: rev.verdictSummary,
-        standoutLine: rev.standoutLine,
-        score: rev.score,
-        body: rev.body,
-        heroImage: rev.heroImage,
-        authorSlug: rev.authorSlug,
-        authorName: rev.authorName,
-        status: rev.status,
-        isDemo: true,
-        publishedAt: rev.publishedAt,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-    }
-
-    for (const rnk of DEMO_RANKINGS) {
-      batch.set(doc(db, 'rankings', rnk.id), {
-        slug: rnk.slug,
-        title: rnk.title,
-        deck: rnk.deck,
-        departmentSlug: rnk.departmentSlug,
-        entries: rnk.entries,
-        status: rnk.status,
-        isDemo: true,
-        publishedAt: rnk.publishedAt,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-    }
-
-    for (const dil of DEMO_DILEMMAS) {
-      batch.set(doc(db, 'dilemmas', dil.id), {
-        title: dil.title,
-        question: dil.question,
-        submittedByLabel: dil.submittedByLabel,
-        editorialReply: dil.editorialReply,
-        status: dil.status,
-        allowReplies: dil.allowReplies,
-        isDemo: true,
-        publishedAt: dil.publishedAt,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-    }
-
-    for (const poll of DEMO_POLLS) {
-      batch.set(doc(db, 'polls', poll.id), {
-        question: poll.question,
-        departmentSlug: poll.departmentSlug,
-        options: poll.options,
-        status: poll.status,
-        isDemo: true,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-    }
-
-    batch.set(doc(db, 'settings', 'publication'), {
-      ...DEFAULT_SETTINGS,
-      updatedAt: serverTimestamp(),
-    });
-
-    await batch.commit();
-  } catch (err) {
-    handleFirestoreError(err, OperationType.WRITE, 'batch-seed-demo');
+export function purgeLocalDemoStorageOnce(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (window.localStorage.getItem(CLEAN_STORAGE_RESET_FLAG) === '1') return;
+    purgeLocalBrowserSiteData();
+    window.localStorage.setItem(CLEAN_STORAGE_RESET_FLAG, '1');
+  } catch {
+    // ignore storage errors
   }
 }
 
@@ -1372,6 +1235,104 @@ export async function clearDemoRecordsFromFirestore(): Promise<number> {
     return deleted;
   } catch (err) {
     handleFirestoreError(err, OperationType.DELETE, 'clear-demo');
+  }
+}
+
+export async function purgeAllSiteDataFromFirestore(ownerUid: string): Promise<number> {
+  let deleted = 0;
+  try {
+    // 1. Delete all articles and their gated full bodies first (article_bodies cannot be listed)
+    const articlesSnap = await getDocs(collection(db, 'articles'));
+    for (const artDoc of articlesSnap.docs) {
+      try {
+        await deleteDoc(doc(db, 'article_bodies', artDoc.id));
+        deleted += 1;
+      } catch {
+        // ignore if no body doc exists
+      }
+      await deleteDoc(doc(db, 'articles', artDoc.id));
+      deleted += 1;
+    }
+
+    // 2. Delete all dilemmas and nested reader replies
+    const dilemmasSnap = await getDocs(collection(db, 'dilemmas'));
+    for (const dilDoc of dilemmasSnap.docs) {
+      const repliesSnap = await getDocs(collection(db, 'dilemmas', dilDoc.id, 'replies'));
+      for (const repDoc of repliesSnap.docs) {
+        await deleteDoc(doc(db, 'dilemmas', dilDoc.id, 'replies', repDoc.id));
+        deleted += 1;
+      }
+      await deleteDoc(doc(db, 'dilemmas', dilDoc.id));
+      deleted += 1;
+    }
+
+    // 3. Delete remaining content, editorial, and moderation collections
+    const generalCollections = [
+      'issues',
+      'contributors',
+      'reviews',
+      'rankings',
+      'departments',
+      'polls',
+      'submissions',
+      'newsletter_subscribers',
+      'article_reactions',
+      'editorial_activity',
+      'editorial_tasks',
+      'media',
+    ];
+    for (const colName of generalCollections) {
+      const snap = await getDocs(collection(db, colName));
+      for (const docSnap of snap.docs) {
+        await deleteDoc(doc(db, colName, docSnap.id));
+        deleted += 1;
+      }
+    }
+
+    // 4. Delete all non-owner user accounts, staff roles, memberships, and reader libraries
+    const usersSnap = await getDocs(collection(db, 'users'));
+    for (const userDoc of usersSnap.docs) {
+      try {
+        await deleteDoc(doc(db, 'reader_library', userDoc.id));
+        deleted += 1;
+      } catch {
+        // ignore missing library doc
+      }
+      if (userDoc.id !== ownerUid) {
+        await deleteDoc(doc(db, 'users', userDoc.id));
+        deleted += 1;
+      }
+    }
+
+    const accountCollections = ['admins', 'memberships'];
+    for (const colName of accountCollections) {
+      const snap = await getDocs(collection(db, colName));
+      for (const docSnap of snap.docs) {
+        if (docSnap.id !== ownerUid) {
+          await deleteDoc(doc(db, colName, docSnap.id));
+          deleted += 1;
+        }
+      }
+    }
+
+    // 5. Reset publication settings cleanly
+    await setDoc(doc(db, 'settings', 'publication'), {
+      announcementText: '',
+      announcementLink: '',
+      announcementActive: false,
+      whatsappChannelUrl: DEFAULT_SETTINGS.whatsappChannelUrl || '',
+      instagramUrl: DEFAULT_SETTINGS.instagramUrl || '',
+      tiktokUrl: DEFAULT_SETTINGS.tiktokUrl || '',
+      xUrl: DEFAULT_SETTINGS.xUrl || '',
+      contactEmail: DEFAULT_SETTINGS.contactEmail || 'editorial@nervynoise.com',
+      newsletterProvider: DEFAULT_SETTINGS.newsletterProvider || 'Nervy Noise Dispatch Desk',
+      updatedAt: serverTimestamp(),
+    });
+
+    purgeLocalBrowserSiteData();
+    return deleted;
+  } catch (err) {
+    handleFirestoreError(err, OperationType.DELETE, 'purge-all-site-data');
   }
 }
 
@@ -2026,8 +1987,7 @@ export function getLocalMailroomLetters(): MailroomLetter[] {
 
 export function getMailroomLetters(): MailroomLetter[] {
   const localLetters = getLocalMailroomLetters();
-  const combined = [...localLetters, ...DEMO_MAILROOM_LETTERS];
-  return combined.sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''));
+  return [...localLetters].sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''));
 }
 
 export function saveLocalMailroomLetter(input: {
@@ -2041,7 +2001,7 @@ export function saveLocalMailroomLetter(input: {
   body: string;
 }): MailroomLetter {
   const letter: MailroomLetter = {
-    id: makeId('demo-letter'),
+    id: makeId('letter'),
     authorLabel: input.anonymous
       ? 'Anonymous Reader'
       : clampString(input.authorLabel, 120) || 'Reader',
@@ -2053,7 +2013,7 @@ export function saveLocalMailroomLetter(input: {
     subject: clampString(input.subject, 220),
     body: clampString(input.body, FIELD_LIMITS.submissionBodyMax),
     publishedAt: new Date().toISOString().slice(0, 10),
-    isDemo: true,
+    isDemo: false,
     storedLocally: true,
     reviewStatus: 'new',
   };
@@ -2094,64 +2054,7 @@ export function updateLocalMailroomLetterStatus(
 }
 
 export function seedDemoReviewQueueSamples(): void {
-  try {
-    if (getLocalDemoSubmissions().length === 0) {
-      const sampleSubs: LocalDemoSubmission[] = [
-        {
-          id: makeId('demo-sub'),
-          type: 'pitch',
-          name: 'Seyi Ogunleye',
-          location: 'Yaba, Lagos',
-          anonymous: false,
-          departmentSlug: 'the-interface',
-          format: 'Reported Feature (1,500–2,500 words)',
-          subject: 'Inside the Private Solar Micro-Grids Powering Computer Village Repair Stalls',
-          body: 'Over the past year, technicians in Ikeja have quietly built shared lithium-battery banks wired between six blocks of stalls. I want to spend a week reporting on the economics, maintenance politics, and uptime numbers.',
-          createdAt: new Date(Date.now() - 3600_000 * 5).toISOString(),
-          status: 'demo_queued',
-          reviewStatus: 'new',
-          isDemo: true,
-        },
-        {
-          id: makeId('demo-sub'),
-          type: 'dilemma',
-          name: 'Anonymous Reader',
-          location: 'Abuja',
-          anonymous: true,
-          subject: 'My younger brother wants to decline a UK visa to keep building a small film crew here',
-          body: 'Our extended family pooled money to advise him on graduate school applications, and he finally received an offer—yet he wants to stay and shoot low-budget features in Abuja. Should I back him or press him to leave?',
-          createdAt: new Date(Date.now() - 3600_000 * 18).toISOString(),
-          status: 'demo_queued',
-          reviewStatus: 'in_review',
-          reviewNote: 'Strong tension for The Reflection next Sunday.',
-          reviewedAt: new Date(Date.now() - 3600_000 * 2).toISOString(),
-          isDemo: true,
-        },
-      ];
-      window.localStorage.setItem(LOCAL_SUBMISSIONS_KEY, JSON.stringify(sampleSubs));
-    }
-
-    if (getLocalMailroomLetters().length === 0) {
-      const sampleLetter: MailroomLetter = {
-        id: makeId('demo-letter'),
-        authorLabel: 'Amina Bello',
-        location: 'Kaduna',
-        anonymous: false,
-        category: 'Essay Response',
-        referencedStorySlug: 'the-myth-of-the-patience-economy-in-lagos',
-        referencedStoryTitle: 'The Myth of the Patience Economy in Lagos',
-        subject: 'Patience is not limited to Lagos commuters—our diesel economics look identical',
-        body: 'Thank you for naming how endurance gets sold back to citizens as character. Across commercial corridors in Kaduna too, small print shops silently subsidize grid failure out of their own margins.',
-        publishedAt: new Date().toISOString().slice(0, 10),
-        isDemo: true,
-        storedLocally: true,
-        reviewStatus: 'new',
-      };
-      window.localStorage.setItem(LOCAL_MAILROOM_LETTERS_KEY, JSON.stringify([sampleLetter]));
-    }
-  } catch {
-    // ignore storage errors
-  }
+  // Sample demo queue entries removed so the workspace starts completely clean.
 }
 
 export function clearLocalMailroomLetters(): void {
@@ -2666,15 +2569,7 @@ export function pickRandomArticle(articles: Article[], excludeSlug?: string): Ar
 
 // ---------- "DID THIS LAND?" EDITORIAL REACTIONS ----------
 
-const DEFAULT_REACTION_SEED: Record<string, Omit<ArticleReactionCounts, 'slug'>> = {
-  'the-myth-of-the-patience-economy-in-lagos': { convinced: 18, other_side: 4, hit_close: 27 },
-  'inside-the-bedroom-studios-redrawing-afrobeats': { convinced: 12, other_side: 2, hit_close: 9 },
-  'why-hardware-tinkering-in-yaba-outlasts-hype-cycles': { convinced: 15, other_side: 3, hit_close: 6 },
-  'floodlights-over-surulere-street-footballs-new-economy': { convinced: 11, other_side: 1, hit_close: 14 },
-  'notes-on-leaving-the-group-chat-without-leaving-the-city': { convinced: 16, other_side: 5, hit_close: 34 },
-  'the-other-side-did-remote-tech-money-hollow-out-local-offices': { convinced: 9, other_side: 13, hit_close: 12 },
-  'the-verdict-why-honest-negative-reviews-matter-now': { convinced: 21, other_side: 6, hit_close: 8 },
-};
+const DEFAULT_REACTION_SEED: Record<string, Omit<ArticleReactionCounts, 'slug'>> = {};
 
 function getLocalReactionCache(): Record<string, ArticleReactionCounts> {
   try {
@@ -2831,7 +2726,7 @@ export async function logEditorialActivity(input: {
 }): Promise<void> {
   const id = makeId('act');
   let actorUid = 'local-staff';
-  let actorEmail = 'editorial@nervynoise.example';
+  let actorEmail = 'editorial@nervynoise.com';
   try {
     const auth = await getAuthLazy();
     if (auth.currentUser) {

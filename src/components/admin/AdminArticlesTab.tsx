@@ -4,7 +4,6 @@ import { Eye, Plus, Trash2 } from 'lucide-react';
 import { EDITORIAL_EASE } from '../EditorialMotion';
 import { useAuth } from '../../context/AuthContext';
 import { usePublicationData } from '../../context/PublicationDataContext';
-import { DEMO_ARTICLE_BODIES } from '../../data/demoSeedData';
 import {
   deleteArticle,
   fetchArticleMemberBody,
@@ -165,7 +164,7 @@ export function AdminArticlesTab({
       setLoadingMemberBody(true);
       fetchArticleMemberBody(art.id)
         .then((remote) => {
-          setMemberFullBody(remote || (art.isDemo ? DEMO_ARTICLE_BODIES[art.id] || '' : ''));
+          setMemberFullBody(remote || '');
         })
         .finally(() => setLoadingMemberBody(false));
     }
@@ -317,14 +316,14 @@ export function AdminArticlesTab({
           <h2 className="font-display text-2xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
             Article Workflow
           </h2>
-          <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC]">
+          <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2]">
             Create, edit, preview, schedule, publish, unpublish, and archive editorial pieces.
           </p>
         </div>
         <button
           type="button"
           onClick={startNew}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all min-h-[44px]"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all min-h-[44px]"
         >
           <Plus className="w-4 h-4" aria-hidden="true" /> New Article
         </button>
@@ -333,7 +332,7 @@ export function AdminArticlesTab({
       {feedback && (
         <div
           role="status"
-          className="p-3.5 rounded-xl nn-glass text-[#07524C] dark:text-[#FFC45B] font-display text-xs font-semibold break-words"
+          className="p-3.5 rounded-xl nn-glass text-[#07524C] dark:text-[#C9A24B] font-display text-xs font-semibold break-words"
         >
           {feedback}
         </div>
@@ -359,14 +358,14 @@ export function AdminArticlesTab({
                   ref={previewTriggerRef}
                   type="button"
                   onClick={() => setPreviewArticle(editing)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 text-[#0C1F1E] dark:text-[#E6EFEC] font-display text-xs font-bold hover:border-[#07524C] dark:hover:border-[#FFC45B] active:scale-[0.98] transition-all min-h-[38px]"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 text-[#0C1F1E] dark:text-[#E6EFEC] font-display text-xs font-bold hover:border-[#07524C] dark:hover:border-[#C9A24B] active:scale-[0.98] transition-all min-h-[38px]"
                 >
                   <Eye className="w-3.5 h-3.5" aria-hidden="true" /> Preview
                 </button>
                 <button
                   type="button"
                   onClick={() => setEditing(null)}
-                  className="px-3 py-1.5 rounded-xl font-display text-xs font-bold text-[#465653] dark:text-[#9CB2AC] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC] min-h-[38px]"
+                  className="px-3 py-1.5 rounded-xl font-display text-xs font-bold text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC] min-h-[38px]"
                 >
                   Cancel
                 </button>
@@ -578,7 +577,7 @@ export function AdminArticlesTab({
                     type="checkbox"
                     checked={Boolean(editing.isFiction)}
                     onChange={(e) => setEditing({ ...editing, isFiction: e.target.checked })}
-                    className="w-4 h-4 accent-[#07524C] dark:accent-[#FFC45B]"
+                    className="w-4 h-4 accent-[#07524C] dark:accent-[#C9A24B]"
                   />
                   Fiction Writing (Fiction Desk Catalog)
                 </label>
@@ -642,15 +641,15 @@ export function AdminArticlesTab({
             </div>
 
             {editing.accessTier === 'members' && (
-              <div className="p-4 rounded-xl border-2 border-[#07524C]/70 dark:border-[#FFC45B]/70 bg-[#F6F2EA]/80 dark:bg-[#102826]/80 space-y-2">
+              <div className="p-4 rounded-xl border-2 border-[#07524C]/70 dark:border-[#C9A24B]/70 bg-[#F6F2EA]/80 dark:bg-[#102826]/80 space-y-2">
                 <label
                   htmlFor="art-member-body"
-                  className="block font-display text-xs font-bold uppercase text-[#07524C] dark:text-[#FFC45B]"
+                  className="block font-display text-xs font-bold uppercase text-[#07524C] dark:text-[#C9A24B]"
                 >
                   Full Member-Only Story Body * (Protected in Firestore · Includes opening + complete story)
                 </label>
                 {loadingMemberBody && (
-                  <p className="font-display text-xs text-[#465653] dark:text-[#9CB2AC]">
+                  <p className="font-display text-xs text-[#4E605D] dark:text-[#8FA6A2]">
                     Loading stored member story body...
                   </p>
                 )}
@@ -742,7 +741,7 @@ export function AdminArticlesTab({
                 <h4 className="font-display text-sm font-extrabold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC]">
                   Human &amp; Reader Experience Fields
                 </h4>
-                <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC]">
+                <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2]">
                   Enrich essays with place context, reading moods, author voice notes, behind-the-desk notes, and soundtracks.
                 </p>
               </div>
@@ -774,8 +773,8 @@ export function AdminArticlesTab({
                           key={m}
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-display font-semibold cursor-pointer transition-all ${
                             active
-                              ? 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] border-[#07524C] dark:border-[#FFC45B] shadow-sm'
-                              : 'border-[#0C1F1E]/30 dark:border-white/20 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#FFC45B]'
+                              ? 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] border-[#07524C] dark:border-[#C9A24B] shadow-sm'
+                              : 'border-[#0C1F1E]/30 dark:border-white/20 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#C9A24B]'
                           }`}
                         >
                           <input
@@ -800,7 +799,7 @@ export function AdminArticlesTab({
 
               {/* Author Voice Note ("Before You Read") */}
               <div className="p-4 rounded-xl border border-[#0C1F1E]/18 dark:border-white/10 bg-[#F6F2EA]/75 dark:bg-[#102826]/70 space-y-3">
-                <div className="font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B]">
+                <div className="font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B]">
                   Voice Note (&ldquo;Before You Read&rdquo;)
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -907,7 +906,7 @@ export function AdminArticlesTab({
               {/* Field Notes ("Behind the Desk") */}
               <div className="p-4 rounded-xl border border-[#0C1F1E]/18 dark:border-white/10 bg-[#F6F2EA]/75 dark:bg-[#102826]/70 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B]">
+                  <span className="font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B]">
                     Field Notes (&ldquo;Behind the Desk&rdquo;)
                   </span>
                   <button
@@ -921,7 +920,7 @@ export function AdminArticlesTab({
                         ],
                       })
                     }
-                    className="px-3 py-1.5 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 font-display text-[11px] font-bold uppercase text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#FFC45B] active:scale-[0.98] transition-all"
+                    className="px-3 py-1.5 rounded-xl border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 font-display text-[11px] font-bold uppercase text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#C9A24B] active:scale-[0.98] transition-all"
                   >
                     + Add Field Note
                   </button>
@@ -1022,8 +1021,8 @@ export function AdminArticlesTab({
 
               {/* Editors-Only Pre-Publication QA Checklist */}
               {isEditor && (
-                <div className="p-4 rounded-xl border border-[#07524C]/35 dark:border-[#FFC45B]/35 bg-[#07524C]/8 dark:bg-[#FFC45B]/10 space-y-2">
-                  <div className="font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B]">
+                <div className="p-4 rounded-xl border border-[#07524C]/35 dark:border-[#C9A24B]/35 bg-[#07524C]/8 dark:bg-[#C9A24B]/10 space-y-2">
+                  <div className="font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B]">
                     Editor Pre-Publication QA Sign-Off
                   </div>
                   <div className="flex flex-wrap gap-5 pt-1">
@@ -1050,7 +1049,7 @@ export function AdminArticlesTab({
                               },
                             })
                           }
-                          className="w-4 h-4 accent-[#07524C] dark:accent-[#FFC45B]"
+                          className="w-4 h-4 accent-[#07524C] dark:accent-[#C9A24B]"
                         />
                         {label}
                       </label>
@@ -1063,7 +1062,7 @@ export function AdminArticlesTab({
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-3 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all min-h-[44px]"
+              className="px-6 py-3 rounded-xl bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all min-h-[44px]"
             >
               {saving ? 'Saving...' : 'Save Article'}
             </button>
@@ -1092,7 +1091,7 @@ export function AdminArticlesTab({
               className="max-w-3xl w-full max-h-[85vh] overflow-y-auto nn-card-solid rounded-xl border border-[#0C1F1E]/20 dark:border-white/15 shadow-2xl p-6 sm:p-8 space-y-4"
             >
               <div className="flex items-center justify-between border-b border-[#0C1F1E]/20 dark:border-white/10 pb-3">
-                <span className="font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B]">
+                <span className="font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B]">
                   Editorial Preview · {previewArticle.status}
                 </span>
                 <button
@@ -1111,7 +1110,7 @@ export function AdminArticlesTab({
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                 {previewArticle.title}
               </h2>
-              <p className="font-serif-body text-base sm:text-lg text-[#465653] dark:text-[#9CB2AC] break-words">
+              <p className="font-serif-body text-base sm:text-lg text-[#4E605D] dark:text-[#8FA6A2] break-words">
                 {previewArticle.deck}
               </p>
               <div className="space-y-4 font-serif-body text-base leading-relaxed whitespace-pre-line pt-4 text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
@@ -1134,8 +1133,8 @@ export function AdminArticlesTab({
               onClick={() => setStatusFilter(st)}
               className={`px-3.5 py-1.5 rounded-xl font-display text-xs font-bold uppercase tracking-wider active:scale-[0.98] transition-all min-h-[36px] ${
                 active
-                  ? 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] shadow-sm'
-                  : 'nn-glass text-[#465653] dark:text-[#9CB2AC] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC]'
+                  ? 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] shadow-sm'
+                  : 'nn-glass text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC]'
               }`}
             >
               {st.replace(/_/g, ' ')}
@@ -1159,9 +1158,8 @@ export function AdminArticlesTab({
             <tbody className="divide-y divide-[#0C1F1E]/14 dark:divide-white/10 text-sm">
               {visibleArticles.length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="p-8 text-center font-serif-body text-[#465653] dark:text-[#9CB2AC]">
-                    No articles in Firestore for this filter yet. Use &ldquo;Seed Demonstration
-                    Edition&rdquo; on the Overview tab or click &ldquo;New Article&rdquo;.
+                  <td colSpan={4} className="p-8 text-center font-serif-body text-[#4E605D] dark:text-[#8FA6A2]">
+                    No articles in Firestore for this filter yet. Click &ldquo;New Article&rdquo; above to write and publish your first story.
                   </td>
                 </tr>
               ) : (
@@ -1171,7 +1169,7 @@ export function AdminArticlesTab({
                       <div className="font-display font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
                         {art.title}
                       </div>
-                      <div className="font-display text-xs text-[#465653] dark:text-[#9CB2AC]">
+                      <div className="font-display text-xs text-[#4E605D] dark:text-[#8FA6A2]">
                         {art.departmentSlug} {art.issueNumber ? `· Issue ${art.issueNumber}` : ''}{' '}
                         {art.accessTier === 'members' ? '· Members Only' : ''}
                         {art.isFiction ? ' · Fiction' : ''}
@@ -1182,21 +1180,21 @@ export function AdminArticlesTab({
                       <span
                         className={`inline-block px-2 py-0.5 rounded-md ${
                           art.status === 'published'
-                            ? 'bg-[#07524C]/12 text-[#07524C] dark:bg-[#FFC45B]/15 dark:text-[#FFC45B]'
-                            : 'text-[#465653] dark:text-[#9CB2AC]'
+                            ? 'bg-[#07524C]/12 text-[#07524C] dark:bg-[#C9A24B]/15 dark:text-[#C9A24B]'
+                            : 'text-[#4E605D] dark:text-[#8FA6A2]'
                         }`}
                       >
                         {art.status.replace(/_/g, ' ')}
                       </span>
                     </td>
-                    <td className="p-3.5 font-display text-xs text-[#465653] dark:text-[#9CB2AC]">
+                    <td className="p-3.5 font-display text-xs text-[#4E605D] dark:text-[#8FA6A2]">
                       {art.authorName}
                     </td>
                     <td className="p-3.5 text-right space-x-2 whitespace-nowrap">
                       <button
                         type="button"
                         onClick={() => startEdit(art)}
-                        className="px-2.5 py-1 rounded-lg border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 text-[#0C1F1E] dark:text-[#E6EFEC] font-display text-xs font-semibold hover:border-[#07524C] dark:hover:border-[#FFC45B] active:scale-[0.98] transition-all"
+                        className="px-2.5 py-1 rounded-lg border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 text-[#0C1F1E] dark:text-[#E6EFEC] font-display text-xs font-semibold hover:border-[#07524C] dark:hover:border-[#C9A24B] active:scale-[0.98] transition-all"
                       >
                         Edit
                       </button>
@@ -1204,7 +1202,7 @@ export function AdminArticlesTab({
                         <button
                           type="button"
                           onClick={() => handleQuickStatus(art.id, 'published')}
-                          className="px-2.5 py-1 rounded-lg bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-semibold hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all"
+                          className="px-2.5 py-1 rounded-lg bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-semibold hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] active:scale-[0.98] transition-all"
                         >
                           Publish
                         </button>
@@ -1213,7 +1211,7 @@ export function AdminArticlesTab({
                         <button
                           type="button"
                           onClick={() => handleQuickStatus(art.id, 'draft')}
-                          className="px-2.5 py-1 rounded-lg border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 text-[#0C1F1E] dark:text-[#E6EFEC] font-display text-xs font-semibold hover:border-[#07524C] dark:hover:border-[#FFC45B] active:scale-[0.98] transition-all"
+                          className="px-2.5 py-1 rounded-lg border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 text-[#0C1F1E] dark:text-[#E6EFEC] font-display text-xs font-semibold hover:border-[#07524C] dark:hover:border-[#C9A24B] active:scale-[0.98] transition-all"
                         >
                           Unpublish
                         </button>
@@ -1222,7 +1220,7 @@ export function AdminArticlesTab({
                         <button
                           type="button"
                           onClick={() => handleQuickStatus(art.id, 'archived')}
-                          className="px-2.5 py-1 rounded-lg border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 font-display text-xs font-semibold text-[#465653] dark:text-[#9CB2AC] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC] active:scale-[0.98] transition-all"
+                          className="px-2.5 py-1 rounded-lg border border-[#0C1F1E]/35 dark:border-[#E6EFEC]/30 font-display text-xs font-semibold text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC] active:scale-[0.98] transition-all"
                         >
                           Archive
                         </button>
@@ -1232,7 +1230,7 @@ export function AdminArticlesTab({
                           type="button"
                           aria-label={`Delete ${art.title}`}
                           onClick={() => handleDelete(art.id)}
-                          className="p-1.5 rounded-lg text-[#465653] dark:text-[#9CB2AC] hover:text-[#DC3322] dark:hover:text-[#FF5A45] align-middle transition-colors"
+                          className="p-1.5 rounded-lg text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#DC3322] dark:hover:text-[#FF5A45] align-middle transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                         </button>

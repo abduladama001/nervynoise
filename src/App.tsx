@@ -87,6 +87,9 @@ const EditorPage = lazy(() =>
 const AdminPage = lazy(() =>
   import('./pages/AdminPage').then((m) => ({ default: m.AdminPage }))
 );
+const ReviewPage = lazy(() =>
+  import('./pages/ReviewPage').then((m) => ({ default: m.ReviewPage }))
+);
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -136,32 +139,32 @@ function NotFoundPage() {
         mark="nn"
         eyebrow="404 · Page Not Found"
         title="This dispatch does not exist."
-        description="The page may have moved, been retired in an archive update, or never went to press. Return to the front page, read Issue 01, or search the publication."
+        description="The page may have moved, been retired in an archive update, or never went to press. Return to the front page, browse Issues, or search the publication."
         actionTo="/"
         actionLabel="Return to Front Page"
       />
       <nav aria-label="Recovery links" className="mt-6 sm:mt-8 grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-2.5 sm:gap-3.5">
         <Link
           to="/issues"
-          className="nn-glass nn-card-interactive rounded-xl px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B] underline decoration-[#07524C]/50 dark:decoration-[#FFC45B]/50 underline-offset-4 hover:decoration-[#DC3322] dark:hover:decoration-[#FF5A45] hover:decoration-2 min-h-[44px] inline-flex items-center justify-center"
+          className="nn-glass nn-card-interactive rounded-xl px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B] underline decoration-[#07524C]/50 dark:decoration-[#C9A24B]/50 underline-offset-4 hover:decoration-[#DC3322] dark:hover:decoration-[#FF5A45] hover:decoration-2 min-h-[44px] inline-flex items-center justify-center"
         >
           Issue Archive
         </Link>
         <Link
           to="/stories"
-          className="nn-glass nn-card-interactive rounded-xl px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B] underline decoration-[#07524C]/50 dark:decoration-[#FFC45B]/50 underline-offset-4 hover:decoration-[#DC3322] dark:hover:decoration-[#FF5A45] hover:decoration-2 min-h-[44px] inline-flex items-center justify-center"
+          className="nn-glass nn-card-interactive rounded-xl px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B] underline decoration-[#07524C]/50 dark:decoration-[#C9A24B]/50 underline-offset-4 hover:decoration-[#DC3322] dark:hover:decoration-[#FF5A45] hover:decoration-2 min-h-[44px] inline-flex items-center justify-center"
         >
           All Stories
         </Link>
         <Link
           to="/dispatch"
-          className="nn-glass nn-card-interactive rounded-xl px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B] underline decoration-[#07524C]/50 dark:decoration-[#FFC45B]/50 underline-offset-4 hover:decoration-[#DC3322] dark:hover:decoration-[#FF5A45] hover:decoration-2 min-h-[44px] inline-flex items-center justify-center"
+          className="nn-glass nn-card-interactive rounded-xl px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B] underline decoration-[#07524C]/50 dark:decoration-[#C9A24B]/50 underline-offset-4 hover:decoration-[#DC3322] dark:hover:decoration-[#FF5A45] hover:decoration-2 min-h-[44px] inline-flex items-center justify-center"
         >
           Sunday Dispatch
         </Link>
         <Link
           to="/search"
-          className="nn-glass nn-card-interactive rounded-xl px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B] underline decoration-[#07524C]/50 dark:decoration-[#FFC45B]/50 underline-offset-4 hover:decoration-[#DC3322] dark:hover:decoration-[#FF5A45] hover:decoration-2 min-h-[44px] inline-flex items-center justify-center"
+          className="nn-glass nn-card-interactive rounded-xl px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B] underline decoration-[#07524C]/50 dark:decoration-[#C9A24B]/50 underline-offset-4 hover:decoration-[#DC3322] dark:hover:decoration-[#FF5A45] hover:decoration-2 min-h-[44px] inline-flex items-center justify-center"
         >
           Search Archive
         </Link>
@@ -246,6 +249,7 @@ function AppShell() {
 
                   <Route path="/series" element={<SeriesIndexPage />} />
                   <Route path="/series/:slug" element={<SeriesDetailPage />} />
+                  <Route path="/reviews/:slug" element={<ReviewPage />} />
 
                   <Route path="/contributors" element={<ContributorsIndexPage />} />
                   <Route path="/contributors/:slug" element={<ContributorDetailPage />} />

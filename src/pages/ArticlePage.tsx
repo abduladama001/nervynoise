@@ -5,7 +5,6 @@ import { ArrowLeft, ArrowRight, ArrowUp, BookOpen, Check, Copy, Lock, Printer, R
 import { useAuth } from '../context/AuthContext';
 import { usePublicationData } from '../context/PublicationDataContext';
 import { useTheme } from '../context/ThemeContext';
-import { DEMO_ARTICLE_BODIES } from '../data/demoSeedData';
 import {
   clearReadingProgressForSlug,
   fetchArticleMemberBody,
@@ -41,7 +40,7 @@ import { useHead } from '../components/SeoHead';
 export function ArticlePage() {
   const { slug } = useParams<{ slug: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { user, isActiveMember, isStaff, signInWithGoogle } = useAuth();
+  const { user, isActiveMember, isStaff, isSigningIn, signInWithGoogle } = useAuth();
   const { articles, departments, contributors } = usePublicationData();
   const { readingSize, setReadingSize, readingMeasure, setReadingMeasure } = useTheme();
   const [copied, setCopied] = useState(false);
@@ -132,8 +131,6 @@ export function ArticlePage() {
         if (!active) return;
         if (remoteBody) {
           setMemberBody(remoteBody);
-        } else if (article.isDemo && DEMO_ARTICLE_BODIES[article.id]) {
-          setMemberBody(DEMO_ARTICLE_BODIES[article.id]);
         } else {
           setMemberBody(null);
         }
@@ -299,10 +296,10 @@ export function ArticlePage() {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={progress}
-        className="no-print fixed top-0 left-0 right-0 h-[3px] z-50 bg-[#0C1F1E]/10 dark:bg-[#E6EFEC]/10 pointer-events-none"
+        className="no-print fixed top-0 left-0 right-0 h-[3px] z-50 bg-[#C9D5D1]/70 dark:bg-[#1F3B38]/85 pointer-events-none"
       >
         <div
-          className="h-full w-full bg-[#DC3322] dark:bg-[#FF5A45] origin-left transition-transform duration-150 ease-out"
+          className="h-full w-full bg-[#DC3322] dark:bg-[#C9A24B] origin-left transition-transform duration-150 ease-out"
           style={{ transform: `scaleX(${progress / 100})` }}
         />
       </div>
@@ -321,7 +318,7 @@ export function ArticlePage() {
           >
             {/* Compact Mobile Indicator */}
             <div className="md:hidden flex items-center gap-2 font-mono-tabular text-[11px]">
-              <span className="font-bold text-[#07524C] dark:text-[#FFC45B]">
+              <span className="font-bold text-[#07524C] dark:text-[#C9A24B]">
                 {isFinished ? 'Done' : `${progress}%`}
               </span>
             </div>
@@ -329,19 +326,19 @@ export function ArticlePage() {
             {/* Full Tablet/Desktop Progress Bar */}
             <div className="hidden md:block min-w-[116px]">
               <div className="flex items-baseline justify-between gap-3 font-mono-tabular text-[11px]">
-                <span className="font-bold text-[#07524C] dark:text-[#FFC45B]">
+                <span className="font-bold text-[#07524C] dark:text-[#C9A24B]">
                   {isFinished ? 'Finished' : `${progress}% read`}
                 </span>
-                <span className="text-[#465653] dark:text-[#9CB2AC]">
+                <span className="text-[#4E605D] dark:text-[#8FA6A2]">
                   {isFinished ? `${totalMinutes} min` : `~${minutesLeft} min left`}
                 </span>
               </div>
               <div
                 aria-hidden="true"
-                className="mt-1.5 h-1 w-full rounded-full bg-[#0C1F1E]/18 dark:bg-[#E6EFEC]/18 overflow-hidden"
+                className="mt-1.5 h-1 w-full rounded-full bg-[#C9D5D1] dark:bg-[#1F3B38] overflow-hidden"
               >
                 <div
-                  className="h-full w-full rounded-full bg-[#07524C] dark:bg-[#FFC45B] origin-left transition-transform duration-150"
+                  className="h-full w-full rounded-full bg-[#07524C] dark:bg-[#C9A24B] origin-left transition-transform duration-150"
                   style={{ transform: `scaleX(${progress / 100})` }}
                 />
               </div>
@@ -351,7 +348,7 @@ export function ArticlePage() {
               type="button"
               onClick={scrollToTop}
               aria-label="Return to top of article"
-              className="border-l border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20 pl-2.5 md:pl-3 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#FFC45B] inline-flex items-center gap-1 min-h-[34px]"
+              className="border-l border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20 pl-2.5 md:pl-3 py-1 font-display text-[11px] font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#C9A24B] inline-flex items-center gap-1 min-h-[34px]"
             >
               Top <ArrowUp className="w-3 h-3" aria-hidden="true" />
             </button>
@@ -370,21 +367,21 @@ export function ArticlePage() {
             />
             <div className="flex flex-wrap items-center gap-3">
               {isPaywalled && (
-                <span className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-0.5 bg-[#FFC45B] text-[#0C1F1E] font-display text-[11px] font-bold uppercase tracking-[0.14em]">
+                <span className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-0.5 bg-[#C9A24B] text-[#0C1F1E] font-display text-[11px] font-bold uppercase tracking-[0.14em]">
                   <Lock className="w-3 h-3" aria-hidden="true" />
                   {canReadFullArticle ? 'Member Edition · Unlocked' : 'Fiction Desk · Members Only'}
                 </span>
               )}
               {savedNoticePct !== null && progress < 8 && (
-                <span className="no-print font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#FFC45B]">
+                <span className="no-print font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#C9A24B]">
                   {savedNoticePct >= 95
                     ? 'Previously Completed'
                     : `Previously Read · ${savedNoticePct}%`}
                 </span>
               )}
               {article.isDemo && (
-                <span className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
-                  Demonstration Article
+                <span className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
+                  Preview Edition
                 </span>
               )}
             </div>
@@ -394,11 +391,11 @@ export function ArticlePage() {
             {article.title}
           </h1>
 
-          <p className="mt-2.5 sm:mt-4 font-serif-body text-base sm:text-2xl text-[#465653] dark:text-[#9CB2AC] leading-snug break-words">
+          <p className="mt-2.5 sm:mt-4 font-serif-body text-base sm:text-2xl text-[#4E605D] dark:text-[#8FA6A2] leading-snug break-words">
             {article.deck}
           </p>
 
-          <div className="mt-4 sm:mt-6 pt-4 sm:pt-5 border-t border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+          <div className="mt-4 sm:mt-6 pt-4 sm:pt-5 border-t border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20 space-y-3">
             <MetaLine
               authorName={article.authorName}
               authorSlug={article.authorSlug}
@@ -407,7 +404,7 @@ export function ArticlePage() {
               issueNumber={article.issueNumber}
             />
 
-            <div className="no-print flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap pb-0.5 sm:pb-0">
+            <div className="no-print pt-3 border-t border-[#0C1F1E]/10 dark:border-[#E6EFEC]/10 flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 pb-0.5 sm:pb-0">
               <div className="shrink-0">
                 <SaveForSundayButton slug={article.slug} />
               </div>
@@ -415,27 +412,27 @@ export function ArticlePage() {
                 <button
                   type="button"
                   onClick={handleNativeShare}
-                  className="nn-glass rounded-xl inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-xs font-semibold text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B] transition-colors min-h-[40px] whitespace-nowrap shrink-0"
+                  className="nn-glass rounded-xl inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-xs font-semibold text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B] transition-colors h-[38px] whitespace-nowrap shrink-0"
                 >
-                  <Share2 className="w-3.5 h-3.5" aria-hidden="true" /> Share
+                  <Share2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> Share
                 </button>
               )}
               <button
                 type="button"
                 onClick={handleCopy}
-                className="nn-glass rounded-xl inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-xs font-semibold text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B] transition-colors min-h-[40px] whitespace-nowrap shrink-0"
+                className="nn-glass rounded-xl inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-xs font-semibold text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B] transition-colors h-[38px] whitespace-nowrap shrink-0"
               >
                 {copied ? (
                   <>
                     <Check
-                      className="w-3.5 h-3.5 text-[#07524C] dark:text-[#FFC45B]"
+                      className="w-3.5 h-3.5 shrink-0 text-[#07524C] dark:text-[#C9A24B]"
                       aria-hidden="true"
                     />{' '}
                     Copied
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5" aria-hidden="true" /> Copy Link
+                    <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> Copy Link
                   </>
                 )}
               </button>
@@ -444,7 +441,7 @@ export function ArticlePage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Share via WhatsApp"
-                className="nn-glass rounded-xl inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-xs font-semibold text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B] transition-colors min-h-[40px] whitespace-nowrap shrink-0"
+                className="nn-glass rounded-xl inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-xs font-semibold text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B] transition-colors h-[38px] whitespace-nowrap shrink-0"
               >
                 WhatsApp
               </a>
@@ -453,20 +450,20 @@ export function ArticlePage() {
                 aria-expanded={textMenuOpen}
                 aria-controls="article-text-prefs-panel"
                 onClick={() => setTextMenuOpen((v) => !v)}
-                className={`rounded-xl inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-xs font-semibold transition-colors min-h-[40px] whitespace-nowrap shrink-0 ${
+                className={`rounded-xl inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-xs font-semibold transition-colors h-[38px] whitespace-nowrap shrink-0 ${
                   textMenuOpen
-                    ? 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E]'
-                    : 'nn-glass text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B]'
+                    ? 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E]'
+                    : 'nn-glass text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B]'
                 }`}
               >
-                <Type className="w-3.5 h-3.5" aria-hidden="true" /> Aa Text
+                <Type className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> Aa Text
               </button>
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="nn-glass rounded-xl inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-xs font-semibold text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B] transition-colors min-h-[40px] whitespace-nowrap shrink-0"
+                className="nn-glass rounded-xl inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-xs font-semibold text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B] transition-colors h-[38px] whitespace-nowrap shrink-0"
               >
-                <Printer className="w-3.5 h-3.5" aria-hidden="true" /> Print
+                <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> Print
               </button>
             </div>
           </div>
@@ -484,7 +481,7 @@ export function ArticlePage() {
                 <div className="mt-3 p-3.5 sm:p-4 nn-glass rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-4">
                     <div className="flex items-center gap-1.5">
-                      <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mr-1">
+                      <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mr-1">
                         Size
                       </span>
                       {(['compact', 'standard', 'large'] as const).map((sz) => (
@@ -495,8 +492,8 @@ export function ArticlePage() {
                           onClick={() => setReadingSize(sz)}
                           className={`rounded-lg px-2.5 py-1.5 font-display text-xs font-semibold capitalize min-h-[36px] transition-colors ${
                             readingSize === sz
-                              ? 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E]'
-                              : 'bg-[#F6F2EA]/75 dark:bg-[#102826]/75 text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#FFC45B]'
+                              ? 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E]'
+                              : 'bg-[#F6F2EA]/75 dark:bg-[#102826]/75 text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#C9A24B]'
                           }`}
                         >
                           {sz}
@@ -505,7 +502,7 @@ export function ArticlePage() {
                     </div>
 
                     <div className="flex items-center gap-1.5">
-                      <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mr-1">
+                      <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mr-1">
                         Measure
                       </span>
                       {(['classic', 'wide'] as const).map((measure) => (
@@ -516,8 +513,8 @@ export function ArticlePage() {
                           onClick={() => setReadingMeasure(measure)}
                           className={`rounded-lg px-2.5 py-1.5 font-display text-xs font-semibold capitalize min-h-[36px] transition-colors ${
                             readingMeasure === measure
-                              ? 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E]'
-                              : 'bg-[#F6F2EA]/75 dark:bg-[#102826]/75 text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#FFC45B]'
+                              ? 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E]'
+                              : 'bg-[#F6F2EA]/75 dark:bg-[#102826]/75 text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#C9A24B]'
                           }`}
                         >
                           {measure}
@@ -538,7 +535,7 @@ export function ArticlePage() {
           </AnimatePresence>
 
           {(article.city || (article.moods && article.moods.length > 0)) && (
-            <div className="no-print mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-display text-[#465653] dark:text-[#9CB2AC]">
+            <div className="no-print mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-display text-[#4E605D] dark:text-[#8FA6A2]">
               {article.city && (
                 <Link
                   to={`/stories?city=${encodeURIComponent(article.city)}`}
@@ -584,7 +581,7 @@ export function ArticlePage() {
             />
           </div>
           {(article.imageCredit || article.imageAlt) && (
-            <figcaption className="mt-2.5 flex flex-wrap justify-between gap-2 font-display text-xs text-[#465653] dark:text-[#9CB2AC] break-words">
+            <figcaption className="mt-2.5 flex flex-wrap justify-between gap-2 font-display text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">
               <span>{article.imageAlt}</span>
               {article.imageCredit && <span>Credit: {article.imageCredit}</span>}
             </figcaption>
@@ -601,12 +598,12 @@ export function ArticlePage() {
         {savedNoticePct !== null && savedNoticePct >= 8 && progress < 8 && (
           <div className="no-print mb-5 nn-glass rounded-xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 overflow-hidden min-w-0">
             <div className="flex items-center gap-2.5 min-w-0">
-              <BookOpen className="w-4 h-4 text-[#07524C] dark:text-[#FFC45B] shrink-0" aria-hidden="true" />
+              <BookOpen className="w-4 h-4 text-[#07524C] dark:text-[#C9A24B] shrink-0" aria-hidden="true" />
               <div className="min-w-0">
-                <p className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#FFC45B]">
+                <p className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#C9A24B]">
                   {savedNoticePct >= 95 ? 'Previously Completed' : `Previously Read · ${savedNoticePct}%`}
                 </p>
-                <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] break-words">
+                <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">
                   {savedNoticePct >= 95
                     ? 'You finished this dispatch earlier. Re-read from the top or clear it from your history.'
                     : 'Jump straight back to where you paused or manage your reading progress.'}
@@ -619,7 +616,7 @@ export function ArticlePage() {
                   <button
                     type="button"
                     onClick={() => scrollToSavedProgress(savedNoticePct)}
-                    className="rounded-xl px-3.5 py-2 bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-[11px] font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] transition-colors min-h-[36px] whitespace-nowrap"
+                    className="rounded-xl px-3.5 py-2 bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-[11px] font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] transition-colors min-h-[36px] whitespace-nowrap"
                   >
                     Resume at {savedNoticePct}% →
                   </button>
@@ -629,7 +626,7 @@ export function ArticlePage() {
                       markArticleCompleted(article.slug);
                       setSavedNoticePct(100);
                     }}
-                    className="nn-glass rounded-xl px-3 py-2 font-display text-[11px] font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B] transition-colors min-h-[36px] whitespace-nowrap"
+                    className="nn-glass rounded-xl px-3 py-2 font-display text-[11px] font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B] transition-colors min-h-[36px] whitespace-nowrap"
                   >
                     Mark Read
                   </button>
@@ -641,7 +638,7 @@ export function ArticlePage() {
                   clearReadingProgressForSlug(article.slug);
                   setSavedNoticePct(null);
                 }}
-                className="nn-glass rounded-xl inline-flex items-center gap-1 px-3 py-2 font-display text-[11px] font-semibold text-[#465653] dark:text-[#9CB2AC] hover:text-[#DC3322] dark:hover:text-[#FF5A45] transition-colors min-h-[36px] whitespace-nowrap"
+                className="nn-glass rounded-xl inline-flex items-center gap-1 px-3 py-2 font-display text-[11px] font-semibold text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#DC3322] dark:hover:text-[#FF5A45] transition-colors min-h-[36px] whitespace-nowrap"
               >
                 <RotateCcw className="w-3 h-3" aria-hidden="true" />
                 Reset
@@ -691,10 +688,10 @@ export function ArticlePage() {
           {/* References */}
           {article.references && article.references.length > 0 && (
             <section className="mt-8 pt-6 border-t border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20">
-              <h2 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC] mb-3">
+              <h2 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2] mb-3">
                 Notes &amp; References
               </h2>
-              <ol className="list-decimal list-inside space-y-1.5 font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] break-words">
+              <ol className="list-decimal list-inside space-y-1.5 font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] break-words">
                 {article.references.map((ref, idx) => (
                   <li key={idx}>{ref}</li>
                 ))}
@@ -707,14 +704,14 @@ export function ArticlePage() {
           <ScrollCard>
           <section
             aria-label="Fiction Desk membership paywall"
-            className="no-print mt-6 nn-glass rounded-xl border-2 border-[#07524C] dark:border-[#FFC45B] p-4 sm:p-9 space-y-4 sm:space-y-5 shadow-lg overflow-hidden min-w-0"
+            className="no-print mt-6 nn-glass rounded-xl border-2 border-[#07524C] dark:border-[#C9A24B] p-4 sm:p-9 space-y-4 sm:space-y-5 shadow-lg overflow-hidden min-w-0"
           >
             <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 pb-3">
-              <span className="inline-flex items-center gap-2 rounded-lg px-2.5 py-0.5 bg-[#FFC45B] text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.14em]">
+              <span className="inline-flex items-center gap-2 rounded-lg px-2.5 py-0.5 bg-[#C9A24B] text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.14em]">
                 <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 Fiction Desk · Member Edition
               </span>
-              <span className="font-mono-tabular text-[11px] uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC]">
+              <span className="font-mono-tabular text-[11px] uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2]">
                 Full Story Protected
               </span>
             </div>
@@ -723,7 +720,7 @@ export function ArticlePage() {
               <h2 className="font-display font-extrabold text-xl sm:text-3xl text-[#0C1F1E] dark:text-[#E6EFEC] leading-tight break-words">
                 Read the rest of this story with a Fiction Desk membership.
               </h2>
-              <p className="font-serif-body text-sm sm:text-base text-[#465653] dark:text-[#9CB2AC] leading-relaxed break-words">
+              <p className="font-serif-body text-sm sm:text-base text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed break-words">
                 Our reporting and cultural criticism remain free to read. Original Nigerian short
                 stories and serialized fiction are funded directly by member subscriptions.
               </p>
@@ -735,9 +732,10 @@ export function ArticlePage() {
                   <button
                     type="button"
                     onClick={signInWithGoogle}
-                    className="rounded-xl px-5 py-3 bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.14em] hover:bg-[#0C1F1E] hover:text-[#F6F2EA] dark:hover:bg-[#E6EFEC] dark:hover:text-[#0C1F1E] shadow-sm transition-all active:scale-[0.98] min-h-[44px]"
+                    disabled={isSigningIn}
+                    className="rounded-xl px-5 py-3 bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.14em] hover:bg-[#0C1F1E] hover:text-[#F6F2EA] dark:hover:bg-[#E6EFEC] dark:hover:text-[#0C1F1E] shadow-sm transition-all active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed min-h-[44px]"
                   >
-                    Sign In with Google
+                    {isSigningIn ? 'Opening Google Sign-In...' : 'Sign In with Google'}
                   </button>
                   <Link
                     to="/account"
@@ -754,15 +752,15 @@ export function ArticlePage() {
                   >
                     Unlock Fiction Membership →
                   </Link>
-                  <span className="font-display text-xs text-[#465653] dark:text-[#9CB2AC] break-all max-w-full">
+                  <span className="font-display text-xs text-[#4E605D] dark:text-[#8FA6A2] break-all max-w-full">
                     Signed in as {user.email} (Free Reader)
                   </span>
                 </>
               )}
             </div>
 
-            <div className="pt-3 border-t border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 flex items-start sm:items-center gap-2 text-xs font-display text-[#465653] dark:text-[#9CB2AC] min-w-0">
-              <ShieldCheck className="w-4 h-4 text-[#07524C] dark:text-[#FFC45B] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+            <div className="pt-3 border-t border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 flex items-start sm:items-center gap-2 text-xs font-display text-[#4E605D] dark:text-[#8FA6A2] min-w-0">
+              <ShieldCheck className="w-4 h-4 text-[#07524C] dark:text-[#C9A24B] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
               <span className="min-w-0 break-words">
                 Already subscribed?{' '}
                 <Link to="/account" className="editorial-link font-bold">
@@ -787,7 +785,7 @@ export function ArticlePage() {
 
         {/* Tags */}
         {article.tags && article.tags.length > 0 && (
-          <div className="no-print mt-10 pt-6 border-t border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-display text-[#465653] dark:text-[#9CB2AC]">
+          <div className="no-print mt-10 pt-6 border-t border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-display text-[#4E605D] dark:text-[#8FA6A2]">
             <span className="uppercase tracking-[0.14em] font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
               Topics:
             </span>
@@ -805,7 +803,7 @@ export function ArticlePage() {
 
         {/* End-of-Article Share Prompt */}
         <div className="no-print mt-8 pt-6 border-t border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-          <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC]">
+          <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2]">
             Pass This Essay On
           </span>
           <div className="flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap pb-0.5 sm:pb-0">
@@ -813,7 +811,7 @@ export function ArticlePage() {
               <button
                 type="button"
                 onClick={handleNativeShare}
-                className="rounded-xl inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] shadow-sm transition-colors min-h-[40px] whitespace-nowrap shrink-0"
+                className="rounded-xl inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] shadow-sm transition-colors min-h-[40px] whitespace-nowrap shrink-0"
               >
                 <Share2 className="w-3.5 h-3.5" aria-hidden="true" /> Share
               </button>
@@ -821,7 +819,7 @@ export function ArticlePage() {
             <button
               type="button"
               onClick={handleCopy}
-              className="nn-glass rounded-xl inline-flex items-center gap-1.5 px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B] transition-colors min-h-[40px] whitespace-nowrap shrink-0"
+              className="nn-glass rounded-xl inline-flex items-center gap-1.5 px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B] transition-colors min-h-[40px] whitespace-nowrap shrink-0"
             >
               {copied ? 'Link Copied' : 'Copy Link'}
             </button>
@@ -829,7 +827,7 @@ export function ArticlePage() {
               href={`https://wa.me/?text=${encodeURIComponent(`${article.title} — ${shareUrl}`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="nn-glass rounded-xl inline-flex items-center px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B] transition-colors min-h-[40px] whitespace-nowrap shrink-0"
+              className="nn-glass rounded-xl inline-flex items-center px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B] transition-colors min-h-[40px] whitespace-nowrap shrink-0"
             >
               WhatsApp
             </a>
@@ -837,7 +835,7 @@ export function ArticlePage() {
               href={`https://x.com/intent/tweet?text=${encodeURIComponent(article.title)}&url=${encodeURIComponent(shareUrl)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="nn-glass rounded-xl inline-flex items-center px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B] transition-colors min-h-[40px] whitespace-nowrap shrink-0"
+              className="nn-glass rounded-xl inline-flex items-center px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B] transition-colors min-h-[40px] whitespace-nowrap shrink-0"
             >
               Share on X
             </a>
@@ -848,18 +846,18 @@ export function ArticlePage() {
         {contributor && (
           <ScrollCard>
             <div className="mt-8 sm:mt-10 p-4 sm:p-6 nn-card-solid nn-card-interactive rounded-xl border border-[#0C1F1E]/10 dark:border-white/10 overflow-hidden min-w-0">
-              <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+              <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
                 About the Writer
               </span>
               <h3 className="mt-1 font-display text-lg font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                 <Link
                   to={`/contributors/${contributor.slug}`}
-                  className="hover:text-[#07524C] dark:hover:text-[#FFC45B]"
+                  className="hover:text-[#07524C] dark:hover:text-[#C9A24B]"
                 >
                   {contributor.name}
                 </Link>
               </h3>
-              <p className="text-xs font-display text-[#465653] dark:text-[#9CB2AC] break-words">
+              <p className="text-xs font-display text-[#4E605D] dark:text-[#8FA6A2] break-words">
                 {contributor.roleTitle}
               </p>
               <p className="mt-2 font-serif-body text-sm text-[#0C1F1E]/85 dark:text-[#E6EFEC]/85 break-words">
@@ -881,10 +879,10 @@ export function ArticlePage() {
                   to={`/stories/${prevArticle.slug}`}
                   className="group block h-full nn-glass nn-card-interactive rounded-xl p-4 overflow-hidden min-w-0"
                 >
-                  <span className="inline-flex items-center gap-1.5 font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC]">
+                  <span className="inline-flex items-center gap-1.5 font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2]">
                     <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> Previous Story
                   </span>
-                  <p className="mt-1.5 font-display font-bold text-sm sm:text-base text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#FFC45B] break-words">
+                  <p className="mt-1.5 font-display font-bold text-sm sm:text-base text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#C9A24B] break-words">
                     {prevArticle.title}
                   </p>
                 </Link>
@@ -898,10 +896,10 @@ export function ArticlePage() {
                   to={`/stories/${nextArticle.slug}`}
                   className="group block h-full nn-glass nn-card-interactive rounded-xl p-4 overflow-hidden min-w-0"
                 >
-                  <span className="inline-flex items-center gap-1.5 font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC]">
+                  <span className="inline-flex items-center gap-1.5 font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2]">
                     Next Story <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   </span>
-                  <p className="mt-1.5 font-display font-bold text-sm sm:text-base text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#FFC45B] break-words">
+                  <p className="mt-1.5 font-display font-bold text-sm sm:text-base text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#C9A24B] break-words">
                     {nextArticle.title}
                   </p>
                 </Link>
@@ -916,7 +914,7 @@ export function ArticlePage() {
             <h3 className="font-display text-lg sm:text-xl font-bold text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
               Get Nervy Noise in your inbox
             </h3>
-            <p className="mt-1 mb-4 font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] break-words">
+            <p className="mt-1 mb-4 font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] break-words">
               New essays, cultural criticism, and curated magazine editions.
             </p>
             <NewsletterForm compact compactOnMobile showCadenceSelector />
@@ -932,7 +930,7 @@ export function ArticlePage() {
         >
           <div className="flex flex-wrap items-baseline justify-between gap-3 sm:gap-4 mb-5 sm:mb-8">
             <div>
-              <p className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+              <p className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
                 Keep Reading
               </p>
               <h2
@@ -963,7 +961,7 @@ export function ArticlePage() {
                 key={rel.id}
                 className="w-[86vw] max-w-[350px] sm:w-[340px] md:w-auto md:max-w-none snap-start shrink-0 flex flex-col"
               >
-                <span className="mb-2 pb-1 border-b border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+                <span className="mb-2 pb-1 border-b border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
                   {reason}
                 </span>
                 <StoryCard

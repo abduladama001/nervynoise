@@ -102,6 +102,8 @@ export function AccountPage({
     isStaff,
     authReady,
     authError,
+    isSigningIn,
+    clearAuthError,
     signInWithGoogle,
     logout,
     refreshMembership,
@@ -540,11 +542,11 @@ export function AccountPage({
     {
       id: 'dark',
       label: 'Dark (Deep Petrol)',
-      subtitle: 'Low-glare #071716 night canvas with #102826 cards and #FFC45B marigold links.',
+      subtitle: 'Low-glare #071716 night canvas with #102826 cards and #C9A24B marigold links.',
       icon: Moon,
       previewBg: 'bg-[#071716] border-[#E6EFEC]/20',
       previewInk: 'text-[#E6EFEC]',
-      previewAccent: 'bg-[#FFC45B] text-[#0C1F1E]',
+      previewAccent: 'bg-[#C9A24B] text-[#0C1F1E]',
     },
     {
       id: 'system',
@@ -553,7 +555,7 @@ export function AccountPage({
       icon: Monitor,
       previewBg:
         theme === 'dark'
-          ? 'bg-[#102826] border-[#FFC45B]/30'
+          ? 'bg-[#102826] border-[#C9A24B]/30'
           : 'bg-[#F6F2EA] border-[#07524C]/30',
       previewInk: theme === 'dark' ? 'text-[#E6EFEC]' : 'text-[#0C1F1E]',
       previewAccent: 'bg-[#DC3322] text-[#FFFFFF]',
@@ -563,7 +565,7 @@ export function AccountPage({
   const renderSignInGate = (contextCopy: string) => (
     <div className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-8 items-start">
       <section className="md:col-span-6 nn-glass rounded-xl p-5 sm:p-8 space-y-5 sm:space-y-6 overflow-hidden min-w-0">
-        <div className="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#FFC45B]">
+        <div className="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#C9A24B]">
           <UserCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
           Verified Google Reader Sign-In
         </div>
@@ -578,17 +580,26 @@ export function AccountPage({
         <button
           type="button"
           onClick={signInWithGoogle}
-          className="w-full rounded-xl py-3.5 bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-[0.98] min-h-[44px]"
+          disabled={isSigningIn}
+          className="w-full rounded-xl py-3.5 bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed min-h-[44px]"
         >
-          Sign In with Google
+          {isSigningIn ? 'Opening Google Sign-In...' : 'Sign In with Google'}
         </button>
         {authError && (
-          <p
+          <div
             role="alert"
-            className="rounded-xl px-3 py-2 bg-[#DC3322] text-[#FFFFFF] font-display text-xs font-bold break-words"
+            className="rounded-xl px-3 py-2 bg-[#DC3322] text-[#FFFFFF] font-display text-xs font-bold break-words flex items-start justify-between gap-2"
           >
-            {authError}
-          </p>
+            <span>{authError}</span>
+            <button
+              type="button"
+              onClick={clearAuthError}
+              aria-label="Dismiss sign-in error"
+              className="shrink-0 underline underline-offset-2 opacity-90 hover:opacity-100"
+            >
+              Dismiss
+            </button>
+          </div>
         )}
       </section>
 
@@ -599,12 +610,12 @@ export function AccountPage({
           onClick={() => setTiersExpanded((v) => !v)}
           className="md:hidden w-full flex items-center justify-between gap-2 text-left min-h-[44px]"
         >
-          <span className="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#FFC45B] min-w-0">
+          <span className="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#C9A24B] min-w-0">
             <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span className="truncate">Fiction Desk Membership Tiers ({plans.length})</span>
           </span>
           <ChevronDown
-            className={`w-4 h-4 shrink-0 text-[#07524C] dark:text-[#FFC45B] transition-transform duration-200 ${
+            className={`w-4 h-4 shrink-0 text-[#07524C] dark:text-[#C9A24B] transition-transform duration-200 ${
               tiersExpanded ? 'rotate-180' : ''
             }`}
             aria-hidden="true"
@@ -612,7 +623,7 @@ export function AccountPage({
         </button>
 
         <div className={`${tiersExpanded ? 'block mt-4' : 'hidden md:block'} space-y-5 sm:space-y-6`}>
-          <div className="hidden md:flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#FFC45B]">
+          <div className="hidden md:flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#C9A24B]">
             <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
             Fiction Desk Membership Tiers
           </div>
@@ -623,19 +634,19 @@ export function AccountPage({
                   <h3 className="font-display font-bold text-base text-[#0C1F1E] dark:text-[#E6EFEC]">
                     {p.label}
                   </h3>
-                  <span className="font-mono-tabular text-xs font-bold text-[#07524C] dark:text-[#FFC45B]">
+                  <span className="font-mono-tabular text-xs font-bold text-[#07524C] dark:text-[#C9A24B]">
                     {p.ngnDisplay} · {p.usdDisplay}
                   </span>
                 </div>
-                <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] break-words">
+                <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] break-words">
                   {p.description}
                 </p>
               </div>
             ))}
           </div>
-          <div className="pt-4 border-t border-[#0C1F1E]/18 dark:border-white/10 flex items-start gap-2.5 text-xs font-serif-body text-[#465653] dark:text-[#9CB2AC]">
+          <div className="pt-4 border-t border-[#0C1F1E]/18 dark:border-white/10 flex items-start gap-2.5 text-xs font-serif-body text-[#4E605D] dark:text-[#8FA6A2]">
             <ShieldCheck
-              className="w-4 h-4 text-[#07524C] dark:text-[#FFC45B] shrink-0 mt-0.5"
+              className="w-4 h-4 text-[#07524C] dark:text-[#C9A24B] shrink-0 mt-0.5"
               aria-hidden="true"
             />
             <span>
@@ -658,7 +669,7 @@ export function AccountPage({
       <EchoReveal immediate distance={10}>
         <header className="pb-5 sm:pb-6 border-b border-[#0C1F1E]/18 dark:border-[#E6EFEC]/20 flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1.5 sm:space-y-2 min-w-0">
-            <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+            <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
               Settings &amp; Reader Account
             </p>
             <h1 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
@@ -666,7 +677,7 @@ export function AccountPage({
                 ? `${user.displayName?.split(' ')[0] || 'Your'} Desk & Preferences`
                 : 'Settings & Reader Desk'}
             </h1>
-            <p className="font-serif-body text-sm sm:text-lg text-[#465653] dark:text-[#9CB2AC] max-w-2xl leading-relaxed">
+            <p className="font-serif-body text-sm sm:text-lg text-[#4E605D] dark:text-[#8FA6A2] max-w-2xl leading-relaxed">
               Adjust light or dark theme, reading typography, Fiction Desk membership, newsletter
               cadence, and your synced reading shelf.
             </p>
@@ -677,7 +688,7 @@ export function AccountPage({
               {isStaff && (
                 <Link
                   to="/admin"
-                  className="nn-glass nn-card-interactive rounded-xl px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B] min-h-[42px] inline-flex items-center"
+                  className="nn-glass nn-card-interactive rounded-xl px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B] min-h-[42px] inline-flex items-center"
                 >
                   Editorial Console
                 </Link>
@@ -695,10 +706,11 @@ export function AccountPage({
             <button
               type="button"
               onClick={signInWithGoogle}
-              className="rounded-xl inline-flex items-center gap-2 px-5 py-2.5 bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-[0.98] min-h-[42px]"
+              disabled={isSigningIn}
+              className="rounded-xl inline-flex items-center gap-2 px-5 py-2.5 bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed min-h-[42px]"
             >
               <UserCheck className="w-4 h-4" aria-hidden="true" />
-              Sign In with Google
+              {isSigningIn ? 'Opening Google Sign-In...' : 'Sign In with Google'}
             </button>
           )}
         </header>
@@ -723,7 +735,7 @@ export function AccountPage({
               } ${
                 active
                   ? 'text-[#F6F2EA] dark:text-[#0C1F1E]'
-                  : 'nn-glass text-[#0C1F1E]/85 dark:text-[#E6EFEC]/85 hover:text-[#07524C] dark:hover:text-[#FFC45B]'
+                  : 'nn-glass text-[#0C1F1E]/85 dark:text-[#E6EFEC]/85 hover:text-[#07524C] dark:hover:text-[#C9A24B]'
               }`}
             >
               {active && (
@@ -731,7 +743,7 @@ export function AccountPage({
                   layoutId="settings-active-tab"
                   transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
                   aria-hidden="true"
-                  className="absolute inset-0 z-0 rounded-xl bg-[#07524C] dark:bg-[#FFC45B] shadow-sm"
+                  className="absolute inset-0 z-0 rounded-xl bg-[#07524C] dark:bg-[#C9A24B] shadow-sm"
                 />
               )}
               <Icon className="relative z-10 w-4 h-4 shrink-0" aria-hidden="true" />
@@ -755,7 +767,7 @@ export function AccountPage({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#0C1F1E]/15 dark:border-white/10">
                     <div>
-                      <p className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#FFC45B]">
+                      <p className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#C9A24B]">
                         Color Mode
                       </p>
                       <h2
@@ -765,7 +777,7 @@ export function AccountPage({
                         Display Theme
                       </h2>
                     </div>
-                    <span className="font-display text-xs font-semibold text-[#465653] dark:text-[#9CB2AC]">
+                    <span className="font-display text-xs font-semibold text-[#4E605D] dark:text-[#8FA6A2]">
                       Active: {theme === 'dark' ? 'Deep Petrol' : 'Petrol Mist'}
                     </span>
                   </div>
@@ -782,8 +794,8 @@ export function AccountPage({
                           aria-pressed={selected}
                           className={`text-left rounded-xl p-4 border-2 transition-all active:scale-[0.98] space-y-3 overflow-hidden min-w-0 ${
                             selected
-                              ? 'border-[#07524C] dark:border-[#FFC45B] bg-[#E7EEEB]/90 dark:bg-[#102826]/90 shadow-md'
-                              : 'border-[#0C1F1E]/18 dark:border-white/10 bg-[#F6F2EA]/75 dark:bg-[#102826]/55 hover:border-[#07524C]/55 dark:hover:border-[#FFC45B]/55'
+                              ? 'border-[#07524C] dark:border-[#C9A24B] bg-[#E7EEEB]/90 dark:bg-[#102826]/90 shadow-md'
+                              : 'border-[#0C1F1E]/18 dark:border-white/10 bg-[#F6F2EA]/75 dark:bg-[#102826]/55 hover:border-[#07524C]/55 dark:hover:border-[#C9A24B]/55'
                           }`}
                         >
                           <div
@@ -803,12 +815,12 @@ export function AccountPage({
                               </span>
                               {selected && (
                                 <Check
-                                  className="w-4 h-4 text-[#07524C] dark:text-[#FFC45B] shrink-0"
+                                  className="w-4 h-4 text-[#07524C] dark:text-[#C9A24B] shrink-0"
                                   aria-hidden="true"
                                 />
                               )}
                             </div>
-                            <p className="mt-1 font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] leading-snug break-words">
+                            <p className="mt-1 font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] leading-snug break-words">
                               {opt.subtitle}
                             </p>
                           </div>
@@ -823,7 +835,7 @@ export function AccountPage({
                       <p className="font-display text-sm font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
                         Reduce Interface Motion
                       </p>
-                      <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC]">
+                      <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2]">
                         Simplifies page transitions, drawer slides, and scroll reveal animations.
                       </p>
                     </div>
@@ -834,7 +846,7 @@ export function AccountPage({
                       onClick={() => setReduceMotion(!reduceMotion)}
                       className={`rounded-xl px-4 py-2 font-display text-xs font-bold uppercase tracking-wider border transition-all min-h-[40px] ${
                         reduceMotion
-                          ? 'bg-[#07524C] text-[#F6F2EA] border-[#07524C] dark:bg-[#FFC45B] dark:text-[#0C1F1E] dark:border-[#FFC45B]'
+                          ? 'bg-[#07524C] text-[#F6F2EA] border-[#07524C] dark:bg-[#C9A24B] dark:text-[#0C1F1E] dark:border-[#C9A24B]'
                           : 'nn-glass text-[#0C1F1E] dark:text-[#E6EFEC]'
                       }`}
                     >
@@ -849,7 +861,7 @@ export function AccountPage({
                   className="lg:col-span-5 nn-glass rounded-xl p-5 sm:p-8 space-y-5 sm:space-y-6 overflow-hidden min-w-0"
                 >
                   <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#0C1F1E]/15 dark:border-white/10">
-                    <div className="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#FFC45B]">
+                    <div className="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#C9A24B]">
                       <Type className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <h2 id="settings-reading-heading">Reading Typography</h2>
                     </div>
@@ -859,7 +871,7 @@ export function AccountPage({
                         resetPreferences();
                         setSettingsMsg('Display and reading settings restored to Petrol Mist defaults.');
                       }}
-                      className="inline-flex items-center gap-1 font-display text-xs font-semibold text-[#465653] dark:text-[#9CB2AC] hover:text-[#07524C] dark:hover:text-[#FFC45B]"
+                      className="inline-flex items-center gap-1 font-display text-xs font-semibold text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#07524C] dark:hover:text-[#C9A24B]"
                     >
                       <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                       Reset
@@ -887,8 +899,8 @@ export function AccountPage({
                             aria-pressed={active}
                             className={`rounded-xl px-3 py-2.5 text-center border transition-all min-h-[44px] ${
                               active
-                                ? 'bg-[#07524C] text-[#F6F2EA] border-[#07524C] dark:bg-[#FFC45B] dark:text-[#0C1F1E] dark:border-[#FFC45B]'
-                                : 'border-[#0C1F1E]/20 dark:border-white/15 bg-[#F6F2EA]/75 dark:bg-[#102826]/65 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#FFC45B]'
+                                ? 'bg-[#07524C] text-[#F6F2EA] border-[#07524C] dark:bg-[#C9A24B] dark:text-[#0C1F1E] dark:border-[#C9A24B]'
+                                : 'border-[#0C1F1E]/20 dark:border-white/15 bg-[#F6F2EA]/75 dark:bg-[#102826]/65 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#C9A24B]'
                             }`}
                           >
                             <span className="block font-display text-xs font-bold">{sz.label}</span>
@@ -921,8 +933,8 @@ export function AccountPage({
                             aria-pressed={active}
                             className={`rounded-xl px-3 py-2.5 font-display text-xs font-bold border transition-all min-h-[44px] ${
                               active
-                                ? 'bg-[#07524C] text-[#F6F2EA] border-[#07524C] dark:bg-[#FFC45B] dark:text-[#0C1F1E] dark:border-[#FFC45B]'
-                                : 'border-[#0C1F1E]/20 dark:border-white/15 bg-[#F6F2EA]/75 dark:bg-[#102826]/65 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#FFC45B]'
+                                ? 'bg-[#07524C] text-[#F6F2EA] border-[#07524C] dark:bg-[#C9A24B] dark:text-[#0C1F1E] dark:border-[#C9A24B]'
+                                : 'border-[#0C1F1E]/20 dark:border-white/15 bg-[#F6F2EA]/75 dark:bg-[#102826]/65 text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] dark:hover:border-[#C9A24B]'
                             }`}
                           >
                             {m.label}
@@ -934,7 +946,7 @@ export function AccountPage({
 
                   {/* Live Typography Preview */}
                   <div className="nn-card-solid rounded-xl p-4 border border-[#0C1F1E]/15 dark:border-white/10 space-y-2 overflow-hidden min-w-0">
-                    <span className="font-display text-[11px] font-bold uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B]">
+                    <span className="font-display text-[11px] font-bold uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B]">
                       Live Reading Sample
                     </span>
                     <p className="nn-prose-body font-serif-body leading-relaxed text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
@@ -948,7 +960,7 @@ export function AccountPage({
               {settingsMsg && (
                 <p
                   role="status"
-                  className="nn-glass rounded-xl px-4 py-3 font-display text-xs font-bold text-[#07524C] dark:text-[#FFC45B] break-words"
+                  className="nn-glass rounded-xl px-4 py-3 font-display text-xs font-bold text-[#07524C] dark:text-[#C9A24B] break-words"
                 >
                   {settingsMsg}
                 </p>
@@ -969,23 +981,23 @@ export function AccountPage({
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#0C1F1E]/18 dark:border-white/10">
                     <h2
                       id="account-profile-heading"
-                      className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]"
+                      className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]"
                     >
                       Reader Identity
                     </h2>
-                    <span className="font-mono-tabular text-xs uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC]">
+                    <span className="font-mono-tabular text-xs uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2]">
                       Role: {role.replace(/_/g, ' ')}
                     </span>
                   </div>
 
                   <div className="space-y-1">
-                    <p className="font-display text-xs font-bold uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC]">
+                    <p className="font-display text-xs font-bold uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2]">
                       Verified Email
                     </p>
                     <p className="font-display font-bold text-sm text-[#0C1F1E] dark:text-[#E6EFEC] break-all">
                       {user.email}
                     </p>
-                    <p className="font-mono-tabular text-xs text-[#465653] dark:text-[#9CB2AC] break-all">
+                    <p className="font-mono-tabular text-xs text-[#4E605D] dark:text-[#8FA6A2] break-all">
                       Account ID: {user.uid}
                     </p>
                   </div>
@@ -1012,14 +1024,14 @@ export function AccountPage({
                     <button
                       type="submit"
                       disabled={profileSaving}
-                      className="rounded-xl px-4 py-2.5 bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-[0.98] min-h-[42px]"
+                      className="rounded-xl px-4 py-2.5 bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-[0.98] min-h-[42px]"
                     >
                       {profileSaving ? 'Saving...' : 'Save Display Name'}
                     </button>
                     {profileMsg && (
                       <p
                         role="status"
-                        className="font-display text-xs font-bold text-[#07524C] dark:text-[#FFC45B]"
+                        className="font-display text-xs font-bold text-[#07524C] dark:text-[#C9A24B]"
                       >
                         {profileMsg}
                       </p>
@@ -1028,18 +1040,18 @@ export function AccountPage({
                 </section>
 
                 <aside className="lg:col-span-6 nn-glass-strong rounded-xl p-6 sm:p-8 space-y-5 overflow-hidden min-w-0">
-                  <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+                  <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
                     Account Summary
                   </p>
                   <div className="divide-y divide-[#0C1F1E]/15 dark:divide-white/10 text-sm">
                     <div className="py-3 flex items-center justify-between gap-3">
-                      <span className="font-display text-[#465653] dark:text-[#9CB2AC]">
+                      <span className="font-display text-[#4E605D] dark:text-[#8FA6A2]">
                         Fiction Desk Status
                       </span>
                       <button
                         type="button"
                         onClick={() => setActiveTab('membership')}
-                        className="font-display font-bold text-[#07524C] dark:text-[#FFC45B] hover:underline"
+                        className="font-display font-bold text-[#07524C] dark:text-[#C9A24B] hover:underline"
                       >
                         {isActiveMember
                           ? membership?.tier === 'patron'
@@ -1049,37 +1061,37 @@ export function AccountPage({
                       </button>
                     </div>
                     <div className="py-3 flex items-center justify-between gap-3">
-                      <span className="font-display text-[#465653] dark:text-[#9CB2AC]">
+                      <span className="font-display text-[#4E605D] dark:text-[#8FA6A2]">
                         Sunday Dispatch
                       </span>
                       <button
                         type="button"
                         onClick={() => setActiveTab('newsletter')}
-                        className="font-display font-bold text-[#07524C] dark:text-[#FFC45B] hover:underline"
+                        className="font-display font-bold text-[#07524C] dark:text-[#C9A24B] hover:underline"
                       >
                         {newsletterOptIn ? cadence.replace(/_/g, ' ') : 'Paused'} →
                       </button>
                     </div>
                     <div className="py-3 flex items-center justify-between gap-3">
-                      <span className="font-display text-[#465653] dark:text-[#9CB2AC]">
+                      <span className="font-display text-[#4E605D] dark:text-[#8FA6A2]">
                         Display Appearance
                       </span>
                       <button
                         type="button"
                         onClick={() => setActiveTab('appearance')}
-                        className="font-display font-bold text-[#07524C] dark:text-[#FFC45B] hover:underline"
+                        className="font-display font-bold text-[#07524C] dark:text-[#C9A24B] hover:underline"
                       >
                         {theme === 'dark' ? 'Dark Mode' : 'Light Mode'} →
                       </button>
                     </div>
                     <div className="py-3 flex items-center justify-between gap-3">
-                      <span className="font-display text-[#465653] dark:text-[#9CB2AC]">
+                      <span className="font-display text-[#4E605D] dark:text-[#8FA6A2]">
                         Saved Bookmarks
                       </span>
                       <button
                         type="button"
                         onClick={() => setActiveTab('shelf')}
-                        className="font-display font-bold text-[#07524C] dark:text-[#FFC45B] hover:underline"
+                        className="font-display font-bold text-[#07524C] dark:text-[#C9A24B] hover:underline"
                       >
                         {savedArticles.length} saved →
                       </button>
@@ -1101,7 +1113,7 @@ export function AccountPage({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#0C1F1E]/18 dark:border-white/10">
                     <div>
-                      <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+                      <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
                         Fiction Desk Membership
                       </span>
                       <h2
@@ -1119,7 +1131,7 @@ export function AccountPage({
                     <button
                       type="button"
                       onClick={() => void refreshMembership()}
-                      className="nn-glass nn-card-interactive rounded-xl inline-flex items-center gap-1.5 px-3 py-2 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#FFC45B] dark:hover:text-[#FFC45B] min-h-[38px]"
+                      className="nn-glass nn-card-interactive rounded-xl inline-flex items-center gap-1.5 px-3 py-2 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:border-[#07524C] hover:text-[#07524C] dark:hover:border-[#C9A24B] dark:hover:text-[#C9A24B] min-h-[38px]"
                     >
                       <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
                       Refresh Status
@@ -1127,9 +1139,9 @@ export function AccountPage({
                   </div>
 
                   {membership ? (
-                    <div className="p-4 rounded-xl border border-[#07524C]/45 dark:border-[#FFC45B]/45 bg-[#E7EEEB]/80 dark:bg-[#102826]/80 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-display">
+                    <div className="p-4 rounded-xl border border-[#07524C]/45 dark:border-[#C9A24B]/45 bg-[#E7EEEB]/80 dark:bg-[#102826]/80 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-display">
                       <div>
-                        <span className="block text-[#465653] dark:text-[#9CB2AC] uppercase text-[10px]">
+                        <span className="block text-[#4E605D] dark:text-[#8FA6A2] uppercase text-[10px]">
                           Status
                         </span>
                         <strong className="uppercase text-[#0C1F1E] dark:text-[#E6EFEC]">
@@ -1137,7 +1149,7 @@ export function AccountPage({
                         </strong>
                       </div>
                       <div>
-                        <span className="block text-[#465653] dark:text-[#9CB2AC] uppercase text-[10px]">
+                        <span className="block text-[#4E605D] dark:text-[#8FA6A2] uppercase text-[10px]">
                           Tier
                         </span>
                         <strong className="uppercase text-[#0C1F1E] dark:text-[#E6EFEC]">
@@ -1145,7 +1157,7 @@ export function AccountPage({
                         </strong>
                       </div>
                       <div>
-                        <span className="block text-[#465653] dark:text-[#9CB2AC] uppercase text-[10px]">
+                        <span className="block text-[#4E605D] dark:text-[#8FA6A2] uppercase text-[10px]">
                           Source
                         </span>
                         <strong className="uppercase text-[#0C1F1E] dark:text-[#E6EFEC]">
@@ -1153,7 +1165,7 @@ export function AccountPage({
                         </strong>
                       </div>
                       <div>
-                        <span className="block text-[#465653] dark:text-[#9CB2AC] uppercase text-[10px]">
+                        <span className="block text-[#4E605D] dark:text-[#8FA6A2] uppercase text-[10px]">
                           Valid Until
                         </span>
                         <strong className="font-mono-tabular text-[#0C1F1E] dark:text-[#E6EFEC]">
@@ -1162,7 +1174,7 @@ export function AccountPage({
                       </div>
                     </div>
                   ) : (
-                    <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] leading-relaxed">
+                    <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed">
                       You currently have free reader access to all journalism, reviews, and opening
                       fiction teasers. Upgrade to unlock full original Nigerian fiction dispatches.
                     </p>
@@ -1183,8 +1195,8 @@ export function AccountPage({
                             aria-pressed={selected}
                             className={`text-left rounded-xl p-4 border-2 transition-all duration-150 active:scale-[0.98] overflow-hidden min-w-0 ${
                               selected
-                                ? 'border-[#07524C] dark:border-[#FFC45B] bg-[#E7EEEB]/90 dark:bg-[#102826]/90 shadow-md'
-                                : 'border-[#0C1F1E]/20 dark:border-white/15 bg-[#F6F2EA]/75 dark:bg-[#102826]/55 hover:border-[#07524C]/60 dark:hover:border-[#FFC45B]/60'
+                                ? 'border-[#07524C] dark:border-[#C9A24B] bg-[#E7EEEB]/90 dark:bg-[#102826]/90 shadow-md'
+                                : 'border-[#0C1F1E]/20 dark:border-white/15 bg-[#F6F2EA]/75 dark:bg-[#102826]/55 hover:border-[#07524C]/60 dark:hover:border-[#C9A24B]/60'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2">
@@ -1193,15 +1205,15 @@ export function AccountPage({
                               </span>
                               {selected && (
                                 <Check
-                                  className="w-3.5 h-3.5 text-[#07524C] dark:text-[#FFC45B] shrink-0"
+                                  className="w-3.5 h-3.5 text-[#07524C] dark:text-[#C9A24B] shrink-0"
                                   aria-hidden="true"
                                 />
                               )}
                             </div>
-                            <div className="mt-1.5 font-mono-tabular text-sm font-bold text-[#07524C] dark:text-[#FFC45B]">
+                            <div className="mt-1.5 font-mono-tabular text-sm font-bold text-[#07524C] dark:text-[#C9A24B]">
                               {p.ngnDisplay}
                             </div>
-                            <div className="font-mono-tabular text-[11px] text-[#465653] dark:text-[#9CB2AC]">
+                            <div className="font-mono-tabular text-[11px] text-[#4E605D] dark:text-[#8FA6A2]">
                               or {p.usdDisplay}
                             </div>
                           </button>
@@ -1217,7 +1229,7 @@ export function AccountPage({
                             type="button"
                             disabled={checkoutBusy !== null}
                             onClick={() => void handleCheckout('paystack')}
-                            className="rounded-xl inline-flex items-center gap-2 px-5 py-3 bg-[#DC3322] text-[#FFFFFF] font-display text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#07524C] hover:text-[#F6F2EA] dark:hover:bg-[#FFC45B] dark:hover:text-[#0C1F1E] shadow-sm transition-all active:scale-[0.98] disabled:opacity-50 min-h-[44px]"
+                            className="rounded-xl inline-flex items-center gap-2 px-5 py-3 bg-[#DC3322] text-[#FFFFFF] font-display text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#07524C] hover:text-[#F6F2EA] dark:hover:bg-[#C9A24B] dark:hover:text-[#0C1F1E] shadow-sm transition-all active:scale-[0.98] disabled:opacity-50 min-h-[44px]"
                           >
                             <CreditCard className="w-4 h-4" aria-hidden="true" />
                             {checkoutBusy === 'paystack'
@@ -1230,7 +1242,7 @@ export function AccountPage({
                             type="button"
                             disabled={checkoutBusy !== null}
                             onClick={() => void handleCheckout('stripe')}
-                            className="nn-glass nn-card-interactive rounded-xl inline-flex items-center gap-2 px-5 py-3 border-[#07524C] dark:border-[#FFC45B] text-[#07524C] dark:text-[#FFC45B] font-display text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#07524C] hover:text-[#F6F2EA] dark:hover:bg-[#FFC45B] dark:hover:text-[#0C1F1E] disabled:opacity-50 min-h-[44px]"
+                            className="nn-glass nn-card-interactive rounded-xl inline-flex items-center gap-2 px-5 py-3 border-[#07524C] dark:border-[#C9A24B] text-[#07524C] dark:text-[#C9A24B] font-display text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#07524C] hover:text-[#F6F2EA] dark:hover:bg-[#C9A24B] dark:hover:text-[#0C1F1E] disabled:opacity-50 min-h-[44px]"
                           >
                             <CreditCard className="w-4 h-4" aria-hidden="true" />
                             {checkoutBusy === 'stripe'
@@ -1245,7 +1257,7 @@ export function AccountPage({
                           <p className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#0C1F1E] dark:text-[#E6EFEC]">
                             Editorial Reader Pass Mode
                           </p>
-                          <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] leading-relaxed break-words">
+                          <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed break-words">
                             Online card checkout is currently paused. Editors can activate your{' '}
                             <span className="font-semibold text-[#0C1F1E] dark:text-[#E6EFEC]">
                               {plans.find((p) => p.id === selectedPlanId)?.label || 'Fiction Desk'}
@@ -1255,7 +1267,7 @@ export function AccountPage({
                         </div>
                         <Link
                           to="/contact"
-                          className="rounded-xl inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-[0.98] min-h-[40px]"
+                          className="rounded-xl inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-[0.98] min-h-[40px]"
                         >
                           Request Pass <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                         </Link>
@@ -1265,7 +1277,7 @@ export function AccountPage({
                     {checkoutMsg && (
                       <p
                         role="status"
-                        className="font-display text-xs font-semibold text-[#07524C] dark:text-[#FFC45B] break-words"
+                        className="font-display text-xs font-semibold text-[#07524C] dark:text-[#C9A24B] break-words"
                       >
                         {checkoutMsg}
                       </p>
@@ -1292,12 +1304,12 @@ export function AccountPage({
                     onClick={() => setFictionDrawerOpen((v) => !v)}
                     className="md:hidden w-full flex items-center justify-between gap-2 text-left min-h-[44px]"
                   >
-                    <span className="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B] min-w-0">
+                    <span className="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B] min-w-0">
                       <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span className="truncate">Fiction Desk Dispatches ({fictionStories.length})</span>
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 shrink-0 text-[#07524C] dark:text-[#FFC45B] transition-transform duration-200 ${
+                      className={`w-4 h-4 shrink-0 text-[#07524C] dark:text-[#C9A24B] transition-transform duration-200 ${
                         fictionDrawerOpen ? 'rotate-180' : ''
                       }`}
                       aria-hidden="true"
@@ -1306,7 +1318,7 @@ export function AccountPage({
 
                   <div className={`${fictionDrawerOpen ? 'block' : 'hidden md:block'} space-y-4 sm:space-y-5`}>
                     <div className="flex items-center justify-between gap-2">
-                      <div className="hidden md:flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+                      <div className="hidden md:flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
                         <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
                         Fiction Desk Dispatches
                       </div>
@@ -1326,7 +1338,7 @@ export function AccountPage({
                         : 'Member-Only Original Fiction'}
                     </h2>
                     {fictionStories.length === 0 ? (
-                      <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC]">
+                      <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2]">
                         New serialized fiction stories will appear here as editors publish to the
                         Fiction Desk.
                       </p>
@@ -1335,14 +1347,14 @@ export function AccountPage({
                         {fictionStories.map((story) => (
                           <div key={story.id} className="py-3.5 first:pt-0 last:pb-0 space-y-1">
                             <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-display font-bold uppercase tracking-[0.14em]">
-                              <span className="text-[#07524C] dark:text-[#FFC45B]">
+                              <span className="text-[#07524C] dark:text-[#C9A24B]">
                                 {story.franchise || 'Fiction Desk'}
                               </span>
                               <span
                                 className={
                                   isActiveMember || isStaff
-                                    ? 'rounded-md px-2 py-0.5 bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E]'
-                                    : 'rounded-md px-2 py-0.5 bg-[#FFC45B] text-[#0C1F1E]'
+                                    ? 'rounded-md px-2 py-0.5 bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E]'
+                                    : 'rounded-md px-2 py-0.5 bg-[#C9A24B] text-[#0C1F1E]'
                                 }
                               >
                                 {isActiveMember || isStaff ? 'Full Access' : 'Preview + Member Wall'}
@@ -1350,11 +1362,11 @@ export function AccountPage({
                             </div>
                             <Link
                               to={`/stories/${story.slug}`}
-                              className="block font-display font-bold text-base text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#FFC45B] break-words"
+                              className="block font-display font-bold text-base text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#C9A24B] break-words"
                             >
                               {story.title}
                             </Link>
-                            <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] line-clamp-2 break-words">
+                            <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] line-clamp-2 break-words">
                               {story.deck}
                             </p>
                           </div>
@@ -1375,7 +1387,7 @@ export function AccountPage({
                 aria-labelledby="account-newsletter-heading"
                 className="max-w-3xl nn-glass rounded-xl p-6 sm:p-8 space-y-5 overflow-hidden min-w-0"
               >
-                <div className="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+                <div className="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
                   <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
                   Newsletter &amp; Email Dispatch Control
                 </div>
@@ -1388,7 +1400,7 @@ export function AccountPage({
 
                 {subscriptions.length > 0 && (
                   <div className="p-4 nn-card-solid rounded-xl border border-[#0C1F1E]/14 dark:border-white/10 space-y-2 overflow-hidden min-w-0">
-                    <p className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC]">
+                    <p className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2]">
                       Synced Dispatch Records ({subscriptions.length})
                     </p>
                     <div className="divide-y divide-[#0C1F1E]/12 dark:divide-white/10">
@@ -1401,14 +1413,14 @@ export function AccountPage({
                             {sub.email}
                           </span>
                           <div className="flex items-center gap-2 shrink-0">
-                            <span className="text-[#465653] dark:text-[#9CB2AC] capitalize">
+                            <span className="text-[#4E605D] dark:text-[#8FA6A2] capitalize">
                               {(sub.cadence || 'sunday_dispatch').replace(/_/g, ' ')}
                             </span>
                             <span
                               className={`rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
                                 sub.status === 'active'
-                                  ? 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E]'
-                                  : 'bg-[#0C1F1E]/12 dark:bg-white/12 text-[#465653] dark:text-[#9CB2AC]'
+                                  ? 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E]'
+                                  : 'bg-[#0C1F1E]/12 dark:bg-white/12 text-[#4E605D] dark:text-[#8FA6A2]'
                               }`}
                             >
                               {sub.status}
@@ -1439,7 +1451,7 @@ export function AccountPage({
                       type="checkbox"
                       checked={newsletterOptIn}
                       onChange={(e) => setNewsletterOptIn(e.target.checked)}
-                      className="mt-1 accent-[#07524C] dark:accent-[#FFC45B] w-4 h-4 rounded shrink-0"
+                      className="mt-1 accent-[#07524C] dark:accent-[#C9A24B] w-4 h-4 rounded shrink-0"
                     />
                     <span className="break-words">
                       Keep my email ({user.email}) subscribed to Nervy Noise dispatches (untick to
@@ -1450,14 +1462,14 @@ export function AccountPage({
                   <button
                     type="submit"
                     disabled={prefSaving}
-                    className="rounded-xl px-5 py-2.5 bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-[0.98] min-h-[44px]"
+                    className="rounded-xl px-5 py-2.5 bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#DC3322] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-[0.98] min-h-[44px]"
                   >
                     {prefSaving ? 'Updating...' : 'Save Dispatch Preferences'}
                   </button>
                   {prefMsg && (
                     <p
                       role="status"
-                      className="font-display text-xs font-bold text-[#07524C] dark:text-[#FFC45B]"
+                      className="font-display text-xs font-bold text-[#07524C] dark:text-[#C9A24B]"
                     >
                       {prefMsg}
                     </p>
@@ -1473,7 +1485,7 @@ export function AccountPage({
               <section aria-labelledby="account-history-heading" className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+                    <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
                       Reading Progress {library?.readingProgress ? '· Cloud Synced' : '· Active on Device'}
                     </p>
                     <h2
@@ -1493,7 +1505,7 @@ export function AccountPage({
 
                 {readingHistoryItems.length === 0 ? (
                   <div className="nn-glass rounded-xl p-5 sm:p-6 overflow-hidden min-w-0">
-                    <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC]">
+                    <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2]">
                       Open any essay or issue chapter and scroll through it—your exact reading position
                       and completion milestones will appear here automatically.
                     </p>
@@ -1507,14 +1519,14 @@ export function AccountPage({
                           <div className="h-full nn-glass nn-card-interactive rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 overflow-hidden min-w-0">
                             <div className="space-y-2.5 min-w-0">
                               <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-display font-bold uppercase tracking-[0.14em]">
-                                <span className="text-[#07524C] dark:text-[#FFC45B] truncate">
+                                <span className="text-[#07524C] dark:text-[#C9A24B] truncate">
                                   {art.departmentSlug.replace(/-/g, ' ')}
                                 </span>
                                 <span
                                   className={`font-mono-tabular rounded-md px-1.5 py-0.5 shrink-0 ${
                                     finished
-                                      ? 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E]'
-                                      : 'bg-[#FFC45B] text-[#0C1F1E]'
+                                      ? 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E]'
+                                      : 'bg-[#C9A24B] text-[#0C1F1E]'
                                   }`}
                                 >
                                   {finished ? 'Completed' : `${entry.percent}% read`}
@@ -1523,7 +1535,7 @@ export function AccountPage({
                               <h3 className="font-display font-bold text-base sm:text-lg text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                                 <Link
                                   to={`/stories/${art.slug}?resume=1`}
-                                  className="hover:text-[#07524C] dark:hover:text-[#FFC45B]"
+                                  className="hover:text-[#07524C] dark:hover:text-[#C9A24B]"
                                 >
                                   {art.title}
                                 </Link>
@@ -1533,7 +1545,7 @@ export function AccountPage({
                                 className="h-1.5 w-full rounded-full bg-[#0C1F1E]/14 dark:bg-white/14 overflow-hidden"
                               >
                                 <div
-                                  className="h-full rounded-full bg-[#07524C] dark:bg-[#FFC45B] transition-all duration-200"
+                                  className="h-full rounded-full bg-[#07524C] dark:bg-[#C9A24B] transition-all duration-200"
                                   style={{ width: `${entry.percent}%` }}
                                 />
                               </div>
@@ -1542,7 +1554,7 @@ export function AccountPage({
                             <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#0C1F1E]/15 dark:border-white/10">
                               <Link
                                 to={finished ? `/stories/${art.slug}` : `/stories/${art.slug}?resume=1`}
-                                className="inline-flex items-center gap-1 font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B] hover:underline"
+                                className="inline-flex items-center gap-1 font-display text-xs font-bold uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B] hover:underline"
                               >
                                 {finished ? 'Read Again →' : 'Continue Reading →'}
                               </Link>
@@ -1551,7 +1563,7 @@ export function AccountPage({
                                   <button
                                     type="button"
                                     onClick={() => markArticleCompleted(art.slug)}
-                                    className="font-display text-[11px] font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#FFC45B]"
+                                    className="font-display text-[11px] font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#C9A24B]"
                                   >
                                     Mark Done
                                   </button>
@@ -1560,7 +1572,7 @@ export function AccountPage({
                                   type="button"
                                   onClick={() => clearReadingProgressForSlug(art.slug)}
                                   aria-label={`Clear reading progress for ${art.title}`}
-                                  className="font-display text-[11px] font-semibold text-[#465653] dark:text-[#9CB2AC] hover:text-[#DC3322] dark:hover:text-[#FF5A45]"
+                                  className="font-display text-[11px] font-semibold text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#DC3322] dark:hover:text-[#FF5A45]"
                                 >
                                   Clear
                                 </button>
@@ -1577,7 +1589,7 @@ export function AccountPage({
               <section aria-labelledby="account-shelf-heading" className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+                    <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
                       Reading Shelf {library ? '· Cloud Synced' : '· Saved on This Device'}
                     </p>
                     <h2
@@ -1614,11 +1626,11 @@ export function AccountPage({
                           <div className="h-full nn-glass nn-card-interactive rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 sm:gap-4 overflow-hidden min-w-0">
                             <div className="space-y-2 min-w-0">
                               <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-display font-bold uppercase tracking-[0.14em]">
-                                <span className="text-[#07524C] dark:text-[#FFC45B] truncate">
+                                <span className="text-[#07524C] dark:text-[#C9A24B] truncate">
                                   {art.departmentSlug.replace(/-/g, ' ')}
                                 </span>
                                 {typeof pct === 'number' && pct >= 5 && (
-                                  <span className="font-mono-tabular rounded-md px-1.5 py-0.5 bg-[#FFC45B] text-[#0C1F1E] shrink-0">
+                                  <span className="font-mono-tabular rounded-md px-1.5 py-0.5 bg-[#C9A24B] text-[#0C1F1E] shrink-0">
                                     {pct >= 95 ? 'Finished' : `${pct}% read`}
                                   </span>
                                 )}
@@ -1626,12 +1638,12 @@ export function AccountPage({
                               <h3 className="font-display font-bold text-lg text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                                 <Link
                                   to={`/stories/${art.slug}`}
-                                  className="hover:text-[#07524C] dark:hover:text-[#FFC45B]"
+                                  className="hover:text-[#07524C] dark:hover:text-[#C9A24B]"
                                 >
                                   {art.title}
                                 </Link>
                               </h3>
-                              <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] line-clamp-2 break-words">
+                              <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] line-clamp-2 break-words">
                                 {art.deck}
                               </p>
                             </div>
@@ -1639,7 +1651,7 @@ export function AccountPage({
                             <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#0C1F1E]/18 dark:border-white/10">
                               <Link
                                 to={`/stories/${art.slug}`}
-                                className="inline-flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#FFC45B]"
+                                className="inline-flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#C9A24B]"
                               >
                                 <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
                                 Read Story
@@ -1648,7 +1660,7 @@ export function AccountPage({
                                 type="button"
                                 onClick={() => void handleRemoveBookmark(art.slug)}
                                 aria-label={`Remove ${art.title} from reading shelf`}
-                                className="inline-flex items-center gap-1 font-display text-xs font-semibold text-[#465653] dark:text-[#9CB2AC] hover:text-[#DC3322] dark:hover:text-[#FF5A45]"
+                                className="inline-flex items-center gap-1 font-display text-xs font-semibold text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#DC3322] dark:hover:text-[#FF5A45]"
                               >
                                 <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                                 Remove
@@ -1666,7 +1678,7 @@ export function AccountPage({
               <section aria-labelledby="account-quotes-heading" className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+                    <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
                       Marginalia Highlights
                     </p>
                     <h2
@@ -1680,7 +1692,7 @@ export function AccountPage({
 
                 {savedQuotes.length === 0 ? (
                   <div className="nn-glass rounded-xl p-5 sm:p-6 overflow-hidden min-w-0">
-                    <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC]">
+                    <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2]">
                       Select any memorable sentence while reading an essay and tap{' '}
                       <strong className="text-[#0C1F1E] dark:text-[#E6EFEC]">Save Line</strong> to
                       collect your favorite passages here.
@@ -1692,12 +1704,12 @@ export function AccountPage({
                       <EchoItem key={entry.id}>
                         <article className="h-full nn-card-solid rounded-xl border border-[#0C1F1E]/15 dark:border-white/10 p-4 sm:p-5 flex flex-col justify-between gap-3 overflow-hidden min-w-0">
                           <div className="space-y-2 min-w-0">
-                            <div className="flex items-center justify-between gap-2 text-[11px] font-display font-bold uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B]">
+                            <div className="flex items-center justify-between gap-2 text-[11px] font-display font-bold uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B]">
                               <span className="inline-flex items-center gap-1.5">
                                 <Quote className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                                 Passage
                               </span>
-                              <time className="font-mono-tabular text-[#465653] dark:text-[#9CB2AC]">
+                              <time className="font-mono-tabular text-[#4E605D] dark:text-[#8FA6A2]">
                                 {entry.savedAt.slice(0, 10)}
                               </time>
                             </div>
@@ -1706,7 +1718,7 @@ export function AccountPage({
                             </blockquote>
                             <Link
                               to={`/stories/${entry.slug}`}
-                              className="inline-block font-display text-xs font-bold text-[#07524C] dark:text-[#FFC45B] hover:underline break-words"
+                              className="inline-block font-display text-xs font-bold text-[#07524C] dark:text-[#C9A24B] hover:underline break-words"
                             >
                               From: {entry.title} →
                             </Link>
@@ -1716,7 +1728,7 @@ export function AccountPage({
                             <button
                               type="button"
                               onClick={() => void handleCopyQuote(entry)}
-                              className="inline-flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#FFC45B] min-h-[38px]"
+                              className="inline-flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#0C1F1E] dark:text-[#E6EFEC] hover:text-[#07524C] dark:hover:text-[#C9A24B] min-h-[38px]"
                             >
                               {copiedQuoteId === entry.id ? (
                                 <>
@@ -1734,7 +1746,7 @@ export function AccountPage({
                               type="button"
                               onClick={() => handleRemoveQuote(entry.id)}
                               aria-label={`Remove saved quote from ${entry.title}`}
-                              className="inline-flex items-center gap-1 font-display text-xs font-semibold text-[#465653] dark:text-[#9CB2AC] hover:text-[#DC3322] dark:hover:text-[#FF5A45] min-h-[38px]"
+                              className="inline-flex items-center gap-1 font-display text-xs font-semibold text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#DC3322] dark:hover:text-[#FF5A45] min-h-[38px]"
                             >
                               <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                               Remove
@@ -1753,7 +1765,7 @@ export function AccountPage({
                   <h3 className="font-display text-base font-bold text-[#0C1F1E] dark:text-[#E6EFEC]">
                     Reading History &amp; Privacy Controls
                   </h3>
-                  <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC]">
+                  <p className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2]">
                     Download a copy of your saved reading shelf and preferences, or clear cached
                     reading progress stored on this browser.
                   </p>
@@ -1773,7 +1785,7 @@ export function AccountPage({
                     <button
                       type="button"
                       onClick={() => setConfirmClearLocal(true)}
-                      className="rounded-xl px-4 py-2.5 border border-[#0C1F1E]/30 dark:border-white/20 font-display text-xs font-bold uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC] hover:border-[#DC3322] hover:text-[#0C1F1E] dark:hover:border-[#FF5A45] dark:hover:text-[#E6EFEC] min-h-[40px]"
+                      className="rounded-xl px-4 py-2.5 border border-[#0C1F1E]/30 dark:border-white/20 font-display text-xs font-bold uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2] hover:border-[#DC3322] hover:text-[#0C1F1E] dark:hover:border-[#FF5A45] dark:hover:text-[#E6EFEC] min-h-[40px]"
                     >
                       Clear Local Cache
                     </button>
@@ -1801,7 +1813,7 @@ export function AccountPage({
               {settingsMsg && (
                 <p
                   role="status"
-                  className="nn-glass rounded-xl px-4 py-3 font-display text-xs font-bold text-[#07524C] dark:text-[#FFC45B] break-words"
+                  className="nn-glass rounded-xl px-4 py-3 font-display text-xs font-bold text-[#07524C] dark:text-[#C9A24B] break-words"
                 >
                   {settingsMsg}
                 </p>

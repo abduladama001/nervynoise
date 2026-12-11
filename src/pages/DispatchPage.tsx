@@ -67,17 +67,17 @@ export function DispatchPage() {
       <EchoReveal immediate>
         <header className="pb-5 sm:pb-8 border-b border-[#0C1F1E]/25 dark:border-[#E6EFEC]/25">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+            <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
               Editorial Newsletter
             </p>
-            <span className="hidden sm:inline font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+            <span className="hidden sm:inline font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
               Direct Dispatch · Syncs with Reader Account
             </span>
           </div>
           <h1 className="mt-1.5 sm:mt-2 font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-[#0C1F1E] dark:text-[#E6EFEC]">
             The Sunday Dispatch
           </h1>
-          <p className="mt-2 sm:mt-3 font-serif-body text-base sm:text-lg text-[#465653] dark:text-[#9CB2AC] max-w-2xl leading-relaxed">
+          <p className="mt-2 sm:mt-3 font-serif-body text-base sm:text-lg text-[#4E605D] dark:text-[#8FA6A2] max-w-2xl leading-relaxed">
             One sharp letter every Sunday morning: new reported essays, one score from The Verdict,
             open Reader Dilemmas, and immediate notice when numbered magazine issues drop.
           </p>
@@ -116,7 +116,7 @@ export function DispatchPage() {
                     layoutId="dispatch-mobile-tab"
                     transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-xl bg-[#07524C] dark:bg-[#FFC45B] shadow-sm z-0"
+                    className="absolute inset-0 rounded-xl bg-[#07524C] dark:bg-[#C9A24B] shadow-sm z-0"
                   />
                 )}
                 <span className="relative z-10">{t.label}</span>
@@ -148,7 +148,7 @@ export function DispatchPage() {
               >
                 Get the Sunday note before the noise starts.
               </h2>
-              <p className="font-serif-body text-sm sm:text-base text-[#465653] dark:text-[#9CB2AC] leading-relaxed break-words">
+              <p className="font-serif-body text-sm sm:text-base text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed break-words">
                 Choose how often you want to hear from the desk. Zero ad trackers, zero third-party
                 list sharing.
               </p>
@@ -202,11 +202,11 @@ export function DispatchPage() {
             } md:col-span-5 nn-glass rounded-xl p-5 sm:p-7 lg:p-8 space-y-5 sm:space-y-6 overflow-hidden min-w-0`}
           >
             <div className="flex items-center justify-between gap-2 pb-3 sm:pb-4 border-b border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18">
-              <span className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+              <span className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
                 <Mail className="w-3.5 h-3.5" aria-hidden="true" /> Inside a Sunday Note
               </span>
-              <span className="font-mono-tabular text-xs text-[#465653] dark:text-[#9CB2AC]">
-                Preview · Demo Copy
+              <span className="font-mono-tabular text-xs text-[#4E605D] dark:text-[#8FA6A2]">
+                Sunday · 8:00 AM WAT
               </span>
             </div>
 
@@ -220,18 +220,18 @@ export function DispatchPage() {
             <ol className="space-y-4 sm:space-y-5 divide-y divide-[#0C1F1E]/18 dark:divide-[#E6EFEC]/18">
               {leadArticle && (
                 <li className="pt-1 sm:pt-2 space-y-1 min-w-0">
-                  <span className="font-mono-tabular text-[11px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+                  <span className="font-mono-tabular text-[11px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
                     01 · Lead Essay
                   </span>
                   <h3 className="font-display font-bold text-base text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                     <Link
                       to={`/stories/${leadArticle.slug}`}
-                      className="hover:text-[#07524C] dark:hover:text-[#FFC45B] transition-colors"
+                      className="hover:text-[#07524C] dark:hover:text-[#C9A24B] transition-colors"
                     >
                       {leadArticle.title}
                     </Link>
                   </h3>
-                  <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] leading-relaxed line-clamp-2 sm:line-clamp-none break-words">
+                  <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed line-clamp-2 sm:line-clamp-none break-words">
                     {leadArticle.deck}
                   </p>
                 </li>
@@ -239,18 +239,18 @@ export function DispatchPage() {
 
               {latestReview && (
                 <li className="pt-3.5 sm:pt-4 space-y-1 min-w-0">
-                  <span className="inline-block font-mono-tabular text-[11px] font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded-md bg-[#FFC45B] text-[#0C1F1E]">
+                  <span className="inline-block font-mono-tabular text-[11px] font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded-md bg-[#C9A24B] text-[#0C1F1E]">
                     02 · The Verdict Score ({latestReview.score.toFixed(1)}/10)
                   </span>
                   <h3 className="font-display font-bold text-base text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                     <Link
-                      to="/the-verdict"
-                      className="hover:text-[#07524C] dark:hover:text-[#FFC45B] transition-colors"
+                      to={`/reviews/${latestReview.slug}`}
+                      className="hover:text-[#07524C] dark:hover:text-[#C9A24B] transition-colors"
                     >
                       {latestReview.title}
                     </Link>
                   </h3>
-                  <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] leading-relaxed line-clamp-2 sm:line-clamp-none break-words">
+                  <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed line-clamp-2 sm:line-clamp-none break-words">
                     {latestReview.verdictSummary}
                   </p>
                 </li>
@@ -258,18 +258,18 @@ export function DispatchPage() {
 
               {latestIssue && (
                 <li className="pt-3.5 sm:pt-4 space-y-1 min-w-0">
-                  <span className="font-mono-tabular text-[11px] font-bold uppercase tracking-[0.14em] text-[#465653] dark:text-[#9CB2AC]">
+                  <span className="font-mono-tabular text-[11px] font-bold uppercase tracking-[0.14em] text-[#4E605D] dark:text-[#8FA6A2]">
                     03 · Magazine Shelf
                   </span>
                   <h3 className="font-display font-bold text-base text-[#0C1F1E] dark:text-[#E6EFEC] break-words">
                     <Link
                       to={`/issues/${latestIssue.number}`}
-                      className="hover:text-[#07524C] dark:hover:text-[#FFC45B] transition-colors"
+                      className="hover:text-[#07524C] dark:hover:text-[#C9A24B] transition-colors"
                     >
                       Issue {String(latestIssue.number).padStart(2, '0')}: {latestIssue.title}
                     </Link>
                   </h3>
-                  <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] leading-relaxed break-words">
+                  <p className="font-serif-body text-sm text-[#4E605D] dark:text-[#8FA6A2] leading-relaxed break-words">
                     {latestIssue.theme} — available in the online reader and as a downloadable PDF.
                   </p>
                 </li>
@@ -299,7 +299,7 @@ export function DispatchPage() {
             className="md:hidden w-full flex items-center justify-between gap-3 nn-glass rounded-xl px-4 py-3 text-left min-h-[48px]"
           >
             <div>
-              <span className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+              <span className="block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
                 Dispatch Receipts · Saved in This Browser
               </span>
               <span className="font-display font-bold text-base text-[#0C1F1E] dark:text-[#E6EFEC]">
@@ -307,7 +307,7 @@ export function DispatchPage() {
               </span>
             </div>
             <ChevronDown
-              className={`w-4 h-4 text-[#07524C] dark:text-[#FFC45B] transition-transform duration-200 ${
+              className={`w-4 h-4 text-[#07524C] dark:text-[#C9A24B] transition-transform duration-200 ${
                 localSignupsOpen ? 'rotate-180' : ''
               }`}
               aria-hidden="true"
@@ -315,7 +315,7 @@ export function DispatchPage() {
           </button>
 
           <div className="hidden md:block">
-            <p className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
+            <p className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#C9A24B]">
               Dispatch Receipts · Saved in This Browser
             </p>
             <h2
@@ -355,14 +355,14 @@ export function DispatchPage() {
                 <EchoItem key={sub.id}>
                   <div className="nn-glass rounded-xl p-4 sm:p-5 space-y-1.5 h-full overflow-hidden min-w-0">
                     <div className="flex items-center justify-between gap-2 text-[10px] font-display font-bold uppercase tracking-[0.14em]">
-                      <span className="text-[#07524C] dark:text-[#FFC45B]">
+                      <span className="text-[#07524C] dark:text-[#C9A24B]">
                         {sub.cadence === 'issue_alerts'
                           ? 'Issue Alerts Only'
                           : sub.cadence === 'fiction_drops'
                             ? 'Fiction Drops'
                             : 'Sunday Dispatch'}
                       </span>
-                      <span className="text-[#465653] dark:text-[#9CB2AC]">
+                      <span className="text-[#4E605D] dark:text-[#8FA6A2]">
                         {sub.provider === 'webhook'
                           ? 'Provider Synced'
                           : sub.firestoreSaved
@@ -374,11 +374,11 @@ export function DispatchPage() {
                       {sub.email}
                     </p>
                     {sub.name && (
-                      <p className="font-display text-xs text-[#465653] dark:text-[#9CB2AC] break-words">
+                      <p className="font-display text-xs text-[#4E605D] dark:text-[#8FA6A2] break-words">
                         {sub.name}
                       </p>
                     )}
-                    <p className="font-mono-tabular text-[11px] text-[#465653] dark:text-[#9CB2AC]">
+                    <p className="font-mono-tabular text-[11px] text-[#4E605D] dark:text-[#8FA6A2]">
                       Confirmed {sub.createdAt.slice(0, 10)}
                     </p>
                   </div>

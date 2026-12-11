@@ -13,7 +13,7 @@ interface WordmarkProps {
 /**
  * Stacked lowercase wordmark:
  * - On Paper/Night: "nervy" in Ink (#0C1F1E / #F3EDE2) stacked over "noise" in a rounded frosted Signal Red (#DC3322 / #FF6A52) glass mark
- * - On Petrol (#07524C): "nervy" in Paper (#F3EDE2) stacked over "noise" in rounded Mango (#FFC45B) glass
+ * - On Petrol (#07524C): "nervy" in Paper (#F3EDE2) stacked over "noise" in rounded Mango (#C9A24B) glass
  */
 export function StackedWordmark({
   className = '',
@@ -65,7 +65,7 @@ export function StackedWordmark({
             transition={{ duration: 0.36, delay: 0.14, ease: EDITORIAL_EASE }}
             className={`absolute inset-0 translate-x-[2px] translate-y-[2px] pointer-events-none select-none transition-transform duration-200 ease-out group-hover:translate-x-[3px] group-hover:translate-y-[3px] ${noiseChipMap[size]} ${
               isPetrol
-                ? 'bg-[#FFC45B]/25'
+                ? 'bg-[#C9A24B]/25'
                 : 'bg-[#DC3322]/22 dark:bg-[#FF5A45]/24'
             }`}
           />
@@ -76,7 +76,7 @@ export function StackedWordmark({
           transition={{ duration: 0.34, delay: 0.08, ease: EDITORIAL_EASE }}
           className={`relative block backdrop-blur-md transition-transform duration-200 ${noiseChipMap[size]} ${
             isPetrol
-              ? 'bg-[#FFC45B]/92 text-[#0C1F1E] border border-white/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_6px_16px_-6px_rgba(255,196,91,0.45)]'
+              ? 'bg-[#C9A24B]/92 text-[#0C1F1E] border border-white/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_6px_16px_-6px_rgba(201, 162, 75,0.45)]'
               : 'bg-[#DC3322] text-[#FFFFFF] border border-white/25 dark:bg-[#DC3322] dark:text-[#FFFFFF] dark:border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.34),0_8px_18px_-6px_rgba(220,51,34,0.45)]'
           }`}
         >
@@ -175,7 +175,7 @@ export function BrandIntroSplash({
           animate={{ scaleX: 1, opacity: 1 }}
           transition={{ duration: 0.44, delay: 0.32, ease: EDITORIAL_EASE }}
           style={{ originX: 0.5 }}
-          className="w-36 h-[3px] rounded-full bg-gradient-to-r from-[#07524C] via-[#DC3322] to-[#FFC45B] dark:from-[#FFC45B] dark:via-[#FF5A45] dark:to-[#07524C]"
+          className="w-36 h-[3px] rounded-full bg-gradient-to-r from-[#07524C] via-[#DC3322] to-[#C9A24B] dark:from-[#C9A24B] dark:via-[#FF5A45] dark:to-[#07524C]"
         />
       </motion.div>
     </motion.div>
@@ -207,12 +207,12 @@ export function NNMonogram({
       />
       <path
         d="M36.5 38V6H44L56 25.5V6H62V38H54.5L42.5 18.5V38H36.5Z"
-        className={isPetrol ? 'fill-[#FFC45B]' : 'fill-[#DC3322] dark:fill-[#FF5A45]'}
+        className={isPetrol ? 'fill-[#C9A24B]' : 'fill-[#DC3322] dark:fill-[#FF5A45]'}
         opacity="0.24"
       />
       <path
         d="M34.5 36V4H42L54 23.5V4H60V36H52.5L40.5 16.5V36H34.5Z"
-        className={isPetrol ? 'fill-[#FFC45B]' : 'fill-[#DC3322] dark:fill-[#FF5A45]'}
+        className={isPetrol ? 'fill-[#C9A24B]' : 'fill-[#DC3322] dark:fill-[#FF5A45]'}
       />
     </svg>
   );
@@ -276,7 +276,7 @@ export function PublicationStamp({
         <div className={isPetrol ? 'text-[#F6F2EA]' : 'text-[#0C1F1E] dark:text-[#E6EFEC]'}>
           Nervy Noise Press
         </div>
-        <div className={isPetrol ? 'text-[#FFC45B]' : 'text-[#07524C] dark:text-[#FFC45B]'}>
+        <div className={isPetrol ? 'text-[#C9A24B]' : 'text-[#07524C] dark:text-[#C9A24B]'}>
           {issueNumber ? `Issue ${String(issueNumber).padStart(2, '0')} · Lagos` : 'Lagos · Independent'}
         </div>
       </div>
@@ -304,23 +304,24 @@ export function EchoRule({
           className={
             isPetrol
               ? 'border-t-2 border-[#DC3322]'
-              : 'border-t border-[#0C1F1E] dark:border-[#E6EFEC]/35'
+              : 'border-t border-[#C9D5D1] dark:border-[#1F3B38]'
           }
         />
         <div
           className={`mt-[3px] ml-4 ${
             isPetrol
-              ? 'border-t border-[#FFC45B]/50'
-              : 'border-t-2 border-[#07524C]/45 dark:border-[#FFC45B]/45'
+              ? 'border-t border-[#C9A24B]/60'
+              : 'border-t-2 border-[#C9A24B]/70 dark:border-[#C9A24B]/55'
           }`}
         />
         {label && (
           <span
-            className={`mt-2 inline-block text-[11px] font-display font-semibold tracking-[0.14em] uppercase ${
-              isPetrol ? 'text-[#FFC45B]' : 'text-[#07524C] dark:text-[#FFC45B]'
+            className={`mt-2 inline-flex items-center gap-2 text-[11px] font-display font-semibold tracking-[0.14em] uppercase ${
+              isPetrol ? 'text-[#C9A24B]' : 'text-[#07524C] dark:text-[#C9A24B]'
             }`}
           >
-            {label}
+            <span aria-hidden="true" className="inline-block w-5 h-[2px] rounded-full bg-[#C9A24B] shrink-0" />
+            <span>{label}</span>
           </span>
         )}
       </div>
@@ -338,7 +339,7 @@ export function EchoRule({
         className={
           isPetrol
             ? 'border-t-2 border-[#DC3322]'
-            : 'border-t border-[#0C1F1E] dark:border-[#E6EFEC]/35'
+            : 'border-t border-[#C9D5D1] dark:border-[#1F3B38]'
         }
       />
       <motion.div
@@ -349,17 +350,18 @@ export function EchoRule({
         style={{ originX: 0 }}
         className={`mt-[3px] ml-4 ${
           isPetrol
-            ? 'border-t border-[#FFC45B]/50'
-            : 'border-t-2 border-[#07524C]/45 dark:border-[#FFC45B]/45'
+            ? 'border-t border-[#C9A24B]/60'
+            : 'border-t-2 border-[#C9A24B]/70 dark:border-[#C9A24B]/55'
         }`}
       />
       {label && (
         <span
-          className={`mt-2 inline-block text-[11px] font-display font-semibold tracking-[0.14em] uppercase ${
-            isPetrol ? 'text-[#FFC45B]' : 'text-[#07524C] dark:text-[#FFC45B]'
+          className={`mt-2 inline-flex items-center gap-2 text-[11px] font-display font-semibold tracking-[0.14em] uppercase ${
+            isPetrol ? 'text-[#C9A24B]' : 'text-[#07524C] dark:text-[#C9A24B]'
           }`}
         >
-          {label}
+          <span aria-hidden="true" className="inline-block w-5 h-[2px] rounded-full bg-[#C9A24B] shrink-0" />
+          <span>{label}</span>
         </span>
       )}
     </div>

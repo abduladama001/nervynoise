@@ -3,7 +3,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import dotenv from 'dotenv';
-import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
+import { buildDesignedIssuePdf } from './server/issuePdfBuilder';
 
 dotenv.config();
 
@@ -641,156 +641,29 @@ app.post('/api/newsletter/subscribe', async (req, res) => {
   res.json({ ok: true, externalSynced, cadence: normalizedCadence });
 });
 
-// Genuine downloadable PDF generation for Nervy Noise Issues (served as application/pdf)
-app.get('/api/issues/:number/pdf', async (req, res) => {
+// Designed multi-page PDF generation for live Nervy Noise Issues (requires POST live issue data)
+app.get('/api/issues/:number/pdf', (_req, res) => {
+  res.status(404).json({ error: 'Issue PDF requires live published issue content.' });
+});
+
+app.post('/api/issues/:number/pdf', async (req, res) => {
   try {
     const issueNum = Math.max(1, Math.min(999, parseInt(req.params.number, 10) || 1));
-    const titleParam = typeof req.query.title === 'string' ? req.query.title.slice(0, 120) : `Issue ${String(issueNum).padStart(2, '0')} — Welcome to Nervy Noise`;
-    const themeParam = typeof req.query.theme === 'string' ? req.query.theme.slice(0, 160) : 'The Frequency of Now · Demonstration Inaugural Edition';
-
-    const pdfDoc = await PDFDocument.create();
-    pdfDoc.setTitle(`Nervy Noise — ${titleParam}`);
-    pdfDoc.setAuthor('Nervy Noise Editorial');
-    pdfDoc.setSubject(themeParam);
-
-    const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-    const fontSerif = await pdfDoc.embedFont(StandardFonts.TimesRoman);
-    const fontSerifItalic = await pdfDoc.embedFont(StandardFonts.TimesRomanItalic);
-
-    const paper = rgb(243 / 255, 237 / 255, 226 / 255); // #F3EDE2
-    const ink = rgb(12 / 255, 31 / 255, 30 / 255);      // #0C1F1E
-    const muted = rgb(79 / 255, 91 / 255, 88 / 255);    // #4F5B58
-    const red = rgb(220 / 255, 51 / 255, 34 / 255);     // #DC3322
-    const petrol = rgb(7 / 255, 82 / 255, 76 / 255);    // #07524C
-    const mango = rgb(255 / 255, 196 / 255, 91 / 255);  // #FFC45B
-
-    // Page 1: Full-Bleed Petrol Cover with Red Stripe Band (Wordmark: Paper "nervy" + Mango "noise")
-    const cover = pdfDoc.addPage([595.28, 841.89]); // A4
-    cover.drawRectangle({ x: 0, y: 0, width: 595.28, height: 841.89, color: petrol });
-    // Red stripe band across top of petrol cover
-    cover.drawRectangle({ x: 0, y: 825, width: 595.28, height: 17, color: red });
-
-    cover.drawText(`ISSUE ${String(issueNum).padStart(2, '0')}  ·  INAUGURAL DIGITAL EDITION`, {
-      x: 52,
-      y: 770,
-      size: 9,
-      font: fontBold,
-      color: mango,
+    const body = req.body ?? {};
+    const { pdfBytes, filename } = await buildDesignedIssuePdf({
+      issueNumber: issueNum,
+      issue: body.issue,
+      articles: Array.isArray(body.articles) ? body.articles : undefined,
+      departments: Array.isArray(body.departments) ? body.departments : undefined,
+      reviews: Array.isArray(body.reviews) ? body.reviews : undefined,
+      rankings: Array.isArray(body.rankings) ? body.rankings : undefined,
     });
 
-    // Stacked lowercase masthead (Paper + Mango on Petrol; never red text on petrol)
-    cover.drawText('nervy', { x: 52, y: 695, size: 64, font: fontBold, color: paper });
-    cover.drawText('noise', { x: 56, y: 636, size: 64, font: fontBold, color: rgb(255 / 255, 196 / 255, 91 / 255) });
-    cover.drawText('noise', { x: 52, y: 640, size: 64, font: fontBold, color: mango });
-
-    cover.drawLine({ start: { x: 52, y: 608 }, end: { x: 543, y: 608 }, thickness: 1.5, color: red });
-
-    cover.drawText(titleParam, { x: 52, y: 565, size: 22, font: fontBold, color: paper });
-    cover.drawText(themeParam, { x: 52, y: 538, size: 13, font: fontSerifItalic, color: mango });
-
-    const coverIntro = [
-      'Nervy Noise is an independent Nigerian digital publication covering culture,',
-      'society, technology, entertainment, sports, relationships, and ideas.',
-      '',
-      'Rooted in Lagos and wired into conversations across the continent and diaspora,',
-      'this inaugural demonstration issue brings together our six permanent desks:',
-      'The Opinion Desk, Culture Club, The Interface, The Touchline, The Reflection,',
-      'and The Verdict.',
-    ];
-    let yPos = 475;
-    for (const line of coverIntro) {
-      cover.drawText(line, { x: 52, y: yPos, size: 12, font: fontSerif, color: paper });
-      yPos -= 20;
-    }
-
-    // Stamp box at bottom
-    cover.drawRectangle({
-      x: 52,
-      y: 64,
-      width: 491,
-      height: 56,
-      borderColor: mango,
-      borderWidth: 1,
-    });
-    cover.drawText('NERVY NOISE PUBLICATION ARCHIVE  ·  BONE & PETROL EDITION', {
-      x: 68,
-      y: 94,
-      size: 9,
-      font: fontBold,
-      color: mango,
-    });
-    cover.drawText('Readable online and formatted for offline Android & mobile reading.', {
-      x: 68,
-      y: 78,
-      size: 10,
-      font: fontSerif,
-      color: paper,
-    });
-
-    // Page 2: Paper Background (easy long-form reading & printer-friendly) with Petrol stripe & Ink prose
-    const page2 = pdfDoc.addPage([595.28, 841.89]);
-    page2.drawRectangle({ x: 0, y: 0, width: 595.28, height: 841.89, color: paper });
-    // Petrol stripe band on Paper page
-    page2.drawRectangle({ x: 0, y: 829, width: 595.28, height: 13, color: petrol });
-    page2.drawText('EDITOR\'S NOTE & CONTENTS', { x: 52, y: 780, size: 10, font: fontBold, color: petrol });
-    page2.drawLine({ start: { x: 52, y: 768 }, end: { x: 543, y: 768 }, thickness: 0.75, color: ink });
-
-    page2.drawText('Why We Built a Louder, Sharper Paper', { x: 52, y: 734, size: 22, font: fontBold, color: ink });
-
-    const noteLines = [
-      'Most Nigerian digital media asks you to choose between speed and depth. Either',
-      'you get a breathless breaking-news feed chasing every timeline flare-up, or a',
-      'glossy lifestyle template scrubbed of any real argument. Nervy Noise exists in',
-      'the space between those two habits.',
-      '',
-      'We wanted a home for essays that sound like an honest late-night argument in',
-      'Yaba, reported features that trace how infrastructure and ambition actually meet,',
-      'sports writing that respects tactics as much as folklore, and cultural criticism',
-      'willing to score the work plainly.',
-      '',
-      'The echo in our mark is deliberate: an idea worth printing should keep',
-      'reverberating after you close the tab.',
-    ];
-    let y2 = 696;
-    for (const line of noteLines) {
-      page2.drawText(line, { x: 52, y: y2, size: 12, font: fontSerif, color: ink });
-      y2 -= 19;
-    }
-
-    page2.drawText('IN THIS ISSUE', { x: 52, y: 420, size: 10, font: fontBold, color: petrol });
-    page2.drawLine({ start: { x: 52, y: 408 }, end: { x: 543, y: 408 }, thickness: 0.75, color: ink });
-
-    const tocItems = [
-      '01. THE OPINION DESK — The Myth of the Patience Economy in Lagos',
-      '02. CULTURE CLUB — Inside the Bedroom Studios Redrawing Afrobeats',
-      '03. THE INTERFACE — Why Hardware Tinkering in Yaba Outlasts Hype Cycles',
-      '04. THE TOUCHLINE — Floodlights Over Surulere: Street Football\'s New Economy',
-      '05. THE REFLECTION — Notes on Leaving the Group Chat Without Leaving the City',
-      '06. THE VERDICT & RANKINGS — Critical Scores & Cultural Lists',
-    ];
-    let yToc = 380;
-    for (const item of tocItems) {
-      page2.drawText(item, { x: 52, y: yToc, size: 11, font: fontBold, color: ink });
-      yToc -= 28;
-    }
-
-    page2.drawText(`Nervy Noise · Issue ${String(issueNum).padStart(2, '0')} · Page 2`, {
-      x: 52,
-      y: 44,
-      size: 9,
-      font: fontSerif,
-      color: muted,
-    });
-
-    const pdfBytes = await pdfDoc.save();
     res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader(
-      'Content-Disposition',
-      `attachment; filename="nervy-noise-issue-${String(issueNum).padStart(2, '0')}.pdf"`
-    );
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
     res.send(Buffer.from(pdfBytes));
   } catch (err) {
-    console.error('PDF generation failed:', err);
+    console.error('Live issue PDF generation failed:', err);
     res.status(500).json({ error: 'Unable to generate issue PDF.' });
   }
 });
@@ -799,34 +672,9 @@ app.get('/api/issues/:number/pdf', async (req, res) => {
 app.get('/rss.xml', (req, res) => {
   const baseUrl = getBaseUrl(req);
   const now = new Date().toUTCString();
-  const demoFeedItems = [
-    {
-      title: 'The Myth of the Patience Economy in Lagos',
-      slug: 'the-myth-of-the-patience-economy-in-lagos',
-      dept: 'The Opinion Desk',
-      summary: 'Why endurance is treated as a civic virtue when infrastructure fails, and what happens when a generation stops applauding survival.',
-    },
-    {
-      title: 'Inside the Bedroom Studios Redrawing Afrobeats',
-      slug: 'inside-the-bedroom-studios-redrawing-afrobeats',
-      dept: 'Culture Club',
-      summary: 'Away from major-label rollouts, a quieter cohort of producers in Surulere and Gbagada is rebuilding percussion from scratch.',
-    },
-    {
-      title: 'Why Hardware Tinkering in Yaba Outlasts Hype Cycles',
-      slug: 'why-hardware-tinkering-in-yaba-outlasts-hype-cycles',
-      dept: 'The Interface',
-      summary: 'Between power-grid improvisation and solar inverters, Nigerian engineers are solving physical constraints software cannot patch.',
-    },
-    {
-      title: 'Floodlights Over Surulere: Street Football’s New Economy',
-      slug: 'floodlights-over-surulere-street-footballs-new-economy',
-      dept: 'The Touchline',
-      summary: 'How five-a-side turf leagues and neighborhood bragging rights became Lagos’s fiercest weekly sporting theater.',
-    },
-  ];
+  const feedItems: Array<{ title: string; slug: string; dept: string; summary: string }> = [];
 
-  const itemsXml = demoFeedItems
+  const itemsXml = feedItems
     .map(
       (item) => `
     <item>
@@ -864,8 +712,6 @@ app.get('/sitemap.xml', (req, res) => {
     '/',
     '/stories',
     '/issues',
-    '/issues/1',
-    '/issues/1/read',
     '/departments',
     '/series',
     '/opinion-desk',

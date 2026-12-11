@@ -30,7 +30,7 @@ import { useAuth } from '../context/AuthContext';
 import { searchPublicationContent } from '../services/editorialService';
 import { PublicationStamp, SingleNMark, StackedWordmark } from './BrandMarks';
 import { EDITORIAL_EASE } from './EditorialMotion';
-import { AccessibleFilterBar, EditorialEmptyState, NewsletterForm } from './EditorialPrimitives';
+import { AccessibleFilterBar, EditorialEmptyState } from './EditorialPrimitives';
 
 type HeaderSearchScope =
   | 'all'
@@ -46,13 +46,13 @@ export function AnnouncementStrip() {
   if (!settings.announcementActive || !settings.announcementText) return null;
 
   return (
-    <div className="no-print relative z-40 bg-[#07524C]/95 backdrop-blur-md text-[#F6F2EA] dark:bg-[#102826]/95 border-b border-[#DC3322]/70 dark:border-[#FF5A45]/70 px-4 py-1.5 text-center">
-      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-display tracking-wide">
-        <span>{settings.announcementText}</span>
+    <div className="no-print relative z-40 bg-[#07524C]/95 backdrop-blur-md text-[#F6F2EA] dark:bg-[#102826]/95 border-b border-[#DC3322]/70 dark:border-[#FF5A45]/70 px-3 sm:px-4 py-1.5 text-center">
+      <div className="max-w-7xl mx-auto flex flex-nowrap sm:flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-3 gap-y-1 text-[11px] sm:text-xs font-display tracking-wide min-w-0">
+        <span className="truncate sm:whitespace-normal min-w-0">{settings.announcementText}</span>
         {settings.announcementLink && (
           <Link
             to={settings.announcementLink}
-            className="text-[#FFC45B] font-bold whitespace-nowrap shrink-0 hover:underline underline-offset-4"
+            className="text-[#C9A24B] font-bold whitespace-nowrap shrink-0 hover:underline underline-offset-4"
           >
             Open Issue →
           </Link>
@@ -87,8 +87,10 @@ export function Masthead() {
   const menuPanelRef = useRef<HTMLDivElement | null>(null);
 
   const latestIssue = issues[0];
-  const latestIssueNumber = latestIssue?.number ?? 1;
-  const latestIssueLabel = `Issue ${String(latestIssueNumber).padStart(2, '0')}`;
+  const latestIssueHref = latestIssue ? `/issues/${latestIssue.number}` : '/issues';
+  const latestIssueLabel = latestIssue
+    ? `Issue ${String(latestIssue.number).padStart(2, '0')}`
+    : 'Issues';
 
   const firstName = user?.displayName?.trim().split(/\s+/)[0] || '';
 
@@ -408,8 +410,8 @@ export function Masthead() {
                   aria-current={active ? 'page' : undefined}
                   className={`relative inline-flex items-center gap-1.5 rounded-xl px-2 lg:px-3 py-2 whitespace-nowrap shrink-0 transition-colors ${
                     active
-                      ? 'text-[#07524C] dark:text-[#FFC45B] bg-[#07524C]/[0.08] dark:bg-[#FFC45B]/[0.12]'
-                      : 'text-[#0C1F1E]/85 dark:text-[#E6EFEC]/85 hover:text-[#07524C] dark:hover:text-[#FFC45B] hover:bg-[#0C1F1E]/[0.04] dark:hover:bg-[#E6EFEC]/[0.06]'
+                      ? 'text-[#07524C] dark:text-[#C9A24B] bg-[#07524C]/[0.08] dark:bg-[#C9A24B]/[0.12]'
+                      : 'text-[#0C1F1E]/85 dark:text-[#E6EFEC]/85 hover:text-[#07524C] dark:hover:text-[#C9A24B] hover:bg-[#0C1F1E]/[0.04] dark:hover:bg-[#E6EFEC]/[0.06]'
                   }`}
                 >
                   <Icon className="hidden lg:inline-block w-4 h-4 shrink-0 opacity-85" aria-hidden="true" />
@@ -438,8 +440,8 @@ export function Masthead() {
               aria-controls="desktop-explore-panel"
               className={`relative inline-flex items-center gap-1 rounded-xl px-2 lg:px-3 py-2 whitespace-nowrap shrink-0 transition-colors ${
                 exploreOpen || isExploreRoute
-                  ? 'text-[#07524C] dark:text-[#FFC45B] bg-[#07524C]/[0.08] dark:bg-[#FFC45B]/[0.12]'
-                  : 'text-[#0C1F1E]/85 dark:text-[#E6EFEC]/85 hover:text-[#07524C] dark:hover:text-[#FFC45B] hover:bg-[#0C1F1E]/[0.04] dark:hover:bg-[#E6EFEC]/[0.06]'
+                  ? 'text-[#07524C] dark:text-[#C9A24B] bg-[#07524C]/[0.08] dark:bg-[#C9A24B]/[0.12]'
+                  : 'text-[#0C1F1E]/85 dark:text-[#E6EFEC]/85 hover:text-[#07524C] dark:hover:text-[#C9A24B] hover:bg-[#0C1F1E]/[0.04] dark:hover:bg-[#E6EFEC]/[0.06]'
               }`}
             >
               <LayoutGrid className="hidden lg:inline-block w-4 h-4 shrink-0 opacity-85" aria-hidden="true" />
@@ -470,7 +472,7 @@ export function Masthead() {
               className={`rounded-xl px-2.5 lg:px-3 py-2 transition-all duration-150 active:scale-[0.97] min-w-[42px] min-h-[42px] inline-flex items-center justify-center gap-1.5 ${
                 searchOpen
                   ? 'bg-[#DC3322] text-[#FFFFFF] shadow-sm'
-                  : 'text-[#0C1F1E] dark:text-[#E6EFEC] hover:bg-[#0C1F1E]/[0.05] dark:hover:bg-[#E6EFEC]/[0.08] hover:text-[#07524C] dark:hover:text-[#FFC45B]'
+                  : 'text-[#0C1F1E] dark:text-[#E6EFEC] hover:bg-[#0C1F1E]/[0.05] dark:hover:bg-[#E6EFEC]/[0.08] hover:text-[#07524C] dark:hover:text-[#C9A24B]'
               }`}
             >
               {searchOpen ? (
@@ -489,8 +491,8 @@ export function Masthead() {
               title="Settings & Appearance"
               className={`hidden md:inline-flex items-center justify-center rounded-xl px-2.5 py-2 transition-all duration-150 min-w-[42px] min-h-[42px] shrink-0 ${
                 location.pathname === '/settings'
-                  ? 'bg-[#07524C]/12 text-[#07524C] dark:bg-[#FFC45B]/15 dark:text-[#FFC45B]'
-                  : 'text-[#0C1F1E] dark:text-[#E6EFEC] hover:bg-[#0C1F1E]/[0.05] dark:hover:bg-[#E6EFEC]/[0.08] hover:text-[#07524C] dark:hover:text-[#FFC45B]'
+                  ? 'bg-[#07524C]/12 text-[#07524C] dark:bg-[#C9A24B]/15 dark:text-[#C9A24B]'
+                  : 'text-[#0C1F1E] dark:text-[#E6EFEC] hover:bg-[#0C1F1E]/[0.05] dark:hover:bg-[#E6EFEC]/[0.08] hover:text-[#07524C] dark:hover:text-[#C9A24B]'
               }`}
             >
               <SlidersHorizontal className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -501,8 +503,8 @@ export function Masthead() {
               aria-label={user ? 'Reader Account and Membership' : 'Sign In to Reader Account'}
               className={`hidden md:inline-flex items-center gap-1.5 rounded-xl px-2.5 lg:px-3 py-2 font-display text-[13px] font-semibold transition-all duration-150 min-h-[42px] whitespace-nowrap shrink-0 ${
                 location.pathname === '/account'
-                  ? 'bg-[#07524C]/12 text-[#07524C] dark:bg-[#FFC45B]/15 dark:text-[#FFC45B]'
-                  : 'text-[#0C1F1E] dark:text-[#E6EFEC] hover:bg-[#0C1F1E]/[0.05] dark:hover:bg-[#E6EFEC]/[0.08] hover:text-[#07524C] dark:hover:text-[#FFC45B]'
+                  ? 'bg-[#07524C]/12 text-[#07524C] dark:bg-[#C9A24B]/15 dark:text-[#C9A24B]'
+                  : 'text-[#0C1F1E] dark:text-[#E6EFEC] hover:bg-[#0C1F1E]/[0.05] dark:hover:bg-[#E6EFEC]/[0.08] hover:text-[#07524C] dark:hover:text-[#C9A24B]'
               }`}
             >
               <User className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -510,8 +512,8 @@ export function Masthead() {
             </Link>
 
             <Link
-              to={`/issues/${latestIssueNumber}`}
-              className="hidden md:inline-flex items-center gap-1.5 rounded-xl px-3 lg:px-4 py-2 bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-[12.5px] lg:text-[13px] font-bold hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] shadow-sm transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 min-h-[42px]"
+              to={latestIssueHref}
+              className="hidden md:inline-flex items-center gap-1.5 rounded-xl px-3 lg:px-4 py-2 bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-[12.5px] lg:text-[13px] font-bold hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] shadow-sm transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 min-h-[42px]"
             >
               <span>{latestIssueLabel}</span>
             </Link>
@@ -553,7 +555,7 @@ export function Masthead() {
             >
               <div className="max-w-7xl mx-auto px-6 lg:px-8 py-7 grid grid-cols-3 gap-8">
                 <div className="space-y-3">
-                  <p className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#FFC45B]">
+                  <p className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#C9A24B]">
                     Community &amp; Voices
                   </p>
                   <div className="space-y-1.5">
@@ -571,12 +573,12 @@ export function Masthead() {
                           onClick={() => setExploreOpen(false)}
                           className="flex items-start gap-3 rounded-xl p-2.5 hover:bg-[#E4ECE9]/70 dark:hover:bg-[#071716]/75 transition-colors"
                         >
-                          <Icon className="w-4 h-4 mt-0.5 text-[#07524C] dark:text-[#FFC45B] shrink-0" aria-hidden="true" />
+                          <Icon className="w-4 h-4 mt-0.5 text-[#07524C] dark:text-[#C9A24B] shrink-0" aria-hidden="true" />
                           <div>
                             <div className="font-display text-sm font-semibold text-[#0C1F1E] dark:text-[#E6EFEC]">
                               {item.label}
                             </div>
-                            <div className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC]">
+                            <div className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2]">
                               {item.desc}
                             </div>
                           </div>
@@ -587,7 +589,7 @@ export function Masthead() {
                 </div>
 
                 <div className="space-y-3">
-                  <p className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#FFC45B]">
+                  <p className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#C9A24B]">
                     Archive &amp; Press
                   </p>
                   <div className="space-y-1.5">
@@ -605,12 +607,12 @@ export function Masthead() {
                           onClick={() => setExploreOpen(false)}
                           className="flex items-start gap-3 rounded-xl p-2.5 hover:bg-[#E4ECE9]/70 dark:hover:bg-[#071716]/75 transition-colors"
                         >
-                          <Icon className="w-4 h-4 mt-0.5 text-[#07524C] dark:text-[#FFC45B] shrink-0" aria-hidden="true" />
+                          <Icon className="w-4 h-4 mt-0.5 text-[#07524C] dark:text-[#C9A24B] shrink-0" aria-hidden="true" />
                           <div>
                             <div className="font-display text-sm font-semibold text-[#0C1F1E] dark:text-[#E6EFEC]">
                               {item.label}
                             </div>
-                            <div className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC]">
+                            <div className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2]">
                               {item.desc}
                             </div>
                           </div>
@@ -621,7 +623,7 @@ export function Masthead() {
                 </div>
 
                 <div className="space-y-3">
-                  <p className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#FFC45B]">
+                  <p className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#C9A24B]">
                     Account, Settings &amp; Desk
                   </p>
                   <div className="space-y-1.5">
@@ -657,12 +659,12 @@ export function Masthead() {
                           onClick={() => setExploreOpen(false)}
                           className="flex items-start gap-3 rounded-xl p-2.5 hover:bg-[#E4ECE9]/70 dark:hover:bg-[#071716]/75 transition-colors"
                         >
-                          <Icon className="w-4 h-4 mt-0.5 text-[#07524C] dark:text-[#FFC45B] shrink-0" aria-hidden="true" />
+                          <Icon className="w-4 h-4 mt-0.5 text-[#07524C] dark:text-[#C9A24B] shrink-0" aria-hidden="true" />
                           <div>
                             <div className="font-display text-sm font-semibold text-[#0C1F1E] dark:text-[#E6EFEC]">
                               {item.label}
                             </div>
-                            <div className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC]">
+                            <div className="font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2]">
                               {item.desc}
                             </div>
                           </div>
@@ -701,7 +703,7 @@ export function Masthead() {
                       Search essays, issues, departments, series, contributors, and reviews
                     </label>
                     <Search
-                      className="w-4 h-4 text-[#465653] dark:text-[#9CB2AC] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                      className="w-4 h-4 text-[#4E605D] dark:text-[#8FA6A2] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                       aria-hidden="true"
                     />
                     <input
@@ -721,8 +723,8 @@ export function Masthead() {
                           }
                         }
                       }}
-                      placeholder="Search essays, Afrobeats, Yaba, Issue 01, series..."
-                      className="nn-input w-full pl-10 pr-10 py-3 font-display text-sm text-[#0C1F1E] dark:text-[#E6EFEC] placeholder:text-[#465653] dark:placeholder:text-[#9CB2AC]"
+                      placeholder="Search essays, issues, desks, contributors..."
+                      className="nn-input w-full pl-10 pr-10 py-3 font-display text-sm text-[#0C1F1E] dark:text-[#E6EFEC] placeholder:text-[#4E605D] dark:placeholder:text-[#8FA6A2]"
                     />
                     {searchQuery && (
                       <button
@@ -732,7 +734,7 @@ export function Masthead() {
                           searchInputRef.current?.focus();
                         }}
                         aria-label="Clear search query"
-                        className="rounded-lg absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-[#465653] dark:text-[#9CB2AC] hover:text-[#07524C] dark:hover:text-[#FFC45B]"
+                        className="rounded-lg absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#07524C] dark:hover:text-[#C9A24B]"
                       >
                         <X className="w-4 h-4" aria-hidden="true" />
                       </button>
@@ -741,7 +743,7 @@ export function Masthead() {
                   <div className="flex items-center gap-2 shrink-0">
                     <button
                       type="submit"
-                      className="rounded-xl px-5 py-3 bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.1em] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-[0.98] min-h-[44px]"
+                      className="rounded-xl px-5 py-3 bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E] font-display text-xs font-bold uppercase tracking-[0.1em] hover:bg-[#DC3322] hover:text-[#FFFFFF] dark:hover:bg-[#FF5A45] dark:hover:text-[#FFFFFF] shadow-sm transition-all active:scale-[0.98] min-h-[44px]"
                     >
                       Full Search
                     </button>
@@ -752,7 +754,7 @@ export function Masthead() {
                         searchBtnRef.current?.focus();
                       }}
                       aria-label="Close search panel"
-                      className="nn-glass rounded-xl px-3.5 py-3 font-display text-xs font-bold uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC] min-h-[44px]"
+                      className="nn-glass rounded-xl px-3.5 py-3 font-display text-xs font-bold uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC] min-h-[44px]"
                     >
                       Esc
                     </button>
@@ -768,7 +770,7 @@ export function Masthead() {
                     onChange={setSearchScope}
                     compact
                   />
-                  <span className="font-mono-tabular text-xs text-[#465653] dark:text-[#9CB2AC]">
+                  <span className="font-mono-tabular text-xs text-[#4E605D] dark:text-[#8FA6A2]">
                     {scopedCount} {scopedCount === 1 ? 'match' : 'matches'}
                   </span>
                 </div>
@@ -796,7 +798,7 @@ export function Masthead() {
                       {(searchScope === 'all' || searchScope === 'stories') &&
                         searchResults.articles.length > 0 && (
                           <div className="space-y-2.5">
-                            <h3 className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#FFC45B] border-b border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 pb-1.5">
+                            <h3 className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#C9A24B] border-b border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 pb-1.5">
                               Stories ({searchResults.articles.length})
                             </h3>
                             <ul className="space-y-2">
@@ -807,10 +809,10 @@ export function Masthead() {
                                     onClick={() => setSearchOpen(false)}
                                     className="block group py-1"
                                   >
-                                    <span className="block font-display text-sm font-bold text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#FFC45B] line-clamp-2">
+                                    <span className="block font-display text-sm font-bold text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#C9A24B] line-clamp-2">
                                       {art.title}
                                     </span>
-                                    <span className="block font-display text-xs text-[#465653] dark:text-[#9CB2AC]">
+                                    <span className="block font-display text-xs text-[#4E605D] dark:text-[#8FA6A2]">
                                       {art.authorName} · {art.readingTimeMinutes} min
                                     </span>
                                   </Link>
@@ -825,7 +827,7 @@ export function Masthead() {
                         searchScope === 'departments') &&
                         (searchResults.series.length > 0 || searchResults.departments.length > 0) && (
                           <div className="space-y-2.5">
-                            <h3 className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#FFC45B] border-b border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 pb-1.5">
+                            <h3 className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#07524C] dark:text-[#C9A24B] border-b border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 pb-1.5">
                               {searchScope === 'departments'
                                 ? `Departments (${searchResults.departments.length})`
                                 : searchScope === 'series'
@@ -841,10 +843,10 @@ export function Masthead() {
                                       onClick={() => setSearchOpen(false)}
                                       className="block group py-1"
                                     >
-                                      <span className="font-display text-sm font-bold text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#FFC45B]">
+                                      <span className="font-display text-sm font-bold text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#C9A24B]">
                                         {d.name}
                                       </span>
-                                      <span className="ml-2 font-display text-[11px] uppercase tracking-wider text-[#465653] dark:text-[#9CB2AC]">
+                                      <span className="ml-2 font-display text-[11px] uppercase tracking-wider text-[#4E605D] dark:text-[#8FA6A2]">
                                         Desk
                                       </span>
                                     </Link>
@@ -858,10 +860,10 @@ export function Masthead() {
                                       onClick={() => setSearchOpen(false)}
                                       className="block group py-1"
                                     >
-                                      <span className="font-display text-sm font-bold text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#FFC45B]">
+                                      <span className="font-display text-sm font-bold text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#C9A24B]">
                                         {s.name}
                                       </span>
-                                      <span className="ml-2 font-display text-[11px] uppercase tracking-wider text-[#07524C] dark:text-[#FFC45B]">
+                                      <span className="ml-2 font-display text-[11px] uppercase tracking-wider text-[#07524C] dark:text-[#C9A24B]">
                                         Series
                                       </span>
                                     </Link>
@@ -879,7 +881,7 @@ export function Masthead() {
                           searchResults.contributors.length > 0 ||
                           searchResults.reviews.length > 0) && (
                           <div className="space-y-2.5">
-                            <h3 className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#465653] dark:text-[#9CB2AC] border-b border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 pb-1.5">
+                            <h3 className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[#4E605D] dark:text-[#8FA6A2] border-b border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 pb-1.5">
                               Issues, Writers &amp; Reviews
                             </h3>
                             <ul className="space-y-2">
@@ -891,7 +893,7 @@ export function Masthead() {
                                       onClick={() => setSearchOpen(false)}
                                       className="block group py-1"
                                     >
-                                      <span className="font-display text-sm font-bold text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#FFC45B]">
+                                      <span className="font-display text-sm font-bold text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#C9A24B]">
                                         Issue {String(iss.number).padStart(2, '0')}: {iss.title}
                                       </span>
                                     </Link>
@@ -905,10 +907,10 @@ export function Masthead() {
                                       onClick={() => setSearchOpen(false)}
                                       className="block group py-1"
                                     >
-                                      <span className="font-display text-sm font-bold text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#FFC45B]">
+                                      <span className="font-display text-sm font-bold text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#C9A24B]">
                                         {c.name}
                                       </span>
-                                      <span className="block font-display text-xs text-[#465653] dark:text-[#9CB2AC]">
+                                      <span className="block font-display text-xs text-[#4E605D] dark:text-[#8FA6A2]">
                                         {c.roleTitle}
                                       </span>
                                     </Link>
@@ -922,10 +924,10 @@ export function Masthead() {
                                       onClick={() => setSearchOpen(false)}
                                       className="block group py-1"
                                     >
-                                      <span className="font-display text-sm font-bold text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#FFC45B]">
+                                      <span className="font-display text-sm font-bold text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#C9A24B]">
                                         {rev.title}
                                       </span>
-                                      <span className="ml-2 inline-block rounded-md px-1.5 py-0.5 bg-[#FFC45B] text-[#0C1F1E] font-mono-tabular text-[11px] font-bold">
+                                      <span className="ml-2 inline-block rounded-md px-1.5 py-0.5 bg-[#C9A24B] text-[#0C1F1E] font-mono-tabular text-[11px] font-bold">
                                         {rev.score.toFixed(1)}/10
                                       </span>
                                     </Link>
@@ -939,7 +941,7 @@ export function Masthead() {
                 </div>
 
                 <div className="pt-3 border-t border-[#0C1F1E]/18 dark:border-[#E6EFEC]/18 flex flex-wrap items-center justify-between gap-3 text-xs font-display">
-                  <span className="text-[#465653] dark:text-[#9CB2AC]">
+                  <span className="text-[#4E605D] dark:text-[#8FA6A2]">
                     Tip: Press{' '}
                     <kbd className="rounded-md px-1.5 py-0.5 border border-[#0C1F1E]/25 dark:border-[#E6EFEC]/25 bg-[#E4ECE9]/70 dark:bg-[#071716]/70 font-mono-tabular text-[11px]">
                       /
@@ -1007,7 +1009,7 @@ export function Masthead() {
                         }
                         className={`w-full flex items-center justify-between gap-3 rounded-xl px-4 py-3.5 min-h-[48px] font-display text-[15px] font-bold transition-colors ${
                           isOpen || hasActiveItem
-                            ? 'text-[#07524C] dark:text-[#FFC45B] bg-[#E4ECE9]/70 dark:bg-[#071716]/65'
+                            ? 'text-[#07524C] dark:text-[#C9A24B] bg-[#E4ECE9]/70 dark:bg-[#071716]/65'
                             : 'text-[#0C1F1E] dark:text-[#E6EFEC] hover:bg-[#E4ECE9]/55 dark:hover:bg-[#071716]/45'
                         }`}
                       >
@@ -1046,8 +1048,8 @@ export function Masthead() {
                                     }}
                                     className={`w-full flex items-center gap-3 rounded-xl px-3.5 py-2.5 min-h-[44px] font-display text-sm font-semibold transition-colors ${
                                       active
-                                        ? 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#FFC45B] dark:text-[#0C1F1E]'
-                                        : 'text-[#0C1F1E]/85 dark:text-[#E6EFEC]/85 hover:bg-[#E4ECE9]/60 dark:hover:bg-[#071716]/65 hover:text-[#07524C] dark:hover:text-[#FFC45B]'
+                                        ? 'bg-[#07524C] text-[#F6F2EA] dark:bg-[#C9A24B] dark:text-[#0C1F1E]'
+                                        : 'text-[#0C1F1E]/85 dark:text-[#E6EFEC]/85 hover:bg-[#E4ECE9]/60 dark:hover:bg-[#071716]/65 hover:text-[#07524C] dark:hover:text-[#C9A24B]'
                                     }`}
                                   >
                                     <Icon className="w-4 h-4 shrink-0 opacity-90" aria-hidden="true" />
@@ -1130,8 +1132,8 @@ export function MobileBottomNav() {
               aria-current={active ? 'page' : undefined}
               className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] font-display transition-colors ${
                 active
-                  ? 'text-[#07524C] dark:text-[#FFC45B]'
-                  : 'text-[#465653] dark:text-[#9CB2AC] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC]'
+                  ? 'text-[#07524C] dark:text-[#C9A24B]'
+                  : 'text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#0C1F1E] dark:hover:text-[#E6EFEC]'
               }`}
             >
               {active && (
@@ -1200,262 +1202,168 @@ export function Footer() {
   ];
 
   return (
-    <footer className="no-print relative z-10 nn-glass-strong border-x-0 border-b-0 mt-10 md:mt-20 pb-24 md:pb-0">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
-        {/* Mobile Compact Brand + Newsletter + Collapsed Single-Open Headings */}
-        <div className="md:hidden space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+    <footer className="no-print relative z-10 nn-glass-strong border-x-0 border-b-0 mt-6 md:mt-10 pb-24 md:pb-0">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-7">
+        {/* Compact Brand Header */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#0C1F1E]/14 dark:border-[#E6EFEC]/14">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 min-w-0">
             <StackedWordmark size="sm" />
-            <PublicationStamp />
+            <p className="hidden lg:block font-serif-body text-xs text-[#4E605D] dark:text-[#8FA6A2] max-w-md">
+              An independent Nigerian digital publication covering culture, society, technology,
+              entertainment, sports, relationships, and ideas.
+            </p>
+          </div>
+          <PublicationStamp />
+        </div>
+
+        {/* All Footer Sections as Compact Collapsible Headings (Mobile & Desktop) */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-1 md:gap-6 pt-2 md:pt-3 items-start">
+          {/* Departments Collapsible */}
+          <div className="md:col-span-4 border-b md:border-b-0 border-[#0C1F1E]/10 dark:border-[#E6EFEC]/10">
+            <button
+              type="button"
+              onClick={() => toggleFooterGroup('departments')}
+              aria-expanded={openFooterGroup === 'departments'}
+              className="w-full flex items-center justify-between py-2.5 px-1 text-left min-h-[42px] group"
+            >
+              <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#C9A24B]">
+                Departments
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#07524C] dark:text-[#C9A24B] transition-transform duration-200 ${
+                  openFooterGroup === 'departments' ? 'rotate-180' : ''
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+            <AnimatePresence initial={false}>
+              {openFooterGroup === 'departments' && (
+                <motion.ul
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+                  className="overflow-hidden pl-1 pb-3 space-y-1.5 font-display text-sm"
+                >
+                  {departments.map((d) => (
+                    <li key={d.slug}>
+                      <Link
+                        to={`/${d.slug}`}
+                        className="block py-1 text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#07524C] dark:hover:text-[#C9A24B] transition-colors"
+                      >
+                        {d.name}
+                      </Link>
+                    </li>
+                  ))}
+                </motion.ul>
+              )}
+            </AnimatePresence>
           </div>
 
-          <div className="nn-glass rounded-xl p-4 space-y-2.5 overflow-hidden min-w-0">
-            <p className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
-              The Sunday Dispatch
-            </p>
-            <p className="font-serif-body text-xs text-[#465653] dark:text-[#9CB2AC] leading-relaxed">
-              Weekly essays, Verdict scores, and new digital issues delivered straight to your inbox.
-            </p>
-            <NewsletterForm compact compactOnMobile />
+          {/* Publication Collapsible */}
+          <div className="md:col-span-4 border-b md:border-b-0 border-[#0C1F1E]/10 dark:border-[#E6EFEC]/10">
+            <button
+              type="button"
+              onClick={() => toggleFooterGroup('publication')}
+              aria-expanded={openFooterGroup === 'publication'}
+              className="w-full flex items-center justify-between py-2.5 px-1 text-left min-h-[42px] group"
+            >
+              <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#C9A24B]">
+                Publication
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#07524C] dark:text-[#C9A24B] transition-transform duration-200 ${
+                  openFooterGroup === 'publication' ? 'rotate-180' : ''
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+            <AnimatePresence initial={false}>
+              {openFooterGroup === 'publication' && (
+                <motion.ul
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+                  className="overflow-hidden pl-1 pb-3 space-y-1.5 font-display text-sm"
+                >
+                  {publicationLinks.map((item) => (
+                    <li key={item.to}>
+                      <Link
+                        to={item.to}
+                        className="block py-1 text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#07524C] dark:hover:text-[#C9A24B] transition-colors"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </motion.ul>
+              )}
+            </AnimatePresence>
           </div>
 
-          <div className="space-y-1">
-            {/* Departments Accordion */}
-            <div>
-              <button
-                type="button"
-                onClick={() => toggleFooterGroup('departments')}
-                aria-expanded={openFooterGroup === 'departments'}
-                className="w-full flex items-center justify-between py-2.5 px-1 text-left min-h-[44px]"
-              >
-                <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#0C1F1E] dark:text-[#E6EFEC]">
-                  Departments
-                </span>
-                <ChevronDown
-                  className={`w-4 h-4 text-[#07524C] dark:text-[#FFC45B] transition-transform duration-200 ${
-                    openFooterGroup === 'departments' ? 'rotate-180' : ''
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
-              <AnimatePresence initial={false}>
-                {openFooterGroup === 'departments' && (
-                  <motion.ul
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
-                    className="overflow-hidden pl-2 pb-2 space-y-1 font-display text-sm"
-                  >
-                    {departments.map((d) => (
-                      <li key={d.slug}>
+          {/* Channels Collapsible */}
+          <div className="md:col-span-4">
+            <button
+              type="button"
+              onClick={() => toggleFooterGroup('channels')}
+              aria-expanded={openFooterGroup === 'channels'}
+              className="w-full flex items-center justify-between py-2.5 px-1 text-left min-h-[42px] group"
+            >
+              <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#0C1F1E] dark:text-[#E6EFEC] group-hover:text-[#07524C] dark:group-hover:text-[#C9A24B]">
+                Channels
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#07524C] dark:text-[#C9A24B] transition-transform duration-200 ${
+                  openFooterGroup === 'channels' ? 'rotate-180' : ''
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+            <AnimatePresence initial={false}>
+              {openFooterGroup === 'channels' && (
+                <motion.ul
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+                  className="overflow-hidden pl-1 pb-3 space-y-1.5 font-display text-sm"
+                >
+                  {channelLinks.map((item) => (
+                    <li key={item.href}>
+                      {item.isRoute ? (
                         <Link
-                          to={`/${d.slug}`}
-                          className="block py-1.5 text-[#465653] dark:text-[#9CB2AC] hover:text-[#07524C] dark:hover:text-[#FFC45B]"
-                        >
-                          {d.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </motion.ul>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Publication Accordion */}
-            <div>
-              <button
-                type="button"
-                onClick={() => toggleFooterGroup('publication')}
-                aria-expanded={openFooterGroup === 'publication'}
-                className="w-full flex items-center justify-between py-2.5 px-1 text-left min-h-[44px]"
-              >
-                <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#0C1F1E] dark:text-[#E6EFEC]">
-                  Publication
-                </span>
-                <ChevronDown
-                  className={`w-4 h-4 text-[#07524C] dark:text-[#FFC45B] transition-transform duration-200 ${
-                    openFooterGroup === 'publication' ? 'rotate-180' : ''
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
-              <AnimatePresence initial={false}>
-                {openFooterGroup === 'publication' && (
-                  <motion.ul
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
-                    className="overflow-hidden pl-2 pb-2 space-y-1 font-display text-sm"
-                  >
-                    {publicationLinks.map((item) => (
-                      <li key={item.to}>
-                        <Link
-                          to={item.to}
-                          className="block py-1.5 text-[#465653] dark:text-[#9CB2AC] hover:text-[#07524C] dark:hover:text-[#FFC45B]"
+                          to={item.href}
+                          className="block py-1 text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#07524C] dark:hover:text-[#C9A24B] transition-colors"
                         >
                           {item.label}
                         </Link>
-                      </li>
-                    ))}
-                  </motion.ul>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Channels Accordion */}
-            <div>
-              <button
-                type="button"
-                onClick={() => toggleFooterGroup('channels')}
-                aria-expanded={openFooterGroup === 'channels'}
-                className="w-full flex items-center justify-between py-2.5 px-1 text-left min-h-[44px]"
-              >
-                <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#0C1F1E] dark:text-[#E6EFEC]">
-                  Channels
-                </span>
-                <ChevronDown
-                  className={`w-4 h-4 text-[#07524C] dark:text-[#FFC45B] transition-transform duration-200 ${
-                    openFooterGroup === 'channels' ? 'rotate-180' : ''
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
-              <AnimatePresence initial={false}>
-                {openFooterGroup === 'channels' && (
-                  <motion.ul
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
-                    className="overflow-hidden pl-2 pb-2 space-y-1 font-display text-sm"
-                  >
-                    {channelLinks.map((item) => (
-                      <li key={item.href}>
-                        {item.isRoute ? (
-                          <Link
-                            to={item.href}
-                            className="block py-1.5 text-[#465653] dark:text-[#9CB2AC] hover:text-[#07524C] dark:hover:text-[#FFC45B]"
-                          >
-                            {item.label}
-                          </Link>
-                        ) : (
-                          <a
-                            href={item.href}
-                            target={item.external ? '_blank' : undefined}
-                            rel={item.external ? 'noopener noreferrer' : undefined}
-                            className="block py-1.5 text-[#465653] dark:text-[#9CB2AC] hover:text-[#07524C] dark:hover:text-[#FFC45B]"
-                          >
-                            {item.label}
-                          </a>
-                        )}
-                      </li>
-                    ))}
-                  </motion.ul>
-                )}
-              </AnimatePresence>
-            </div>
+                      ) : (
+                        <a
+                          href={item.href}
+                          target={item.external ? '_blank' : undefined}
+                          rel={item.external ? 'noopener noreferrer' : undefined}
+                          className="block py-1 text-[#4E605D] dark:text-[#8FA6A2] hover:text-[#07524C] dark:hover:text-[#C9A24B] transition-colors"
+                        >
+                          {item.label}
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </motion.ul>
+              )}
+            </AnimatePresence>
           </div>
         </div>
 
-        {/* Desktop 4-Column Footer */}
-        <div className="hidden md:grid md:grid-cols-12 gap-8 lg:gap-10">
-          {/* Brand & Newsletter Column */}
-          <div className="md:col-span-5 space-y-5 min-w-0">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <StackedWordmark size="md" withEcho />
-              <PublicationStamp />
-            </div>
-            <p className="font-serif-body text-sm text-[#465653] dark:text-[#9CB2AC] leading-relaxed max-w-sm">
-              An independent Nigerian digital publication and curated magazine covering culture,
-              society, technology, entertainment, sports, relationships, and ideas.
-            </p>
-            <div className="nn-glass rounded-xl p-4 sm:p-5 space-y-2.5 overflow-hidden min-w-0">
-              <p className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#07524C] dark:text-[#FFC45B]">
-                Subscribe to The Sunday Dispatch
-              </p>
-              <NewsletterForm compact />
-            </div>
-          </div>
-
-          {/* Departments */}
-          <div className="md:col-span-2">
-            <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#0C1F1E] dark:text-[#E6EFEC] mb-4">
-              Departments
-            </h3>
-            <ul className="space-y-2.5 font-display text-sm">
-              {departments.map((d) => (
-                <li key={d.slug}>
-                  <Link
-                    to={`/${d.slug}`}
-                    className="text-[#465653] dark:text-[#9CB2AC] hover:text-[#07524C] dark:hover:text-[#FFC45B] transition-colors"
-                  >
-                    {d.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Publication */}
-          <div className="md:col-span-3">
-            <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#0C1F1E] dark:text-[#E6EFEC] mb-4">
-              Publication
-            </h3>
-            <ul className="space-y-2.5 font-display text-sm">
-              {publicationLinks.map((item) => (
-                <li key={item.to}>
-                  <Link
-                    to={item.to}
-                    className="text-[#465653] dark:text-[#9CB2AC] hover:text-[#07524C] dark:hover:text-[#FFC45B]"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Channels & Feeds */}
-          <div className="md:col-span-2">
-            <h3 className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#0C1F1E] dark:text-[#E6EFEC] mb-4">
-              Channels
-            </h3>
-            <ul className="space-y-2.5 font-display text-sm">
-              {channelLinks.map((item) => (
-                <li key={item.href}>
-                  {item.isRoute ? (
-                    <Link
-                      to={item.href}
-                      className="text-[#465653] dark:text-[#9CB2AC] hover:text-[#07524C] dark:hover:text-[#FFC45B]"
-                    >
-                      {item.label}
-                    </Link>
-                  ) : (
-                    <a
-                      href={item.href}
-                      target={item.external ? '_blank' : undefined}
-                      rel={item.external ? 'noopener noreferrer' : undefined}
-                      className="text-[#465653] dark:text-[#9CB2AC] hover:text-[#07524C] dark:hover:text-[#FFC45B]"
-                    >
-                      {item.label}
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="mt-6 md:mt-12 pt-5 md:pt-6 border-t border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-display text-[#465653] dark:text-[#9CB2AC]">
+        <div className="mt-3 md:mt-4 pt-4 border-t border-[#0C1F1E]/20 dark:border-[#E6EFEC]/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-display text-[#4E605D] dark:text-[#8FA6A2]">
           <div className="flex items-center gap-2.5">
             <SingleNMark className="w-4 h-4 shrink-0" />
             <span>© {new Date().getFullYear()} Nervy Noise. Rooted in Nigeria.</span>
           </div>
           <p className="hidden sm:block">
-            Sample stories and inaugural Issue 01 are clearly marked as demonstration copy and can
-            be replaced in the Editorial Desk.
+            Published from Lagos across six permanent desks. Read online, in curated PDF editions,
+            or via The Sunday Dispatch.
           </p>
         </div>
       </div>
